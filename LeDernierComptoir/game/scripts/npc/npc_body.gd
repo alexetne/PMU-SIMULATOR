@@ -13,7 +13,7 @@ var _sync: Node
 
 
 static func update_view(root: SimulationRoot, actor: Dictionary) -> void:
-	if DisplayServer.get_name() == "headless":
+	if root == null or DisplayServer.get_name() == "headless":
 		return
 	var container: Node = root.get_node_or_null("../NPCs")
 	if container == null:
@@ -40,27 +40,31 @@ func configure(actor: Dictionary) -> void:
 		return
 	customer_id = actor.get("customer_id", "")
 	var id: String = actor.get("employee_id", customer_id)
-	var profile: Dictionary = get_node("/root/DataLoader").get_customer_profile(actor.get("profile_id", ""))
+	var loader: Node = get_node_or_null("/root/DataLoader")
+	var profile: Dictionary = loader.get_customer_profile(actor.get("profile_id", "")) if loader != null else {}
 	if id != _id:
 		_id = id
-		position = actor.position
+		position = actor.get("position", Vector3.ZERO)
 		rotation.y = actor.get("yaw", 0.0)
 		_apply_tints(profile if not profile.is_empty() else actor)
 	var title: String = actor.get("name", profile.get("display_name_fr", ""))
 	var icons: PackedStringArray = []
 	for line: Dictionary in actor.get("order", {}).get("lines", []):
-		if not line.served:
-			var product: Dictionary = get_node("/root/DataLoader").get_product(line.product_id)
-			icons.append(ICONS.get(product.station_type, "•"))
-	var state_key: String = ("EMPLOYEE_" if customer_id.is_empty() else "CUSTOMER_") + actor.state.to_upper()
+		if not line.get("served", false):
+			var product: Dictionary = loader.get_product(line.product_id) if loader != null else {}
+			icons.append(ICONS.get(product.get("station_type", ""), "•"))
+	var state_text: String = str(actor.get("state", "idle"))
+	var state_key: String = ("EMPLOYEE_" if customer_id.is_empty() else "CUSTOMER_") + state_text.to_upper()
 	var label: String = tr(state_key)
 	if label == state_key:
-		label = actor.state.capitalize()
+		label = state_text.capitalize()
 	$Label3D.text = "%s  %s\n%s" % [title, " ".join(icons), label]
 
 
 func _apply_tints(profile: Dictionary) -> void:
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if mesh.mesh == null:
+			continue
 		for index: int in mesh.mesh.get_surface_count():
 			var source: StandardMaterial3D = mesh.mesh.surface_get_material(index) as StandardMaterial3D
 			if source == null or not TINTS.has(source.resource_name):

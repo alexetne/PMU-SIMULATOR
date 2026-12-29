@@ -164,6 +164,9 @@ static func bill(system: CustomerSystem, c: Dictionary) -> Dictionary:
 	satisfaction += weights.price * score / c.order.lines.size() + weights.cleanliness * cleanliness
 	var ambiance: Dictionary = system.balance.ambiance
 	var appeal: float = system.modifier("appeal_bonus", 0.0)
+	var construction: Node = system.root.get_system("construction") if system.root != null else null
+	if construction != null and construction.has_method("get_appeal"):
+		appeal += float(construction.call("get_appeal"))
 	satisfaction += weights.order_accuracy * 100.0 + weights.ambiance * minf(100.0, ambiance.base_score + ambiance.appeal_to_score * minf(appeal, ambiance.appeal_cap))
 	satisfaction = clampf(satisfaction + c.adjustment, 0, 100)
 	var tip: float = 0.0

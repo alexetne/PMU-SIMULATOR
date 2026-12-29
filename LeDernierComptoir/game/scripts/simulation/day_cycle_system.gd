@@ -17,7 +17,21 @@ func get_system_id() -> String:
 
 
 func get_handled_commands() -> Array[String]:
-	return ["open_bar", "close_bar", "next_day", "set_day_duration", "set_time_paused"]
+	return [
+		CommandTypes.CMD_OPEN_BAR,
+		CommandTypes.CMD_CLOSE_BAR,
+		CommandTypes.CMD_NEXT_DAY,
+		CommandTypes.CMD_SET_DAY_DURATION,
+		CommandTypes.CMD_SET_TIME_PAUSED,
+	]
+
+
+func _is_authority() -> bool:
+	return root == null or root.is_authority()
+
+
+func _system(id: String) -> SimSystem:
+	return root.get_system(id) if root != null else null
 
 
 func setup() -> void:
@@ -48,7 +62,7 @@ func is_open() -> bool:
 
 
 func get_day_progress() -> float:
-	return inverse_lerp(_rules.clock_start_hour, _rules.clock_end_hour, _hour)
+	return clampf(inverse_lerp(_rules.clock_start_hour, _rules.clock_end_hour, _hour), 0.0, 1.0)
 
 
 func get_day_duration() -> float:
@@ -65,7 +79,7 @@ func set_time_scale(scale: float) -> void:
 
 
 func simulation_delta(delta: float) -> float:
-	return 0.0 if _paused or _phase == "summary" else delta * _scale
+	return 0.0 if _paused or _phase == GameConstants.PHASE_SUMMARY else delta * _scale
 
 
 func seconds_per_hour() -> float:
@@ -73,39 +87,39 @@ func seconds_per_hour() -> float:
 
 
 func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dictionary:
-	if not root.is_authority():
+	if not _is_authority():
 		return CommandTypes.make_result(false, GameConstants.ERR_UNAUTHORIZED)
 	var check: Dictionary = CommandTypes.validate_payload(cmd_type, payload)
 	if not check.ok:
 		return check
 	match cmd_type:
-		"open_bar":
-			if _phase != "preparation":
+		CommandTypes.CMD_OPEN_BAR:
+			if _phase != GameConstants.PHASE_PREPARATION:
 				return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
 			_start_if_needed()
 			_hour = _rules.doors_open_hour
-			return _transition("open")
-		"close_bar":
+			return _transition(GameConstants.PHASE_OPEN)
+		CommandTypes.CMD_CLOSE_BAR:
 			if not is_open():
 				return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
-			return _transition("closing")
-		"next_day":
-			if _phase != "summary":
+			return _transition(GameConstants.PHASE_CLOSING)
+		CommandTypes.CMD_NEXT_DAY:
+			if _phase != GameConstants.PHASE_SUMMARY:
 				return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
 			_day += 1
 			_hour = _rules.clock_start_hour
 			_duration = _next_duration
 			_paused = false
-			return _transition("preparation", {"start": true, "paused": false})
-		"set_day_duration":
+			return _transition(GameConstants.PHASE_PREPARATION, {"start": true, "paused": false})
+		CommandTypes.CMD_SET_DAY_DURATION:
 			if payload.seconds < _rules.day_duration_min_sec or payload.seconds > _rules.day_duration_max_sec:
 				return CommandTypes.make_result(false, GameConstants.ERR_INVALID_PAYLOAD)
 			_next_duration = payload.seconds
-			if _phase == "preparation":
+			if _phase == GameConstants.PHASE_PREPARATION:
 				_duration = _next_duration
 			return _publish({"seconds": _next_duration})
-		"set_time_paused":
-			if _phase == "summary":
+		CommandTypes.CMD_SET_TIME_PAUSED:
+			if _phase == GameConstants.PHASE_SUMMARY:
 				return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
 			_paused = payload.paused
 			return _publish({"paused": _paused})
@@ -115,20 +129,20 @@ func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dic
 func _start_if_needed() -> void:
 	if _announce:
 		_announce = false
-		_publish({"start": true, "clock": true})
+		_publish({"sim_start": true, "start": true, "clock": true})
 
 
 func tick(delta: float) -> void:
 	_start_if_needed()
 	delta = simulation_delta(delta)
-	if delta <= 0.0 or _phase == "preparation":
+	if delta <= 0.0 or _phase == GameConstants.PHASE_PREPARATION:
 		return
 	_hour = minf(_hour + delta / seconds_per_hour(), _rules.clock_end_hour)
 	if is_open() and _hour >= _rules.doors_close_hour:
-		_transition("closing")
+		_transition(GameConstants.PHASE_CLOSING)
 		return
-	if _phase == "closing":
-		var customers: Node = root.get_system("customers")
+	if _phase == GameConstants.PHASE_CLOSING:
+		var customers: Node = _system("customers")
 		if customers == null or customers.get_customers().is_empty():
 			_finish_day()
 			return
@@ -138,15 +152,15 @@ func tick(delta: float) -> void:
 
 
 func _finish_day() -> void:
-	var economy: Node = root.get_system("economy")
-	var staff: Node = root.get_system("employees")
-	var inventory: Node = root.get_system("inventory")
-	var upgrades: Node = root.get_system("upgrades")
-	var maintenance: Node = root.get_system("maintenance")
+	var economy: Node = _system("economy")
+	var staff: Node = _system("employees")
+	var inventory: Node = _system("inventory")
+	var upgrades: Node = _system("upgrades")
+	var maintenance: Node = _system("maintenance")
 	if staff != null:
 		staff.pay_daily_wages()
 	if inventory != null:
-		var factor: float = upgrades.get_modifier("fridge_spoilage_mult") if upgrades != null else 1.0
+		var factor: float = upgrades.get_modifier("fridge_spoilage_mult", 1.0) if upgrades != null else 1.0
 		var loss: Dictionary = inventory.process_end_of_day_spoilage(_day, factor)
 		if economy != null:
 			economy.record_spoilage_loss(loss.spoiled_value)
@@ -155,9 +169,9 @@ func _finish_day() -> void:
 		var cleanliness: float = maintenance.get_cleanliness() if maintenance != null else get_data_loader().get_economy_balance().initial_cleanliness
 		report = economy.finalize_day(_day, cleanliness)
 	_paused = true
-	_transition("summary", {"report": report, "paused": true})
+	_transition(GameConstants.PHASE_SUMMARY, {"report": report, "paused": true})
 	var manager: Node = get_node_or_null("/root/SaveManager")
-	if manager != null and manager.has_method("save_world"):
+	if manager != null and root != null and manager.has_method("save_world"):
 		manager.save_world("autosave", root)
 
 
@@ -176,11 +190,15 @@ func _publish(events: Dictionary) -> Dictionary:
 
 func _notify(events: Dictionary) -> void:
 	var bus: Node = get_event_bus()
+	if bus == null:
+		return
+	if events.has("sim_start"):
+		bus.simulation_started.emit(_day)
 	if events.has("previous"):
 		bus.day_phase_changed.emit(events.previous, _phase)
-		if _phase == "open":
+		if _phase == GameConstants.PHASE_OPEN:
 			bus.bar_opened.emit(_day)
-		elif _phase == "closing":
+		elif _phase == GameConstants.PHASE_CLOSING:
 			bus.bar_closed.emit(_day)
 	if events.has("start"):
 		bus.day_started.emit(_day)
@@ -196,7 +214,7 @@ func _notify(events: Dictionary) -> void:
 
 func apply_delta(delta: Dictionary) -> void:
 	from_save_dict(delta)
-	_notify(delta.events)
+	_notify(delta.get("events", {}))
 
 
 func to_save_dict() -> Dictionary:

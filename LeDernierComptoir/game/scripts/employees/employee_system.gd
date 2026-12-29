@@ -16,7 +16,15 @@ func get_system_id() -> String:
 
 
 func get_handled_commands() -> Array[String]:
-	return ["hire_employee", "fire_employee"]
+	return [CommandTypes.CMD_HIRE_EMPLOYEE, CommandTypes.CMD_FIRE_EMPLOYEE]
+
+
+func _is_authority() -> bool:
+	return root == null or root.is_authority()
+
+
+func _system(id: String) -> SimSystem:
+	return root.get_system(id) if root != null else null
 
 
 func setup() -> void:
@@ -37,15 +45,15 @@ func get_employees() -> Array[Dictionary]:
 
 
 func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dictionary:
-	if not root.is_authority():
+	if not _is_authority():
 		return CommandTypes.make_result(false, GameConstants.ERR_UNAUTHORIZED)
 	var check: Dictionary = CommandTypes.validate_payload(cmd_type, payload)
 	if not check.ok:
 		return check
 	match cmd_type:
-		"hire_employee":
+		CommandTypes.CMD_HIRE_EMPLOYEE:
 			return _hire(payload.role)
-		"fire_employee":
+		CommandTypes.CMD_FIRE_EMPLOYEE:
 			if not _hired.has(payload.employee_id):
 				return CommandTypes.make_result(false, GameConstants.ERR_NOT_FOUND)
 			_remove(payload.employee_id)
@@ -57,16 +65,16 @@ func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dic
 func _hire(role: String) -> Dictionary:
 	if not rules.hire_fees.has(role):
 		return CommandTypes.make_result(false, GameConstants.ERR_INVALID_PAYLOAD)
-	var upgrades: Node = root.get_system("upgrades")
+	var upgrades: Node = _system("upgrades")
 	if upgrades != null and not upgrades.has_flag("unlock_employee_" + role):
 		return CommandTypes.make_result(false, GameConstants.ERR_PREREQ_MISSING)
 	var count: int = 0
 	for other: Dictionary in _hired.values():
 		if other.role == role:
 			count += 1
-	if count >= rules.max_per_role:
+	if count >= int(rules.max_per_role):
 		return CommandTypes.make_result(false, GameConstants.ERR_ALREADY_DONE)
-	var economy: Node = root.get_system("economy")
+	var economy: Node = _system("economy")
 	if economy == null:
 		return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
 	var id: String = "emp_%d" % _next_id
@@ -92,7 +100,7 @@ func _remove(id: String) -> void:
 
 
 func tick(delta: float) -> void:
-	var cycle: Node = root.get_system("day_cycle")
+	var cycle: Node = _system("day_cycle")
 	if cycle != null:
 		delta = cycle.simulation_delta(delta)
 	if delta <= 0.0:
@@ -106,12 +114,14 @@ func tick(delta: float) -> void:
 
 
 func pay_daily_wages() -> float:
-	var economy: Node = root.get_system("economy")
-	var cycle: Node = root.get_system("day_cycle")
+	var economy: Node = _system("economy")
+	var cycle: Node = _system("day_cycle")
 	var day: int = cycle.get_day() if cycle != null else 1
-	if not root.is_authority() or economy == null or _wages_day == day:
+	if not _is_authority() or economy == null or _wages_day == day:
 		return 0.0
 	_wages_day = day
+	if _hired.is_empty():
+		return 0.0
 	var total: float = 0.0
 	var factor: float = cycle.get_day_duration() / get_data_loader().get_economy_balance().day_cycle.day_duration_sec if cycle != null else 1.0
 	for employee: Dictionary in _hired.values():
@@ -144,8 +154,11 @@ func _commit(delta: Dictionary, events: Array) -> int:
 func _notify(delta: Dictionary) -> void:
 	if delta.has("employee"):
 		NpcBody.update_view(root, delta.employee)
-	for event: Array in delta.events:
-		get_event_bus().callv("emit_signal", event)
+	var bus: Node = get_event_bus()
+	if bus == null:
+		return
+	for event: Array in delta.get("events", []):
+		bus.callv("emit_signal", event)
 
 
 func apply_delta(delta: Dictionary) -> void:
@@ -153,8 +166,8 @@ func apply_delta(delta: Dictionary) -> void:
 		_hired[delta.employee.employee_id] = delta.employee.duplicate(true)
 	if delta.has("removed"):
 		_remove(delta.removed)
-	_next_id = delta.get("next_id", _next_id)
-	_wages_day = delta.get("wages_day", _wages_day)
+	_next_id = int(delta.get("next_id", _next_id))
+	_wages_day = int(delta.get("wages_day", _wages_day))
 	_notify(delta)
 
 
