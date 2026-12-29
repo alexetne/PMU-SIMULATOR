@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_body.gd" id="1_body"]
+[ext_resource type="PackedScene" path="res://assets/models/character_stylized.glb" id="2_model"]
+
+[node name="EmployeeNPC" type="Node3D"]
+script = ExtResource("1_body")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Label3D" type="Label3D" parent="."]
+position = Vector3(0, 2.1, 0)
+billboard = 1
+pixel_size = 0.0035
+font_size = 32
+outline_size = 7
+modulate = Color(1, 0.94, 0.78, 1)
+visibility_range_end = 10.0
