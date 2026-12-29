@@ -13,6 +13,7 @@ config_version=5
 config/name="Le Dernier Comptoir"
 config/description="Simulateur coopératif de gestion de bar-tabac français de village."
 config/version="0.1.0"
+run/main_scene="res://scenes/world/BarWorld.tscn"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
@@ -22,6 +23,9 @@ AppLogger="*res://scripts/core/app_logger.gd"
 EventBus="*res://scripts/core/event_bus.gd"
 DataLoader="*res://scripts/core/data_loader.gd"
 GraphicsSettings="*res://scripts/core/graphics_settings.gd"
+SaveManager="*res://scripts/save_system/save_manager.gd"
+NetworkManager="*res://scripts/networking/network_manager.gd"
+CommandRouter="*res://scripts/networking/command_router.gd"
 
 [display]
 
