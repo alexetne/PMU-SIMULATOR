@@ -1,0 +1,8 @@
+{
+  "port": 7777,
+  "max_players": 4,
+  "save_dir": "./saves",
+  "day_duration_sec": 900,
+  "autosave_interval_sec": 60,
+  "log_level": "info"
+}
