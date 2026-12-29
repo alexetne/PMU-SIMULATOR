@@ -1,0 +1,2946 @@
+{
+  "schema_version": 1,
+  "dialogues": [
+    {
+      "id": "gerard_victory",
+      "speaker_id": "gerard",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_VICTORY_START",
+          "text_fr": "Vous savez ce que j'ai fait, ce matin ? J'ai raccompagné M. Vasseur jusqu'au panneau de sortie du village. Au sifflet. Il a dit merci. Les gens polis, c'est déroutant.",
+          "choices": [
+            {
+              "id": "medal",
+              "label_key": "DLG_GERARD_VICTORY_START_MEDAL",
+              "label_fr": "Gérard, ce tabouret porte désormais votre nom.",
+              "next": "plaque",
+              "effects": {
+                "relationship": {
+                  "gerard": 8
+                }
+              }
+            },
+            {
+              "id": "round",
+              "label_key": "DLG_GERARD_VICTORY_START_ROUND",
+              "label_fr": "Tournée générale !",
+              "next": "",
+              "effects": {
+                "cash": -20.0,
+                "reputation": 2.0,
+                "satisfaction": 6.0,
+                "relationship": {
+                  "gerard": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "plaque",
+          "text_key": "DLG_GERARD_VICTORY_PLAQUE",
+          "text_fr": "Mon nom ? Sur une plaque ? … J'ai une poussière dans l'œil. Trente ans que je dis qu'il faut aérer, ici.",
+          "choices": [
+            {
+              "id": "air",
+              "label_key": "DLG_GERARD_VICTORY_PLAQUE_AIR",
+              "label_fr": "J'ouvre la fenêtre, Gérard.",
+              "next": "",
+              "effects": {
+                "satisfaction": 2.0,
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerard_sulk",
+      "speaker_id": "gerard",
+      "conditions": {
+        "once": true,
+        "max_relationship": 38
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_SULK_START",
+          "text_fr": "J'ai changé de trottoir pour ne pas passer devant chez vous. Puis je me suis rappelé qu'il n'y a qu'un bar. Alors me voilà. Mais fâché.",
+          "choices": [
+            {
+              "id": "sorry",
+              "label_key": "DLG_GERARD_SULK_START_SORRY",
+              "label_fr": "Pardon, Gérard. Le café est pour moi.",
+              "next": "thaw",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "gerard": 10
+                }
+              }
+            },
+            {
+              "id": "listen",
+              "label_key": "DLG_GERARD_SULK_START_LISTEN",
+              "label_fr": "Asseyez-vous et dites-moi tout.",
+              "next": "thaw",
+              "effects": {
+                "relationship": {
+                  "gerard": 6
+                }
+              }
+            },
+            {
+              "id": "shrug",
+              "label_key": "DLG_GERARD_SULK_START_SHRUG",
+              "label_fr": "Fâché, c'est au bout du comptoir.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": -2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "thaw",
+          "text_key": "DLG_GERARD_SULK_THAW",
+          "text_fr": "Bon. Je suis encore fâché, mais assis. C'est un début. Moi je dis ça, je dis rien.",
+          "choices": [
+            {
+              "id": "start_over",
+              "label_key": "DLG_GERARD_SULK_THAW_START_OVER",
+              "label_fr": "On repart de zéro ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerard_intro",
+      "speaker_id": "gerard",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_INTRO_START",
+          "text_fr": "Ah ! C'est vous, la relève. Je vous préviens : ce tabouret, c'est le mien. Il a pris la forme. Moi je dis ça, je dis rien. Mais je le dis.",
+          "choices": [
+            {
+              "id": "coffee",
+              "label_key": "DLG_GERARD_INTRO_START_COFFEE",
+              "label_fr": "Le premier café est pour moi, Gérard.",
+              "next": "marcel",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "gerard": 6
+                }
+              }
+            },
+            {
+              "id": "polished",
+              "label_key": "DLG_GERARD_INTRO_START_POLISHED",
+              "label_fr": "Je l'ai fait cirer exprès pour vous.",
+              "next": "marcel",
+              "effects": {
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            },
+            {
+              "id": "rules",
+              "label_key": "DLG_GERARD_INTRO_START_RULES",
+              "label_fr": "Ici, les tabourets sont à tout le monde.",
+              "next": "principle",
+              "effects": {
+                "reputation": 0.5,
+                "relationship": {
+                  "gerard": -3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "principle",
+          "text_key": "DLG_GERARD_INTRO_PRINCIPLE",
+          "text_fr": "Un principe. Bon. Marcel aussi en avait un. Il l'a perdu en 1991, derrière le frigo.",
+          "choices": [
+            {
+              "id": "fridge",
+              "label_key": "DLG_GERARD_INTRO_PRINCIPLE_FRIDGE",
+              "label_fr": "Je regarderai derrière le frigo.",
+              "next": "marcel",
+              "effects": {
+                "relationship": {
+                  "gerard": 1
+                }
+              }
+            },
+            {
+              "id": "later",
+              "label_key": "DLG_GERARD_INTRO_PRINCIPLE_LATER",
+              "label_fr": "On en reparlera.",
+              "next": "",
+              "effects": {}
+            }
+          ]
+        },
+        {
+          "id": "marcel",
+          "text_key": "DLG_GERARD_INTRO_MARCEL",
+          "text_fr": "Votre oncle et moi, on a gardé ce village. Lui la soif, moi les champs. Et si un monsieur en costume vient mesurer les murs, sifflez-moi. J'ai rendu l'uniforme, pas le sifflet.",
+          "choices": [
+            {
+              "id": "suit",
+              "label_key": "DLG_GERARD_INTRO_MARCEL_SUIT",
+              "label_fr": "Un monsieur en costume ?",
+              "next": "vasseur",
+              "effects": {}
+            },
+            {
+              "id": "whistle",
+              "label_key": "DLG_GERARD_INTRO_MARCEL_WHISTLE",
+              "label_fr": "Je sifflerai, promis.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "vasseur",
+          "text_key": "DLG_GERARD_INTRO_VASSEUR",
+          "text_fr": "Vasseur. BétonPlus. Il sourit comme un devis. Marcel ne l'a jamais laissé finir une phrase, ni un café.",
+          "choices": [
+            {
+              "id": "technique",
+              "label_key": "DLG_GERARD_INTRO_VASSEUR_TECHNIQUE",
+              "label_fr": "Je retiens la technique.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerard_ticket",
+      "speaker_id": "gerard",
+      "conditions": {
+        "once": true,
+        "min_day": 2,
+        "min_relationship": 55
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_TICKET_START",
+          "text_fr": "Faut que je vous avoue un truc. En trente ans de carrière, j'ai mis une seule amende. À Marcel. Stationnement gênant d'un piano.",
+          "choices": [
+            {
+              "id": "piano",
+              "label_key": "DLG_GERARD_TICKET_START_PIANO",
+              "label_fr": "Un piano ?!",
+              "next": "piano",
+              "effects": {}
+            },
+            {
+              "id": "pay",
+              "label_key": "DLG_GERARD_TICKET_START_PAY",
+              "label_fr": "Je règle l'amende. Avec quarante ans de retard.",
+              "next": "paid",
+              "effects": {
+                "cash": -4.0,
+                "reputation": 1.0,
+                "relationship": {
+                  "gerard": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "piano",
+          "text_key": "DLG_GERARD_TICKET_PIANO",
+          "text_fr": "Il l'avait gagné à la loterie du clocher. Il ne passait pas la porte. On a dansé sur le trottoir jusqu'à deux heures. Après, j'ai verbalisé. La loi, c'est la loi.",
+          "choices": [
+            {
+              "id": "frame",
+              "label_key": "DLG_GERARD_TICKET_PIANO_FRAME",
+              "label_fr": "On encadre l'amende au-dessus du comptoir.",
+              "next": "",
+              "effects": {
+                "reputation": 1.5,
+                "relationship": {
+                  "gerard": 6
+                }
+              }
+            },
+            {
+              "id": "tease",
+              "label_key": "DLG_GERARD_TICKET_PIANO_TEASE",
+              "label_fr": "Donc vous avez dansé pendant le délit.",
+              "next": "",
+              "effects": {
+                "satisfaction": 2.0,
+                "relationship": {
+                  "gerard": -1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "text_key": "DLG_GERARD_TICKET_PAID",
+          "text_fr": "… Vous êtes bien de la famille. Lui aussi payait en pièces de vingt centimes.",
+          "choices": [
+            {
+              "id": "receipt",
+              "label_key": "DLG_GERARD_TICKET_PAID_RECEIPT",
+              "label_fr": "Je peux avoir un reçu ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerard_daily_races",
+      "speaker_id": "gerard",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_DAILY_RACES_START",
+          "text_fr": "Aujourd'hui, je sens bien Pantoufle Express. J'ai un système : je regarde lequel a l'air le plus reposé.",
+          "choices": [
+            {
+              "id": "agree",
+              "label_key": "DLG_GERARD_DAILY_RACES_START_AGREE",
+              "label_fr": "Il a l'air très reposé, en effet.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 1.5
+                }
+              }
+            },
+            {
+              "id": "nap",
+              "label_key": "DLG_GERARD_DAILY_RACES_START_NAP",
+              "label_fr": "Alors c'est Sieste Royale qu'il vous faut.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "gerard": 1
+                }
+              }
+            },
+            {
+              "id": "work",
+              "label_key": "DLG_GERARD_DAILY_RACES_START_WORK",
+              "label_fr": "Je vous laisse, j'ai un rush.",
+              "next": "",
+              "effects": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerard_daily_patrol",
+      "speaker_id": "gerard",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_GERARD_DAILY_PATROL_START",
+          "text_fr": "Ronde du matin : deux chats, un vélo mal garé, et le clocher qui retarde toujours de quatre minutes. Rien à signaler, donc je signale.",
+          "choices": [
+            {
+              "id": "report",
+              "label_key": "DLG_GERARD_DAILY_PATROL_START_REPORT",
+              "label_fr": "Rapport bien reçu, chef.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "gerard": 1.5
+                }
+              }
+            },
+            {
+              "id": "croissant",
+              "label_key": "DLG_GERARD_DAILY_PATROL_START_CROISSANT",
+              "label_fr": "Un croissant pour la patrouille.",
+              "next": "",
+              "effects": {
+                "cash": -2.4,
+                "relationship": {
+                  "gerard": 3
+                }
+              }
+            },
+            {
+              "id": "clock",
+              "label_key": "DLG_GERARD_DAILY_PATROL_START_CLOCK",
+              "label_fr": "Et le clocher, vous l'avez verbalisé ?",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "gerard": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_victory",
+      "speaker_id": "monique",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_VICTORY_START",
+          "text_fr": "Je ne répète jamais rien. Donc écoutez bien : la dette est soldée, Vasseur a commandé un café, et il a dit « s'il vous plaît ». Tout le canton est au courant. Je me demande bien par qui.",
+          "choices": [
+            {
+              "id": "thanks",
+              "label_key": "DLG_MONIQUE_VICTORY_START_THANKS",
+              "label_fr": "Merci, Monique. Pour tout ce que vous n'avez pas répété.",
+              "next": "grade",
+              "effects": {
+                "relationship": {
+                  "monique": 6
+                }
+              }
+            },
+            {
+              "id": "chocolate",
+              "label_key": "DLG_MONIQUE_VICTORY_START_CHOCOLATE",
+              "label_fr": "Un chocolat, offert par la maison.",
+              "next": "",
+              "effects": {
+                "cash": -4.9,
+                "relationship": {
+                  "monique": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "grade",
+          "text_key": "DLG_MONIQUE_VICTORY_GRADE",
+          "text_fr": "En quarante ans de classe, je n'ai mis que deux vingt sur vingt. Le premier, c'était à Marcel, en récitation. Voici le second.",
+          "choices": [
+            {
+              "id": "proud",
+              "label_key": "DLG_MONIQUE_VICTORY_GRADE_PROUD",
+              "label_fr": "Je vais l'accrocher derrière la caisse.",
+              "next": "",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "monique": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_notebook",
+      "speaker_id": "monique",
+      "conditions": {
+        "once": true,
+        "letters_read": [
+          "letter_3"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_NOTEBOOK_START",
+          "text_fr": "Le carnet de crédit ! Montrez-moi. Ah, voilà : mes corrections, au stylo rouge. Marcel écrivait « chocolat » avec deux T. Je n'ai jamais pu laisser passer.",
+          "choices": [
+            {
+              "id": "debt",
+              "label_key": "DLG_MONIQUE_NOTEBOOK_START_DEBT",
+              "label_fr": "Il y a aussi une ligne à votre nom…",
+              "next": "debt",
+              "effects": {}
+            },
+            {
+              "id": "mark",
+              "label_key": "DLG_MONIQUE_NOTEBOOK_START_MARK",
+              "label_fr": "Et il avait la moyenne ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "debt",
+          "text_key": "DLG_MONIQUE_NOTEBOOK_DEBT",
+          "text_fr": "Trois chocolats, hiver 1998. Le poêle de l'école était en panne, j'avais amené toute la classe. Il m'a dit : « Trois, ça suffira. » Ils étaient vingt-deux. Tenez, voilà mes douze euros.",
+          "choices": [
+            {
+              "id": "accept",
+              "label_key": "DLG_MONIQUE_NOTEBOOK_DEBT_ACCEPT",
+              "label_fr": "Une dette est une dette. Merci, Monique.",
+              "next": "",
+              "effects": {
+                "cash": 12.0,
+                "relationship": {
+                  "monique": 2
+                }
+              }
+            },
+            {
+              "id": "tear",
+              "label_key": "DLG_MONIQUE_NOTEBOOK_DEBT_TEAR",
+              "label_fr": "Je raye la ligne. En rouge.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "monique": 8
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_intro",
+      "speaker_id": "monique",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_INTRO_START",
+          "text_fr": "Bonjour. Votre ardoise annonce des « croissant ». Au singulier. Il n'y en a qu'un ?",
+          "choices": [
+            {
+              "id": "chalk",
+              "label_key": "DLG_MONIQUE_INTRO_START_CHALK",
+              "label_fr": "Je vous tends la craie, madame.",
+              "next": "news",
+              "effects": {
+                "relationship": {
+                  "monique": 6
+                }
+              }
+            },
+            {
+              "id": "only_one",
+              "label_key": "DLG_MONIQUE_INTRO_START_ONLY_ONE",
+              "label_fr": "Oui, mais il est très bon.",
+              "next": "news",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            },
+            {
+              "id": "fine",
+              "label_key": "DLG_MONIQUE_INTRO_START_FINE",
+              "label_fr": "Les clients comprennent.",
+              "next": "strict",
+              "effects": {
+                "relationship": {
+                  "monique": -3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "strict",
+          "text_key": "DLG_MONIQUE_INTRO_STRICT",
+          "text_fr": "Ils comprennent, oui. Ils comprennent aussi que personne ne relit. Je repasserai demain. Avec un dictionnaire.",
+          "choices": [
+            {
+              "id": "dictionary",
+              "label_key": "DLG_MONIQUE_INTRO_STRICT_DICTIONARY",
+              "label_fr": "Il y aura un chocolat à côté.",
+              "next": "news",
+              "effects": {
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            },
+            {
+              "id": "bye",
+              "label_key": "DLG_MONIQUE_INTRO_STRICT_BYE",
+              "label_fr": "À demain, donc.",
+              "next": "",
+              "effects": {}
+            }
+          ]
+        },
+        {
+          "id": "news",
+          "text_key": "DLG_MONIQUE_INTRO_NEWS",
+          "text_fr": "Bien. Je ne suis pas curieuse, je suis informée. Le Maire vous trouve jeune, Patrick vous trouve du cran, et M. Vasseur vous trouve… provisoire. Vous n'avez rien entendu.",
+          "choices": [
+            {
+              "id": "temporary",
+              "label_key": "DLG_MONIQUE_INTRO_NEWS_TEMPORARY",
+              "label_fr": "Provisoire ? On verra ça.",
+              "next": "",
+              "effects": {
+                "reputation": 0.5,
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            },
+            {
+              "id": "nothing",
+              "label_key": "DLG_MONIQUE_INTRO_NEWS_NOTHING",
+              "label_fr": "Entendu quoi ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_rumour",
+      "speaker_id": "monique",
+      "conditions": {
+        "not_flags": [
+          "vasseur_defeated"
+        ],
+        "once": true,
+        "min_day": 3
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_RUMOUR_START",
+          "text_fr": "Deux messieurs de BétonPlus ont mesuré votre terrasse à sept heures du matin. Avec un mètre laser. J'arrosais mes géraniums. En novembre, oui. On s'adapte.",
+          "choices": [
+            {
+              "id": "spread",
+              "label_key": "DLG_MONIQUE_RUMOUR_START_SPREAD",
+              "label_fr": "Dites à tout le monde que la terrasse est hantée.",
+              "next": "haunted",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "monique": 6
+                }
+              }
+            },
+            {
+              "id": "flyer",
+              "label_key": "DLG_MONIQUE_RUMOUR_START_FLYER",
+              "label_fr": "On imprime un tract. C'est moi qui paie.",
+              "next": "",
+              "effects": {
+                "cash": -10.0,
+                "reputation": 2.5,
+                "relationship": {
+                  "monique": 5,
+                  "camille": 3
+                }
+              }
+            },
+            {
+              "id": "discreet",
+              "label_key": "DLG_MONIQUE_RUMOUR_START_DISCREET",
+              "label_fr": "Gardons ça pour nous, d'accord ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": -2,
+                  "maire_henri": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "haunted",
+          "text_key": "DLG_MONIQUE_RUMOUR_HAUNTED",
+          "text_fr": "Hantée par qui ? Il faut un nom, sinon ça ne prend pas. … Marcel. Évidemment. Il réclame l'addition. Parfait, à midi c'est fait.",
+          "choices": [
+            {
+              "id": "noon",
+              "label_key": "DLG_MONIQUE_RUMOUR_HAUNTED_NOON",
+              "label_fr": "Vous êtes redoutable, Monique.",
+              "next": "",
+              "effects": {
+                "satisfaction": 2.0,
+                "relationship": {
+                  "monique": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_daily_gossip",
+      "speaker_id": "monique",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_DAILY_GOSSIP_START",
+          "text_fr": "Je ne dis rien, mais Luc a livré douze cartons de confettis chez le notaire. Le notaire n'a rien commandé. Le notaire ne les a pas rendus.",
+          "choices": [
+            {
+              "id": "intrigued",
+              "label_key": "DLG_MONIQUE_DAILY_GOSSIP_START_INTRIGUED",
+              "label_fr": "Je veux connaître la suite.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 1.5
+                }
+              }
+            },
+            {
+              "id": "pastilles",
+              "label_key": "DLG_MONIQUE_DAILY_GOSSIP_START_PASTILLES",
+              "label_fr": "Des pastilles pour votre gorge ? Offertes.",
+              "next": "",
+              "effects": {
+                "cash": -3.5,
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            },
+            {
+              "id": "busy",
+              "label_key": "DLG_MONIQUE_DAILY_GOSSIP_START_BUSY",
+              "label_fr": "Je n'ai rien entendu, promis.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "monique_daily_crossword",
+      "speaker_id": "monique",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MONIQUE_DAILY_CROSSWORD_START",
+          "text_fr": "Sept lettres, « refuge des gens qui n'ont rien à faire et tout à se dire ».",
+          "choices": [
+            {
+              "id": "comptoir",
+              "label_key": "DLG_MONIQUE_DAILY_CROSSWORD_START_COMPTOIR",
+              "label_fr": "« Comptoir ». Ah non, huit.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "monique": 2
+                }
+              }
+            },
+            {
+              "id": "bistrot",
+              "label_key": "DLG_MONIQUE_DAILY_CROSSWORD_START_BISTROT",
+              "label_fr": "« Bistrot ». Sept, pile.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 3
+                }
+              }
+            },
+            {
+              "id": "mairie",
+              "label_key": "DLG_MONIQUE_DAILY_CROSSWORD_START_MAIRIE",
+              "label_fr": "« Mairie », avec une faute.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "monique": 1,
+                  "maire_henri": -1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_victory",
+      "speaker_id": "patrick",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_VICTORY_START",
+          "text_fr": "Paraît que Vasseur a cherché la fuite dans votre dossier. Y en avait pas. J'avais refait le joint.",
+          "choices": [
+            {
+              "id": "best",
+              "label_key": "DLG_PATRICK_VICTORY_START_BEST",
+              "label_fr": "Le meilleur joint de toute la Loirette.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "patrick": 6
+                }
+              }
+            },
+            {
+              "id": "lunch",
+              "label_key": "DLG_PATRICK_VICTORY_START_LUNCH",
+              "label_fr": "Casse-croûte offert, chef.",
+              "next": "",
+              "effects": {
+                "cash": -8.2,
+                "relationship": {
+                  "patrick": 9
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_intro",
+      "speaker_id": "patrick",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_INTRO_START",
+          "text_fr": "Bougez pas. Je suis sous l'évier. … Voilà. C'est le joint. C'est toujours le joint.",
+          "choices": [
+            {
+              "id": "pay",
+              "label_key": "DLG_PATRICK_INTRO_START_PAY",
+              "label_fr": "Combien je vous dois ?",
+              "next": "price",
+              "effects": {
+                "cash": -10.0,
+                "relationship": {
+                  "patrick": 7
+                }
+              }
+            },
+            {
+              "id": "sandwich",
+              "label_key": "DLG_PATRICK_INTRO_START_SANDWICH",
+              "label_fr": "Un casse-croûte pour la peine ?",
+              "next": "price",
+              "effects": {
+                "cash": -3.0,
+                "relationship": {
+                  "patrick": 5
+                }
+              }
+            },
+            {
+              "id": "who",
+              "label_key": "DLG_PATRICK_INTRO_START_WHO",
+              "label_fr": "Qui vous a laissé entrer ?",
+              "next": "key",
+              "effects": {
+                "relationship": {
+                  "patrick": -1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "key",
+          "text_key": "DLG_PATRICK_INTRO_KEY",
+          "text_fr": "Marcel m'a donné la clé en 2003. Pour une fuite. Elle fuit toujours, mais on s'est attachés.",
+          "choices": [
+            {
+              "id": "keep",
+              "label_key": "DLG_PATRICK_INTRO_KEY_KEEP",
+              "label_fr": "Gardez la clé. On ne sait jamais.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 6
+                }
+              }
+            },
+            {
+              "id": "return",
+              "label_key": "DLG_PATRICK_INTRO_KEY_RETURN",
+              "label_fr": "Je préfère récupérer la clé.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": -3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "text_key": "DLG_PATRICK_INTRO_PRICE",
+          "text_fr": "Ça ira. Marcel me payait en cafés, je suis à jour jusqu'en 2031. Par contre, votre machine : elle siffle en si bémol. Quand elle passera en do, appelez-moi.",
+          "choices": [
+            {
+              "id": "noted",
+              "label_key": "DLG_PATRICK_INTRO_PRICE_NOTED",
+              "label_fr": "Si bémol, tout va bien. Do, je cours.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_contract",
+      "speaker_id": "patrick",
+      "conditions": {
+        "not_flags": [
+          "vasseur_defeated"
+        ],
+        "once": true,
+        "min_day": 3,
+        "min_relationship": 45
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_CONTRACT_START",
+          "text_fr": "BétonPlus m'a proposé un chantier. Quarante salles de bains. Quarante. À la place de… ben, d'ici. Je sais pas quoi leur dire.",
+          "choices": [
+            {
+              "id": "contract",
+              "label_key": "DLG_PATRICK_CONTRACT_START_CONTRACT",
+              "label_fr": "Je vous propose un contrat d'entretien. Signé, payé.",
+              "next": "signed",
+              "effects": {
+                "cash": -25.0,
+                "reputation": 1.0,
+                "relationship": {
+                  "patrick": 12
+                }
+              }
+            },
+            {
+              "id": "honest",
+              "label_key": "DLG_PATRICK_CONTRACT_START_HONEST",
+              "label_fr": "Prenez-le si vous en avez besoin. Vraiment.",
+              "next": "honest",
+              "effects": {
+                "relationship": {
+                  "patrick": 5
+                }
+              }
+            },
+            {
+              "id": "guilt",
+              "label_key": "DLG_PATRICK_CONTRACT_START_GUILT",
+              "label_fr": "Quarante salles de bains, et personne pour vous dire bonjour.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "signed",
+          "text_key": "DLG_PATRICK_CONTRACT_SIGNED",
+          "text_fr": "Un vrai contrat ? Avec mon nom écrit pareil des deux côtés ? … Je leur dis non ce soir. Poliment. Par téléphone. Depuis chez vous.",
+          "choices": [
+            {
+              "id": "phone",
+              "label_key": "DLG_PATRICK_CONTRACT_SIGNED_PHONE",
+              "label_fr": "Le téléphone est au bout du comptoir.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "honest",
+          "text_key": "DLG_PATRICK_CONTRACT_HONEST",
+          "text_fr": "C'est gentil, ça. C'est même agaçant de gentillesse. Bon. Je vais leur faire un devis tellement honnête qu'ils vont changer de plombier.",
+          "choices": [
+            {
+              "id": "laugh",
+              "label_key": "DLG_PATRICK_CONTRACT_HONEST_LAUGH",
+              "label_fr": "Mettez bien « joint » à chaque ligne.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "patrick": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_new_machine",
+      "speaker_id": "patrick",
+      "conditions": {
+        "once": true,
+        "upgrade": "svc_machine_deux_groupes"
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_NEW_MACHINE_START",
+          "text_fr": "Oh. Deux groupes. Chromée. Je peux la toucher ? Juste le capot.",
+          "choices": [
+            {
+              "id": "touch",
+              "label_key": "DLG_PATRICK_NEW_MACHINE_START_TOUCH",
+              "label_fr": "Allez-y. Avec les mains propres.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 5
+                }
+              }
+            },
+            {
+              "id": "first",
+              "label_key": "DLG_PATRICK_NEW_MACHINE_START_FIRST",
+              "label_fr": "Vous aurez le premier café qui en sort.",
+              "next": "",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "patrick": 7
+                }
+              }
+            },
+            {
+              "id": "no",
+              "label_key": "DLG_PATRICK_NEW_MACHINE_START_NO",
+              "label_fr": "On ne touche pas.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": -2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_daily_break",
+      "speaker_id": "patrick",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_DAILY_BREAK_START",
+          "text_fr": "Dix minutes de pause. J'en ai déjà passé quatre à chercher où me garer, et deux à vous le raconter.",
+          "choices": [
+            {
+              "id": "quick",
+              "label_key": "DLG_PATRICK_DAILY_BREAK_START_QUICK",
+              "label_fr": "Petit noir, tout de suite.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 2
+                }
+              }
+            },
+            {
+              "id": "tractor",
+              "label_key": "DLG_PATRICK_DAILY_BREAK_START_TRACTOR",
+              "label_fr": "Derrière le tracteur, il y a toujours une place.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 1.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "patrick_daily_noise",
+      "speaker_id": "patrick",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_PATRICK_DAILY_NOISE_START",
+          "text_fr": "Vous entendez ? Non ? Moi si. Le tuyau du fond. Il dit « ploc » le mardi et « plic » le reste du temps.",
+          "choices": [
+            {
+              "id": "seal",
+              "label_key": "DLG_PATRICK_DAILY_NOISE_START_SEAL",
+              "label_fr": "C'est le joint ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 3
+                }
+              }
+            },
+            {
+              "id": "look",
+              "label_key": "DLG_PATRICK_DAILY_NOISE_START_LOOK",
+              "label_fr": "Jetez un œil, je vous dois un café.",
+              "next": "",
+              "effects": {
+                "cash": -2.5,
+                "satisfaction": 1.0,
+                "relationship": {
+                  "patrick": 3
+                }
+              }
+            },
+            {
+              "id": "tuesday",
+              "label_key": "DLG_PATRICK_DAILY_NOISE_START_TUESDAY",
+              "label_fr": "On n'est pas mardi.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "patrick": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_victory",
+      "speaker_id": "luc",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_VICTORY_START",
+          "text_fr": "J'ai un colis pour vous ! La bonne adresse, le bon jour, le bon camion. J'ai vérifié trois fois. C'est un gâteau. Il est… il est un peu arrivé sur le côté.",
+          "choices": [
+            {
+              "id": "share",
+              "label_key": "DLG_LUC_VICTORY_START_SHARE",
+              "label_fr": "On le partage avec toute la salle.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "satisfaction": 6.0,
+                "relationship": {
+                  "luc": 6
+                }
+              }
+            },
+            {
+              "id": "perfect",
+              "label_key": "DLG_LUC_VICTORY_START_PERFECT",
+              "label_fr": "C'est la livraison la plus réussie de ta carrière.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 9
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_intro",
+      "speaker_id": "luc",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_INTRO_START",
+          "text_fr": "Livraison ! Un trombone, à signer là. … Vous n'avez pas commandé de trombone ? J'avais noté l'adresse. Sur l'autre camion.",
+          "choices": [
+            {
+              "id": "help",
+              "label_key": "DLG_LUC_INTRO_START_HELP",
+              "label_fr": "Viens, on trouve à qui il est.",
+              "next": "owner",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "luc": 6
+                }
+              }
+            },
+            {
+              "id": "sign",
+              "label_key": "DLG_LUC_INTRO_START_SIGN",
+              "label_fr": "Je signe. On verra bien.",
+              "next": "band",
+              "effects": {
+                "relationship": {
+                  "luc": 3
+                }
+              }
+            },
+            {
+              "id": "refuse",
+              "label_key": "DLG_LUC_INTRO_START_REFUSE",
+              "label_fr": "Reprends ton trombone, Luc.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": -3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "owner",
+          "text_key": "DLG_LUC_INTRO_OWNER",
+          "text_fr": "« Fanfare de Saint-Rémy, troisième pupitre. » C'était écrit sur l'étui ! Chapeau. Moi je lis surtout les panneaux. Après être passé.",
+          "choices": [
+            {
+              "id": "coffee",
+              "label_key": "DLG_LUC_INTRO_OWNER_COFFEE",
+              "label_fr": "Limonade avant de repartir ?",
+              "next": "",
+              "effects": {
+                "cash": -4.5,
+                "relationship": {
+                  "luc": 5
+                }
+              }
+            },
+            {
+              "id": "go",
+              "label_key": "DLG_LUC_INTRO_OWNER_GO",
+              "label_fr": "File, ils répètent à quatorze heures.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "band",
+          "text_key": "DLG_LUC_INTRO_BAND",
+          "text_fr": "Merci ! Vous me sauvez la tournée. Si la fanfare passe avec un air triste, c'est qu'il leur manque un trombone. Ça s'entend à peine.",
+          "choices": [
+            {
+              "id": "return_it",
+              "label_key": "DLG_LUC_INTRO_BAND_RETURN_IT",
+              "label_fr": "Je le leur rapporterai.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "luc": 2
+                }
+              }
+            },
+            {
+              "id": "wall",
+              "label_key": "DLG_LUC_INTRO_BAND_WALL",
+              "label_fr": "Il ira très bien au mur.",
+              "next": "",
+              "effects": {
+                "reputation": -1.0,
+                "satisfaction": 2.0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_leaflets",
+      "speaker_id": "luc",
+      "conditions": {
+        "not_flags": [
+          "vasseur_defeated"
+        ],
+        "once": true,
+        "min_day": 3,
+        "min_relationship": 42
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_LEAFLETS_START",
+          "text_fr": "J'ai fait une bêtise. BétonPlus m'a payé pour distribuer cinq cents tracts « Vendez, partez, respirez ». Je les ai tous livrés… dans le village d'à côté.",
+          "choices": [
+            {
+              "id": "genius",
+              "label_key": "DLG_LUC_LEAFLETS_START_GENIUS",
+              "label_fr": "Luc, c'est ta plus belle erreur.",
+              "next": "proud",
+              "effects": {
+                "reputation": 1.5,
+                "relationship": {
+                  "luc": 8
+                }
+              }
+            },
+            {
+              "id": "why",
+              "label_key": "DLG_LUC_LEAFLETS_START_WHY",
+              "label_fr": "Mais pourquoi avoir accepté ?",
+              "next": "why",
+              "effects": {}
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "text_key": "DLG_LUC_LEAFLETS_WHY",
+          "text_fr": "Le camion a besoin de freins. Enfin, un seul. L'autre marche. … Je voulais pas vous faire de tort.",
+          "choices": [
+            {
+              "id": "brakes",
+              "label_key": "DLG_LUC_LEAFLETS_WHY_BRAKES",
+              "label_fr": "Tiens, pour le frein. On ne plaisante pas avec ça.",
+              "next": "",
+              "effects": {
+                "cash": -15.0,
+                "relationship": {
+                  "luc": 12
+                }
+              }
+            },
+            {
+              "id": "forgive",
+              "label_key": "DLG_LUC_LEAFLETS_WHY_FORGIVE",
+              "label_fr": "Je sais, Luc. Sans rancune.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "proud",
+          "text_key": "DLG_LUC_LEAFLETS_PROUD",
+          "text_fr": "Une erreur… exprès, alors ? Je peux dire que c'était exprès ? Ma mère va être tellement fière.",
+          "choices": [
+            {
+              "id": "purpose",
+              "label_key": "DLG_LUC_LEAFLETS_PROUD_PURPOSE",
+              "label_fr": "C'était exprès depuis le début.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 3
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_famous",
+      "speaker_id": "luc",
+      "conditions": {
+        "once": true,
+        "min_reputation": 50
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_FAMOUS_START",
+          "text_fr": "Hier, un touriste m'a demandé la route du « bar dont tout le monde parle ». Je lui ai indiqué. Il est arrivé à la piscine. Mais il vous cherchait, vous !",
+          "choices": [
+            {
+              "id": "map",
+              "label_key": "DLG_LUC_FAMOUS_START_MAP",
+              "label_fr": "On va te dessiner un plan. Plastifié.",
+              "next": "",
+              "effects": {
+                "cash": -5.0,
+                "reputation": 1.0,
+                "relationship": {
+                  "luc": 6
+                }
+              }
+            },
+            {
+              "id": "pool",
+              "label_key": "DLG_LUC_FAMOUS_START_POOL",
+              "label_fr": "Et l'eau était bonne ?",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "luc": 3
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_daily_excuse",
+      "speaker_id": "luc",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_DAILY_EXCUSE_START",
+          "text_fr": "Je suis en retard, mais j'ai une excuse. Un canard. Je peux pas en dire plus, l'enquête est en cours.",
+          "choices": [
+            {
+              "id": "duck",
+              "label_key": "DLG_LUC_DAILY_EXCUSE_START_DUCK",
+              "label_fr": "Et le canard, il va bien ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 2.5
+                }
+              }
+            },
+            {
+              "id": "croissant",
+              "label_key": "DLG_LUC_DAILY_EXCUSE_START_CROISSANT",
+              "label_fr": "Mange un croissant, tu me raconteras.",
+              "next": "",
+              "effects": {
+                "cash": -2.4,
+                "relationship": {
+                  "luc": 3.5
+                }
+              }
+            },
+            {
+              "id": "late",
+              "label_key": "DLG_LUC_DAILY_EXCUSE_START_LATE",
+              "label_fr": "Hier, c'était une oie.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "luc": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luc_daily_shortcut",
+      "speaker_id": "luc",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_LUC_DAILY_SHORTCUT_START",
+          "text_fr": "J'ai trouvé un raccourci ! Il prend vingt minutes de plus, mais on voit la rivière.",
+          "choices": [
+            {
+              "id": "view",
+              "label_key": "DLG_LUC_DAILY_SHORTCUT_START_VIEW",
+              "label_fr": "La vue vaut bien un détour.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 2
+                }
+              }
+            },
+            {
+              "id": "boxes",
+              "label_key": "DLG_LUC_DAILY_SHORTCUT_START_BOXES",
+              "label_fr": "Tant que les cartons aiment la rivière.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "luc": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_victory",
+      "speaker_id": "rene",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_VICTORY_START",
+          "text_fr": "Il a payé, vous savez. Le petit Vasseur. Un café, et un pourboire tout rond : le prix d'une menthe à l'eau, celui de l'époque. Il n'a rien dit. Marcel aurait su quoi répondre. En moins bien que vous.",
+          "choices": [
+            {
+              "id": "extra_cup",
+              "label_key": "DLG_RENE_VICTORY_START_EXTRA_CUP",
+              "label_fr": "J'ai préparé un café de plus. Pour lui.",
+              "next": "toast",
+              "effects": {
+                "cash": -2.5,
+                "reputation": 2.0,
+                "relationship": {
+                  "rene": 10
+                }
+              }
+            },
+            {
+              "id": "quiet",
+              "label_key": "DLG_RENE_VICTORY_START_QUIET",
+              "label_fr": "On est bien, là. On ne dit rien.",
+              "next": "",
+              "effects": {
+                "satisfaction": 3.0,
+                "relationship": {
+                  "rene": 8
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "toast",
+          "text_key": "DLG_RENE_VICTORY_TOAST",
+          "text_fr": "À Marcel. Au village. Et au café de trop, qui ne l'est jamais. … Il est un peu fort. Il l'a toujours été.",
+          "choices": [
+            {
+              "id": "cheers",
+              "label_key": "DLG_RENE_VICTORY_TOAST_CHEERS",
+              "label_fr": "À Marcel.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_recipe",
+      "speaker_id": "rene",
+      "conditions": {
+        "once": true,
+        "letters_read": [
+          "letter_2"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_RECIPE_START",
+          "text_fr": "Il vous a parlé de la recette, hein ? Quarante ans que je devine. J'ai trouvé la pomme en 1989 et le caramel en 2006. Le troisième, il l'a emporté.",
+          "choices": [
+            {
+              "id": "taste",
+              "label_key": "DLG_RENE_RECIPE_START_TASTE",
+              "label_fr": "On goûte, et on cherche ensemble.",
+              "next": "taste",
+              "effects": {
+                "cash": -5.9,
+                "relationship": {
+                  "rene": 8
+                }
+              }
+            },
+            {
+              "id": "secret",
+              "label_key": "DLG_RENE_RECIPE_START_SECRET",
+              "label_fr": "Il m'a fait promettre de ne rien dire.",
+              "next": "promise",
+              "effects": {
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "taste",
+          "text_key": "DLG_RENE_RECIPE_TASTE",
+          "text_fr": "Attendez… C'est frais. Au fond, là. Comme quand la cloche sonne en hiver. Je l'ai sur le bout de la langue. Littéralement.",
+          "choices": [
+            {
+              "id": "bell",
+              "label_key": "DLG_RENE_RECIPE_TASTE_BELL",
+              "label_fr": "« Comme la cloche »… Je note.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            },
+            {
+              "id": "another",
+              "label_key": "DLG_RENE_RECIPE_TASTE_ANOTHER",
+              "label_fr": "Demain, on regoûte.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "promise",
+          "text_key": "DLG_RENE_RECIPE_PROMISE",
+          "text_fr": "Une promesse à Marcel, ça se tient. Même quand ça m'agace. Surtout quand ça m'agace.",
+          "choices": [
+            {
+              "id": "hint",
+              "label_key": "DLG_RENE_RECIPE_PROMISE_HINT",
+              "label_fr": "Je vous préviens si vous chauffez.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_flood",
+      "speaker_id": "rene",
+      "conditions": {
+        "once": true,
+        "letters_read": [
+          "letter_4"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_FLOOD_START",
+          "text_fr": "La crue de 1986. L'eau montait jusque-là, regardez, la marque est sous la peinture. Au matin il ne restait que le comptoir. Et Marcel, assis dessus, qui faisait du café sur un réchaud.",
+          "choices": [
+            {
+              "id": "then",
+              "label_key": "DLG_RENE_FLOOD_START_THEN",
+              "label_fr": "Et ensuite ?",
+              "next": "then",
+              "effects": {
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            },
+            {
+              "id": "mark",
+              "label_key": "DLG_RENE_FLOOD_START_MARK",
+              "label_fr": "On va dégager cette marque, qu'on la voie.",
+              "next": "",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "rene": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "then",
+          "text_key": "DLG_RENE_FLOOD_THEN",
+          "text_fr": "Ensuite ils sont tous venus. Avec des seaux, des briques, une porte de grange. La vôtre, tiens, la porte. Personne n'a envoyé de facture. Vasseur, lui, cherche encore à qui il doit racheter.",
+          "choices": [
+            {
+              "id": "everyone",
+              "label_key": "DLG_RENE_FLOOD_THEN_EVERYONE",
+              "label_fr": "À tout le monde, donc.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "rene": 6
+                }
+              }
+            },
+            {
+              "id": "door",
+              "label_key": "DLG_RENE_FLOOD_THEN_DOOR",
+              "label_fr": "Je me disais bien qu'elle sentait le foin.",
+              "next": "",
+              "effects": {
+                "satisfaction": 2.0,
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_intro",
+      "speaker_id": "rene",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_INTRO_START",
+          "text_fr": "Vous ouvrez avec quatre minutes de retard sur le clocher, qui en a déjà quatre. Marcel l'aurait fait autrement. En moins bien.",
+          "choices": [
+            {
+              "id": "creme",
+              "label_key": "DLG_RENE_INTRO_START_CREME",
+              "label_fr": "Votre crème est déjà prêt, René.",
+              "next": "marcel",
+              "effects": {
+                "cash": -4.4,
+                "relationship": {
+                  "rene": 6
+                }
+              }
+            },
+            {
+              "id": "about",
+              "label_key": "DLG_RENE_INTRO_START_ABOUT",
+              "label_fr": "Vous le connaissiez bien ?",
+              "next": "marcel",
+              "effects": {
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            },
+            {
+              "id": "later",
+              "label_key": "DLG_RENE_INTRO_START_LATER",
+              "label_fr": "Une minute, j'allume la machine.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": -1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "marcel",
+          "text_key": "DLG_RENE_INTRO_MARCEL",
+          "text_fr": "Soixante ans d'amitié et un seul désaccord : il prétendait que son café était bon. Il vous a laissé des lettres. Une à la fois, il a dit. Il savait que vous sauteriez à la fin.",
+          "choices": [
+            {
+              "id": "letters",
+              "label_key": "DLG_RENE_INTRO_MARCEL_LETTERS",
+              "label_fr": "Combien de lettres ?",
+              "next": "letters",
+              "effects": {}
+            },
+            {
+              "id": "patient",
+              "label_key": "DLG_RENE_INTRO_MARCEL_PATIENT",
+              "label_fr": "J'attendrai mon tour.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "letters",
+          "text_key": "DLG_RENE_INTRO_LETTERS",
+          "text_fr": "Cinq. Six, si on compte celle qu'il m'a écrite pour me réclamer son échelle. Remboursez la dette, écoutez les gens, et elles viendront toutes seules.",
+          "choices": [
+            {
+              "id": "ladder",
+              "label_key": "DLG_RENE_INTRO_LETTERS_LADDER",
+              "label_fr": "Et l'échelle ?",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            },
+            {
+              "id": "thanks",
+              "label_key": "DLG_RENE_INTRO_LETTERS_THANKS",
+              "label_fr": "Merci, René.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_daily_paper",
+      "speaker_id": "rene",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_DAILY_PAPER_START",
+          "text_fr": "L'Écho annonce du soleil. Donc prenez un parapluie. Page quatre, ils se sont encore trompés sur la hauteur du clocher.",
+          "choices": [
+            {
+              "id": "umbrella",
+              "label_key": "DLG_RENE_DAILY_PAPER_START_UMBRELLA",
+              "label_fr": "J'en ai onze aux objets trouvés.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "rene": 2
+                }
+              }
+            },
+            {
+              "id": "letter",
+              "label_key": "DLG_RENE_DAILY_PAPER_START_LETTER",
+              "label_fr": "Écrivez-leur, vous leur manquez.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 1.5,
+                  "camille": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rene_daily_memory",
+      "speaker_id": "rene",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_RENE_DAILY_MEMORY_START",
+          "text_fr": "À cette heure-ci, Marcel tapait deux coups sur la machine. Le premier pour la réveiller, le second pour s'excuser.",
+          "choices": [
+            {
+              "id": "tap",
+              "label_key": "DLG_RENE_DAILY_MEMORY_START_TAP",
+              "label_fr": "Comme ça ? *toc, toc*",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "rene": 3
+                }
+              }
+            },
+            {
+              "id": "creme",
+              "label_key": "DLG_RENE_DAILY_MEMORY_START_CREME",
+              "label_fr": "Un crème, pour la route des souvenirs.",
+              "next": "",
+              "effects": {
+                "cash": -4.4,
+                "relationship": {
+                  "rene": 4
+                }
+              }
+            },
+            {
+              "id": "warranty",
+              "label_key": "DLG_RENE_DAILY_MEMORY_START_WARRANTY",
+              "label_fr": "Ça annule la garantie, non ?",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "rene": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_victory",
+      "speaker_id": "camille",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_VICTORY_START",
+          "text_fr": "J'ai la une ! « Le Dernier Comptoir reste le premier. » Mon rédacteur en chef a pleuré. Il dit que c'est le prix de l'encre, mais je sais reconnaître une larme.",
+          "choices": [
+            {
+              "id": "frame",
+              "label_key": "DLG_CAMILLE_VICTORY_START_FRAME",
+              "label_fr": "On l'encadre, et tout de suite.",
+              "next": "",
+              "effects": {
+                "reputation": 3.0,
+                "relationship": {
+                  "camille": 6
+                }
+              }
+            },
+            {
+              "id": "quote",
+              "label_key": "DLG_CAMILLE_VICTORY_START_QUOTE",
+              "label_fr": "Je peux relire ma citation ?",
+              "next": "quote",
+              "effects": {
+                "relationship": {
+                  "camille": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "quote",
+          "text_key": "DLG_CAMILLE_VICTORY_QUOTE",
+          "text_fr": "« Un café de plus, toujours. » C'est bien vous qui l'avez dit ? Trop tard, c'est imprimé. En gros.",
+          "choices": [
+            {
+              "id": "perfect",
+              "label_key": "DLG_CAMILLE_VICTORY_QUOTE_PERFECT",
+              "label_fr": "C'était Marcel. Mais laissez.",
+              "next": "",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "camille": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_bad_press",
+      "speaker_id": "camille",
+      "conditions": {
+        "once": true,
+        "min_day": 2,
+        "max_reputation": 30
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_BAD_PRESS_START",
+          "text_fr": "J'ai reçu onze lettres de lecteurs sur votre bar. Dix se plaignent. La onzième est de Gérard, il demande qu'on ne touche pas à son tabouret. Un commentaire ?",
+          "choices": [
+            {
+              "id": "honest",
+              "label_key": "DLG_CAMILLE_BAD_PRESS_START_HONEST",
+              "label_fr": "Ils ont raison. On fait mieux dès demain.",
+              "next": "honest",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "camille": 4
+                }
+              }
+            },
+            {
+              "id": "visit",
+              "label_key": "DLG_CAMILLE_BAD_PRESS_START_VISIT",
+              "label_fr": "Passez une heure derrière le comptoir. Vous jugerez.",
+              "next": "honest",
+              "effects": {
+                "reputation": 1.5,
+                "satisfaction": 2.0,
+                "relationship": {
+                  "camille": 6
+                }
+              }
+            },
+            {
+              "id": "no_comment",
+              "label_key": "DLG_CAMILLE_BAD_PRESS_START_NO_COMMENT",
+              "label_fr": "Aucun commentaire.",
+              "next": "",
+              "effects": {
+                "reputation": -1.0,
+                "relationship": {
+                  "camille": -2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "honest",
+          "text_key": "DLG_CAMILLE_BAD_PRESS_HONEST",
+          "text_fr": "Ça, c'est une vraie réponse. Je peux vous citer ? Trop tard, c'est noté.",
+          "choices": [
+            {
+              "id": "ok",
+              "label_key": "DLG_CAMILLE_BAD_PRESS_HONEST_OK",
+              "label_fr": "Mettez juste la bonne date.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_intro",
+      "speaker_id": "camille",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_INTRO_START",
+          "text_fr": "Camille, L'Écho de Loirette ! C'est mon premier vrai sujet. Avant, j'avais « Le rond-point fête ses dix ans ». Alors, pourquoi reprendre un bar endetté ?",
+          "choices": [
+            {
+              "id": "truth",
+              "label_key": "DLG_CAMILLE_INTRO_START_TRUTH",
+              "label_fr": "Parce que sans lui, on ne se croiserait plus.",
+              "next": "quote",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "camille": 4
+                }
+              }
+            },
+            {
+              "id": "drama",
+              "label_key": "DLG_CAMILLE_INTRO_START_DRAMA",
+              "label_fr": "Pour l'argent, la gloire et les croissants.",
+              "next": "quote",
+              "effects": {
+                "reputation": 1.0,
+                "satisfaction": 2.0,
+                "relationship": {
+                  "camille": 3
+                }
+              }
+            },
+            {
+              "id": "off",
+              "label_key": "DLG_CAMILLE_INTRO_START_OFF",
+              "label_fr": "Hors micro : je n'en sais trop rien.",
+              "next": "off",
+              "effects": {
+                "relationship": {
+                  "camille": 6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "quote",
+          "text_key": "DLG_CAMILLE_INTRO_QUOTE",
+          "text_fr": "Oh, c'est bien, ça. Je peux vous citer ? Trop tard, c'est noté.",
+          "choices": [
+            {
+              "id": "fine",
+              "label_key": "DLG_CAMILLE_INTRO_QUOTE_FINE",
+              "label_fr": "Alors écrivez « comptoir » avec un P.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            },
+            {
+              "id": "pie",
+              "label_key": "DLG_CAMILLE_INTRO_QUOTE_PIE",
+              "label_fr": "Une part de tarte pour la presse ?",
+              "next": "",
+              "effects": {
+                "cash": -5.6,
+                "relationship": {
+                  "camille": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "off",
+          "text_key": "DLG_CAMILLE_INTRO_OFF",
+          "text_fr": "Personne ne me dit jamais « hors micro » ! C'est le plus beau jour de ma carrière. Je n'écrirai rien. C'est affreux. Mais je n'écrirai rien.",
+          "choices": [
+            {
+              "id": "trust",
+              "label_key": "DLG_CAMILLE_INTRO_OFF_TRUST",
+              "label_fr": "Je vous fais confiance.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_investigation",
+      "speaker_id": "camille",
+      "conditions": {
+        "once": true,
+        "letters_read": [
+          "letter_4"
+        ],
+        "not_flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_INVESTIGATION_START",
+          "text_fr": "La « Résidence Les Terrasses du Bar » : j'ai vu les plans. Pas de terrasse. Pas de bar. Même pas un banc. Il me manque une preuve que Marcel avait refusé.",
+          "choices": [
+            {
+              "id": "give",
+              "label_key": "DLG_CAMILLE_INVESTIGATION_START_GIVE",
+              "label_fr": "Voici sa lettre. Publiez-la.",
+              "next": "publish",
+              "effects": {
+                "reputation": 3.0,
+                "relationship": {
+                  "camille": 8,
+                  "maire_henri": -3
+                }
+              }
+            },
+            {
+              "id": "anonymous",
+              "label_key": "DLG_CAMILLE_INVESTIGATION_START_ANONYMOUS",
+              "label_fr": "Citez « une source proche du comptoir ».",
+              "next": "publish",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "camille": 5
+                }
+              }
+            },
+            {
+              "id": "private",
+              "label_key": "DLG_CAMILLE_INVESTIGATION_START_PRIVATE",
+              "label_fr": "Cette lettre, je la garde pour moi.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": -3,
+                  "rene": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "publish",
+          "text_key": "DLG_CAMILLE_INVESTIGATION_PUBLISH",
+          "text_fr": "« Vous pouvez acheter les murs, petit. Pas les coudes qui sont posés dessus. » … Je n'aurai jamais un meilleur titre. Jamais.",
+          "choices": [
+            {
+              "id": "print",
+              "label_key": "DLG_CAMILLE_INVESTIGATION_PUBLISH_PRINT",
+              "label_fr": "Gardez-moi un exemplaire.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_daily_scoop",
+      "speaker_id": "camille",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_DAILY_SCOOP_START",
+          "text_fr": "Conférence de rédaction : on hésite entre « Une poule traverse la route » et « La route traverse la poule ». Votre avis ?",
+          "choices": [
+            {
+              "id": "first",
+              "label_key": "DLG_CAMILLE_DAILY_SCOOP_START_FIRST",
+              "label_fr": "La première. Pensez à la poule.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            },
+            {
+              "id": "second",
+              "label_key": "DLG_CAMILLE_DAILY_SCOOP_START_SECOND",
+              "label_fr": "La seconde, on veut savoir la suite.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            },
+            {
+              "id": "interview",
+              "label_key": "DLG_CAMILLE_DAILY_SCOOP_START_INTERVIEW",
+              "label_fr": "Avez-vous interrogé la poule ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camille_daily_photo",
+      "speaker_id": "camille",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_CAMILLE_DAILY_PHOTO_START",
+          "text_fr": "Ne bougez plus ! … Ah, vous avez cligné. C'est la rubrique « Ceux qui font la Loirette ». La semaine dernière, c'était un tilleul.",
+          "choices": [
+            {
+              "id": "again",
+              "label_key": "DLG_CAMILLE_DAILY_PHOTO_START_AGAIN",
+              "label_fr": "On la refait, avec toute la salle.",
+              "next": "",
+              "effects": {
+                "reputation": 0.5,
+                "satisfaction": 1.0,
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            },
+            {
+              "id": "tree",
+              "label_key": "DLG_CAMILLE_DAILY_PHOTO_START_TREE",
+              "label_fr": "Et il a cligné, le tilleul ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "camille": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_victory",
+      "speaker_id": "maire_henri",
+      "conditions": {
+        "once": true,
+        "flags": [
+          "vasseur_defeated"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_VICTORY_START",
+          "text_fr": "En tant que Maire, je vous remets la médaille du village. En tant que client, je vous signale qu'elle est en chocolat, le budget est ce qu'il est.",
+          "choices": [
+            {
+              "id": "wear",
+              "label_key": "DLG_MAIRE_VICTORY_START_WEAR",
+              "label_fr": "Je la porterai jusqu'à ce qu'elle fonde.",
+              "next": "",
+              "effects": {
+                "reputation": 3.0,
+                "relationship": {
+                  "maire_henri": 6
+                }
+              }
+            },
+            {
+              "id": "share",
+              "label_key": "DLG_MAIRE_VICTORY_START_SHARE",
+              "label_fr": "On la casse en morceaux pour tout le monde ?",
+              "next": "speech",
+              "effects": {
+                "satisfaction": 5.0,
+                "relationship": {
+                  "maire_henri": 5
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "text_key": "DLG_MAIRE_VICTORY_SPEECH",
+          "text_fr": "Voilà. Voilà exactement ce que je voulais dire dans mon discours, et qui m'aurait pris quarante minutes.",
+          "choices": [
+            {
+              "id": "mercy",
+              "label_key": "DLG_MAIRE_VICTORY_SPEECH_MERCY",
+              "label_fr": "La fanfare vous remercie, Monsieur le Maire.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "maire_henri": 3
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_notebook",
+      "speaker_id": "maire_henri",
+      "conditions": {
+        "once": true,
+        "letters_read": [
+          "letter_3"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_NOTEBOOK_START",
+          "text_fr": "On me dit que vous avez retrouvé un certain carnet. Et que j'y figurerais. Deux fois. En tant que Maire, je conteste. En tant que client… combien ?",
+          "choices": [
+            {
+              "id": "erase",
+              "label_key": "DLG_MAIRE_NOTEBOOK_START_ERASE",
+              "label_fr": "Je n'ai rien lu, Monsieur le Maire.",
+              "next": "relief",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 9
+                }
+              }
+            },
+            {
+              "id": "bill",
+              "label_key": "DLG_MAIRE_NOTEBOOK_START_BILL",
+              "label_fr": "Dix-huit euros. Dont un apéritif « électoral ».",
+              "next": "paid",
+              "effects": {
+                "cash": 18.0,
+                "relationship": {
+                  "maire_henri": -1
+                }
+              }
+            },
+            {
+              "id": "frame",
+              "label_key": "DLG_MAIRE_NOTEBOOK_START_FRAME",
+              "label_fr": "La page est déjà encadrée.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "satisfaction": 4.0,
+                "relationship": {
+                  "maire_henri": -6
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "relief",
+          "text_key": "DLG_MAIRE_NOTEBOOK_RELIEF",
+          "text_fr": "Voilà une administration du comptoir exemplaire. Je m'en souviendrai le jour où un certain permis arrivera sur mon bureau.",
+          "choices": [
+            {
+              "id": "permit",
+              "label_key": "DLG_MAIRE_NOTEBOOK_RELIEF_PERMIT",
+              "label_fr": "Je n'en doute pas.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "text_key": "DLG_MAIRE_NOTEBOOK_PAID",
+          "text_fr": "Le voici, en pièces. Et pour l'apéritif de 2008 : j'ai perdu cette élection-là de onze voix. Marcel m'a consolé jusqu'à minuit. Il ne m'a compté qu'un verre.",
+          "choices": [
+            {
+              "id": "on_house",
+              "label_key": "DLG_MAIRE_NOTEBOOK_PAID_ON_HOUSE",
+              "label_fr": "Le prochain est pour la maison.",
+              "next": "",
+              "effects": {
+                "cash": -5.9,
+                "relationship": {
+                  "maire_henri": 8
+                }
+              }
+            },
+            {
+              "id": "count",
+              "label_key": "DLG_MAIRE_NOTEBOOK_PAID_COUNT",
+              "label_fr": "Le compte est bon.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_intro",
+      "speaker_id": "maire_henri",
+      "conditions": {
+        "once": true
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_INTRO_START",
+          "text_fr": "En tant que Maire, et surtout en tant que client, je vous souhaite la bienvenue. J'avais préparé un discours. Il fait onze pages. Vous avez une minute ?",
+          "choices": [
+            {
+              "id": "listen",
+              "label_key": "DLG_MAIRE_INTRO_START_LISTEN",
+              "label_fr": "Je coupe la machine. Je vous écoute.",
+              "next": "speech",
+              "effects": {
+                "satisfaction": -2.0,
+                "relationship": {
+                  "maire_henri": 7
+                }
+              }
+            },
+            {
+              "id": "summary",
+              "label_key": "DLG_MAIRE_INTRO_START_SUMMARY",
+              "label_fr": "La version comptoir : une phrase et un café.",
+              "next": "short",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "maire_henri": 5
+                }
+              }
+            },
+            {
+              "id": "concrete",
+              "label_key": "DLG_MAIRE_INTRO_START_CONCRETE",
+              "label_fr": "Et BétonPlus, Monsieur le Maire ?",
+              "next": "concrete",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "maire_henri": -2
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "speech",
+          "text_key": "DLG_MAIRE_INTRO_SPEECH",
+          "text_fr": "« … et c'est pourquoi, chers administrés, un village sans bar n'est qu'un rond-point avec des volets. » Merci. D'habitude, on me coupe page deux.",
+          "choices": [
+            {
+              "id": "clap",
+              "label_key": "DLG_MAIRE_INTRO_SPEECH_CLAP",
+              "label_fr": "*applaudir*",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "maire_henri": 4
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "short",
+          "text_key": "DLG_MAIRE_INTRO_SHORT",
+          "text_fr": "« Tenez bon. » Tiens. C'est vrai que c'est mieux. Ne le dites pas à ma secrétaire, elle a tapé les onze pages.",
+          "choices": [
+            {
+              "id": "hold",
+              "label_key": "DLG_MAIRE_INTRO_SHORT_HOLD",
+              "label_fr": "On tiendra bon.",
+              "next": "",
+              "effects": {
+                "reputation": 0.5,
+                "relationship": {
+                  "maire_henri": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "concrete",
+          "text_key": "DLG_MAIRE_INTRO_CONCRETE",
+          "text_fr": "Un dossier est un dossier. Je le lis, je le relis, je le pose sous la pile. La pile est haute. Je dis cela en tant que client.",
+          "choices": [
+            {
+              "id": "pile",
+              "label_key": "DLG_MAIRE_INTRO_CONCRETE_PILE",
+              "label_fr": "Vive la pile, Monsieur le Maire.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 5
+                }
+              }
+            },
+            {
+              "id": "clear",
+              "label_key": "DLG_MAIRE_INTRO_CONCRETE_CLEAR",
+              "label_fr": "J'aimerais une réponse claire.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "maire_henri": -2
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_permit",
+      "speaker_id": "maire_henri",
+      "conditions": {
+        "not_flags": [
+          "vasseur_defeated"
+        ],
+        "once": true,
+        "min_day": 4
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_PERMIT_START",
+          "text_fr": "Le permis de BétonPlus est remonté en haut de la pile. Quelqu'un a rangé mon bureau. Je dois rendre un avis, et j'ai horreur d'avoir un avis.",
+          "choices": [
+            {
+              "id": "petition",
+              "label_key": "DLG_MAIRE_PERMIT_START_PETITION",
+              "label_fr": "Voici soixante signatures. Dont trois lisibles.",
+              "next": "petition",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "monique": 3,
+                  "maire_henri": 3
+                }
+              }
+            },
+            {
+              "id": "reread",
+              "label_key": "DLG_MAIRE_PERMIT_START_REREAD",
+              "label_fr": "Un café, et on relit le dossier ensemble.",
+              "next": "reread",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "maire_henri": 7
+                }
+              }
+            },
+            {
+              "id": "threat",
+              "label_key": "DLG_MAIRE_PERMIT_START_THREAT",
+              "label_fr": "Le village s'en souviendra aux élections.",
+              "next": "",
+              "effects": {
+                "reputation": 1.0,
+                "relationship": {
+                  "maire_henri": -7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "petition",
+          "text_key": "DLG_MAIRE_PERMIT_PETITION",
+          "text_fr": "Soixante ! Nous ne sommes que… enfin, avec les chats, ça se tient. Parfait : devant la volonté populaire, je m'incline. C'est très reposant.",
+          "choices": [
+            {
+              "id": "bow",
+              "label_key": "DLG_MAIRE_PERMIT_PETITION_BOW",
+              "label_fr": "La démocratie vous va bien.",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 3
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "reread",
+          "text_key": "DLG_MAIRE_PERMIT_REREAD",
+          "text_fr": "Attendez. Page six : « démolition d'un local à usage inconnu ». Inconnu ! J'y ai fêté mes trois mandats ! Avis défavorable. Vous avez un stylo ?",
+          "choices": [
+            {
+              "id": "pen",
+              "label_key": "DLG_MAIRE_PERMIT_REREAD_PEN",
+              "label_fr": "Prenez le rouge.",
+              "next": "",
+              "effects": {
+                "reputation": 2.0,
+                "relationship": {
+                  "maire_henri": 4
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_daily_ribbon",
+      "speaker_id": "maire_henri",
+      "conditions": {},
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_DAILY_RIBBON_START",
+          "text_fr": "J'inaugure un banc à onze heures et sa plaque à midi. Entre les deux, je suis un homme libre.",
+          "choices": [
+            {
+              "id": "espresso",
+              "label_key": "DLG_MAIRE_DAILY_RIBBON_START_ESPRESSO",
+              "label_fr": "Un petit noir de la République ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 2
+                }
+              }
+            },
+            {
+              "id": "offer",
+              "label_key": "DLG_MAIRE_DAILY_RIBBON_START_OFFER",
+              "label_fr": "Celui-ci, c'est la maison qui l'inaugure.",
+              "next": "",
+              "effects": {
+                "cash": -2.5,
+                "relationship": {
+                  "maire_henri": 3.5
+                }
+              }
+            },
+            {
+              "id": "bench",
+              "label_key": "DLG_MAIRE_DAILY_RIBBON_START_BENCH",
+              "label_fr": "Un banc de plus où parler de vous.",
+              "next": "",
+              "effects": {
+                "satisfaction": 1.0,
+                "relationship": {
+                  "maire_henri": 0.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maire_daily_clock",
+      "speaker_id": "maire_henri",
+      "conditions": {
+        "min_day": 2
+      },
+      "nodes": [
+        {
+          "id": "start",
+          "text_key": "DLG_MAIRE_DAILY_CLOCK_START",
+          "text_fr": "On me réclame encore de remettre le clocher à l'heure. Mais si je le fais, tout le village sera en avance. Vous imaginez le désordre ?",
+          "choices": [
+            {
+              "id": "keep",
+              "label_key": "DLG_MAIRE_DAILY_CLOCK_START_KEEP",
+              "label_fr": "Gardez nos quatre minutes, Monsieur le Maire.",
+              "next": "",
+              "effects": {
+                "reputation": 0.5,
+                "relationship": {
+                  "maire_henri": 2
+                }
+              }
+            },
+            {
+              "id": "vote",
+              "label_key": "DLG_MAIRE_DAILY_CLOCK_START_VOTE",
+              "label_fr": "Un référendum ?",
+              "next": "",
+              "effects": {
+                "relationship": {
+                  "maire_henri": 1.5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "letters": [
+    {
+      "id": "letter_1",
+      "title_fr": "La clé, la dette et le café",
+      "body_fr": "Cher neveu, chère nièce, ou les deux,\n\nLe notaire a renversé son café sur le dossier, alors j'écris large. Si tu lis ceci, le comptoir est à toi. La dette aussi. Je t'ai laissé 450 euros dans la caisse : ne remercie pas, il devait y en avoir 500.\n\nTrois conseils. La machine se réveille d'un coup de paume, à gauche. Gérard se calme d'un café, à droite. Et prépare toujours un café de plus que le nombre de clients. Ne demande pas pourquoi, tu verras.\n\nOn va te parler de mon apéritif. Tout le monde veut la recette. Réponds que c'est un secret de famille. C'est vrai, puisque tu ne la connais pas.\n\nJ'ai confié d'autres lettres à René. Il fera semblant de les avoir perdues.\n\nTon oncle Marcel\n\nP.-S. : si un monsieur très poli te propose d'acheter, offre-lui une chaise. Bancale.",
+      "unlock": {
+        "min_day": 1
+      }
+    },
+    {
+      "id": "letter_2",
+      "title_fr": "La photo sous le tiroir-caisse",
+      "body_fr": "Tu as passé les premiers jours. Bravo. Moi, j'avais fermé le deuxième, à cause d'une histoire de piano.\n\nSous le tiroir-caisse, il y a une photo. C'est l'inauguration, en 1984. À gauche, René, avec des cheveux. Au fond, Monique, qui corrige l'enseigne. Devant, un gamin avec une menthe à l'eau trop grande pour lui. Retiens bien ce gamin.\n\nCe jour-là, j'ai compris une chose : les gens n'entraient pas pour boire. Ils entraient pour voir qui était entré.\n\nPour la recette, je te donne le premier ingrédient : le jus de pomme des Vergers du Coteau. Le deuxième colle aux dents. René en a deviné deux en quarante ans, ne l'aide pas trop vite, ça l'occupe.\n\nMarcel",
+      "unlock": {
+        "any": [
+          {
+            "min_day": 3
+          },
+          {
+            "debt_paid": 750
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter_3",
+      "title_fr": "Le carnet que personne n'a retrouvé",
+      "body_fr": "On t'a dit que le carnet de crédit avait disparu. C'est faux. Je l'ai caché, et j'ai bien fait : la moitié du village est dedans, le Maire deux fois.\n\nTu trouveras des cafés, des croissants, une roue de vélo et un hiver entier de chocolats chauds. N'essaie pas de te faire rembourser. Regarde plutôt les dates. Chaque ligne, c'est un mauvais jour de quelqu'un.\n\nPage douze, il y a ceci : « Le petit Vasseur : une menthe à l'eau. Son père a perdu l'atelier. Il paiera quand il sera grand. »\n\nIl est devenu grand. Il a surtout acheté le terrain d'à côté, puis celui d'après. Je crois qu'il ne veut pas de mon bar. Il veut effacer la page douze.\n\nLe deuxième ingrédient, c'est le caramel du Lavoir. Mou, fondu, pas brûlé. J'ai perdu trois casseroles à l'apprendre.\n\nMarcel",
+      "unlock": {
+        "min_day": 4,
+        "any": [
+          {
+            "debt_paid": 1500
+          },
+          {
+            "relationship": {
+              "rene": 75
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter_4",
+      "title_fr": "Ma réponse à BétonPlus",
+      "body_fr": "Voici le double de la lettre que j'ai envoyée à M. Vasseur. J'ai gardé le brouillon, il est plus poli.\n\n« Cher Monsieur, cher petit,\n\nVotre offre est généreuse. Votre immeuble s'appelle \"Les Terrasses du Bar\", et j'ai cherché sur le plan : il n'y a ni terrasse, ni bar. Vous avez gardé le nom et jeté le reste.\n\nVous avez racheté ma dette à la banque pour que je plie. C'est malin. Vous pouvez acheter les murs, petit. Pas les coudes qui sont posés dessus.\n\nVotre menthe à l'eau vous attend. Elle est toujours sur le carnet. »\n\nIl n'a jamais répondu. Maintenant tu sais : chaque euro que tu rembourses, tu le lui reprends. Tranche après tranche. Sans te fâcher.\n\nPour la recette : le troisième ingrédient se vend au clocher, sans en venir.\n\nMarcel",
+      "unlock": {
+        "any": [
+          {
+            "debt_paid": 2250
+          },
+          {
+            "upgrade": "reno_arriere_salle"
+          },
+          {
+            "min_day": 8,
+            "relationship": {
+              "monique": 70
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "letter_5",
+      "title_fr": "Pourquoi je n'ai jamais vendu",
+      "body_fr": "Si René t'a donné celle-ci, c'est que la dette est soldée. Assieds-toi. Pas sur la chaise bancale.\n\nAvec cette lettre, il y a l'acte de propriété. Lis le dos. En 1986, la crue a tout emporté sauf le comptoir. J'allais partir. Le lendemain, ils étaient tous là, avec des briques, des seaux et une porte de grange. Au dos de l'acte, ils ont signé. Quarante-trois noms. Je n'ai jamais vendu parce que ce n'était pas à moi. Sur le papier, si. Mais seulement sur le papier.\n\nMoi, je gardais la place au chaud. Maintenant, c'est toi.\n\nLa recette : pomme du Coteau, caramel du Lavoir, une pastille du Clocher. Voilà. Ça n'a rien d'extraordinaire. Le secret, c'est que je ne l'ai jamais bu seul.\n\nEt le café de plus ? Il est pour celui qui va pousser la porte. Il y a toujours quelqu'un qui va pousser la porte. Si c'est le petit Vasseur, sers-le comme les autres.\n\nJe suis fier de toi. J'aurais fait autrement. En moins bien.\n\nMarcel",
+      "unlock": {
+        "debt_paid": 3000
+      }
+    }
+  ]
+}
