@@ -1,0 +1,22 @@
+[Unit]
+Description=Le Dernier Comptoir — serveur dédié
+After=network.target
+
+[Service]
+Type=exec
+User=comptoir
+Group=comptoir
+WorkingDirectory=/opt/le-dernier-comptoir
+StateDirectory=le-dernier-comptoir
+Environment=HOME=/var/lib/le-dernier-comptoir
+Environment=SAVE_DIR=/var/lib/le-dernier-comptoir/saves
+ExecStart=/opt/le-dernier-comptoir/run_dedicated_server.sh
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
