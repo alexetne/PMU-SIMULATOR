@@ -17,14 +17,21 @@ var resolution := Vector2i(1920, 1080)
 var fullscreen := false
 var vsync_mode: DisplayServer.VSyncMode = DisplayServer.VSYNC_ENABLED
 var max_fps := 60
+var _preserve_cli_uncapped := false
 
 
 func _ready() -> void:
-	if DisplayServer.get_name() == "headless":
+	if _is_headless():
 		return
+	# Preserve CLI --disable-vsync / --max-fps 0 overrides during initial load (benchmarks/profiling).
+	_preserve_cli_uncapped = DisplayServer.window_get_vsync_mode() == DisplayServer.VSYNC_DISABLED
 	load_settings()
-	get_tree().node_added.connect(_on_node_added)
-	get_window().size_changed.connect(_apply_scale)
+	var tree := get_tree()
+	if tree != null:
+		tree.node_added.connect(_on_node_added)
+	var window := get_window()
+	if window != null:
+		window.size_changed.connect(_apply_scale)
 
 
 func load_settings() -> void:
@@ -79,10 +86,22 @@ func set_quality(preset: int) -> void:
 	quality_changed.emit(quality)
 
 
+func apply_quality_transient(preset: int) -> void:
+	## Applies a preset at runtime without overwriting user://settings.cfg (benchmarks/tests).
+	if preset < Quality.LOW or preset > Quality.HIGH:
+		return
+	var changed := preset != quality
+	quality = preset
+	_apply_quality()
+	if changed:
+		quality_changed.emit(quality)
+
+
 func set_display_options(size: Vector2i, use_fullscreen: bool,
 		vsync: DisplayServer.VSyncMode, fps_cap: int) -> void:
 	if size.x <= 0 or size.y <= 0 or fps_cap < 0:
 		return
+	_preserve_cli_uncapped = false
 	resolution = size
 	fullscreen = use_fullscreen
 	vsync_mode = vsync
@@ -92,19 +111,27 @@ func set_display_options(size: Vector2i, use_fullscreen: bool,
 
 
 func _apply_display() -> void:
-	Engine.max_fps = max_fps
-	if DisplayServer.get_name() == "headless":
+	if not _preserve_cli_uncapped:
+		Engine.max_fps = max_fps
+	if _is_headless():
 		return
 	var window := get_window()
+	if window == null:
+		return
 	window.mode = Window.MODE_FULLSCREEN if fullscreen else Window.MODE_WINDOWED
 	if not fullscreen:
 		window.size = resolution
-	DisplayServer.window_set_vsync_mode(vsync_mode)
+	if not _preserve_cli_uncapped:
+		DisplayServer.window_set_vsync_mode(vsync_mode)
 	_apply_scale()
 
 
 func _apply_scale() -> void:
+	if _is_headless():
+		return
 	var window := get_window()
+	if window == null:
+		return
 	var scale_factor: float = SCALE[quality]
 	# Fullscreen uses the desktop mode. Limit 3D resolution, keeping UI native.
 	if fullscreen and window.size.x > 0 and window.size.y > 0:
@@ -116,7 +143,11 @@ func _apply_scale() -> void:
 
 
 func _apply_quality() -> void:
+	if _is_headless():
+		return
 	var window := get_window()
+	if window == null:
+		return
 	window.msaa_3d = MSAA[quality]
 	window.positional_shadow_atlas_size = ATLAS[quality]
 	RenderingServer.directional_shadow_atlas_set_size(ATLAS[quality], true)
@@ -127,13 +158,15 @@ func _apply_quality() -> void:
 
 
 func _on_node_added(node: Node) -> void:
+	if _is_headless():
+		return
 	# Defer until scene nodes have assigned their environment in _ready().
 	if node is DirectionalLight3D or node is WorldEnvironment or node is Camera3D:
 		_apply_to_node.call_deferred(node)
 
 
 func _apply_to_node(node: Node) -> void:
-	if not is_instance_valid(node) or not node.is_inside_tree():
+	if _is_headless() or not is_instance_valid(node) or not node.is_inside_tree():
 		return
 	if node is DirectionalLight3D:
 		node.directional_shadow_max_distance = SHADOW_DISTANCE[quality]
@@ -145,5 +178,9 @@ func _apply_to_node(node: Node) -> void:
 			environment.ssil_enabled = quality == Quality.HIGH
 
 
+func _is_headless() -> bool:
+	return DisplayServer.get_name() == "headless"
+
+
 func _is_forward_plus() -> bool:
-	return RenderingServer.get_current_rendering_method() == "forward_plus"
+	return not _is_headless() and RenderingServer.get_current_rendering_method() == "forward_plus"
