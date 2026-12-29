@@ -1,0 +1,6 @@
+LeDernierComptoir/game/.godot/
+.DS_Store
+*.tmp
+*.pyc
+__pycache__/
+LeDernierComptoir/tests/.tmp/
