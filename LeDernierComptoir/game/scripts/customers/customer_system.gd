@@ -118,7 +118,9 @@ func _arrivals(cycle: Node, delta: float) -> void:
 	var reputation: float = economy.get_reputation() if economy != null else balance.initial_reputation
 	var cleanliness: float = maintenance.get_cleanliness() if maintenance != null else balance.initial_cleanliness
 	var rate: float = rules.base_customers_per_day * (rules.reputation_spawn_base + reputation * rules.reputation_spawn_per_point)
-	rate *= modifier("customer_spawn_mult") * rules.weekday_spawn_mult[(_spawn_day - 1) % 7]
+	var events_sys: Node = _system("events")
+	var event_spawn_mult: float = float(events_sys.call("get_modifier", "customer_spawn_mult", 1.0)) if events_sys != null and events_sys.has_method("get_modifier") else 1.0
+	rate *= modifier("customer_spawn_mult") * event_spawn_mult * rules.weekday_spawn_mult[(_spawn_day - 1) % 7]
 	rate *= coop.spawn_mult_by_player_count[index] * clampf(cleanliness / balance.initial_cleanliness, 0.4, 1.0)
 	var opening: float = balance.day_cycle.doors_close_hour - balance.day_cycle.doors_open_hour
 	var hours: float = balance.day_cycle.clock_end_hour - balance.day_cycle.clock_start_hour
@@ -160,10 +162,12 @@ func spawn_customer(profile_id: String = "") -> String:
 	var age: int = rng.randi_range(profile.age_min, profile.age_max)
 	var exit: int = rng.randi_range(0, GameConstants.STREET_SPAWNS.size() - 1)
 	var day: int = cycle.get_day() if cycle != null else 1
+	var events_sys: Node = _system("events")
+	var patience_mult: float = float(events_sys.call("get_modifier", "patience_mult", 1.0)) if events_sys != null and events_sys.has_method("get_modifier") else 1.0
 	var c: Dictionary = {"customer_id": id, "profile_id": profile_id, "age": age, "birth_date": AgeCheckLogic.birth_date(age, day, rng),
 		"state": GameConstants.CUSTOMER_ENTERING, "position": GameConstants.STREET_SPAWNS[exit], "exit": exit, "yaw": 0.0,
 		"queue_slot": -1, "satisfaction": 75.0, "adjustment": 0.0, "wait": 0.0, "elapsed": 0.0,
-		"patience": profile.patience_sec, "age_check_required": false, "order": {"lines": [], "is_takeaway": false},
+		"patience": maxf(5.0, float(profile.patience_sec) * patience_mult), "age_check_required": false, "order": {"lines": [], "is_takeaway": false},
 		"seat": {}, "paid": false, "reason": ""}
 	_active[id] = c
 	_brains[id] = CustomerBrain.new()

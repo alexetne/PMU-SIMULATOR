@@ -23,9 +23,15 @@ AppLogger="*res://scripts/core/app_logger.gd"
 EventBus="*res://scripts/core/event_bus.gd"
 DataLoader="*res://scripts/core/data_loader.gd"
 GraphicsSettings="*res://scripts/core/graphics_settings.gd"
+LocalizationManager="*res://scripts/localization/localization_manager.gd"
+AudioManager="*res://scripts/audio/audio_manager.gd"
 SaveManager="*res://scripts/save_system/save_manager.gd"
 NetworkManager="*res://scripts/networking/network_manager.gd"
 CommandRouter="*res://scripts/networking/command_router.gd"
+
+[audio]
+
+buses/default_bus_layout="res://default_bus_layout.tres"
 
 [display]
 
@@ -140,6 +146,7 @@ rotate_right={
 [internationalization]
 
 locale/fallback="fr"
+locale/translations=PackedStringArray("res://translations/strings.fr.translation", "res://translations/strings.en.translation")
 
 [physics]
 

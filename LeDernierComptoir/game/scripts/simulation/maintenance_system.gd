@@ -85,6 +85,9 @@ func _modifier(key: String) -> float:
 		var construction: Node = _system("construction")
 		if construction != null and construction.has_method("get_cleanliness_decay_mult"):
 			value *= float(construction.call("get_cleanliness_decay_mult"))
+		var events_sys: Node = _system("events")
+		if events_sys != null and events_sys.has_method("get_modifier"):
+			value *= float(events_sys.call("get_modifier", "cleanliness_decay_mult", 1.0))
 		var caps: Dictionary = _balance.get("modifier_caps", {})
 		value = clampf(value, caps.get("cleanliness_decay_mult_min", 0.6), caps.get("cleanliness_decay_mult_max", 1.5))
 	return value

@@ -61,6 +61,21 @@ func _seat(system: CustomerSystem, grid: FloorNavigationGrid, c: Dictionary) -> 
 	for other: Dictionary in system.get_customers():
 		if not other.seat.is_empty():
 			occupied.append(other.seat.id)
+	var events_sys: Node = system.root.get_system("events")
+	var blocked_raw: Variant = events_sys.call("get_effect", "seats_blocked", 0) if events_sys != null and events_sys.has_method("get_effect") else 0
+	var blocked_count: int = maxi(0, int(blocked_raw)) if blocked_raw != null else 0
+	if blocked_count > 0:
+		var total_chairs: int = grid.chair_footprints.size()
+		var construction_check: Node = system.root.get_system("construction")
+		if construction_check != null and construction_check.has_method("get_furniture_list"):
+			var counted: int = 0
+			for item: Dictionary in construction_check.call("get_furniture_list"):
+				if str(item.get("furniture_id", "")) == "bistro_chair" or str(item.get("furniture_id", "")).contains("chair"):
+					counted += 1
+			if counted > total_chairs:
+				total_chairs = counted
+		if occupied.size() + blocked_count >= total_chairs:
+			return {}
 	var construction: Node = system.root.get_system("construction")
 	if construction != null:
 		var seat: Dictionary = construction.get_free_seat()

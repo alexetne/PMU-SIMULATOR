@@ -22,6 +22,23 @@ const SYSTEM_ORDER: Array[String] = [
 	"quests",
 ]
 
+const SYSTEM_SCRIPTS: Dictionary[String, String] = {
+	"day_cycle": "res://scripts/simulation/day_cycle_system.gd",
+	"upgrades": "res://scripts/economy/upgrade_system.gd",
+	"economy": "res://scripts/economy/economy_system.gd",
+	"inventory": "res://scripts/inventory/inventory_system.gd",
+	"suppliers": "res://scripts/suppliers/supplier_system.gd",
+	"construction": "res://scripts/construction/construction_system.gd",
+	"maintenance": "res://scripts/simulation/maintenance_system.gd",
+	"players": "res://scripts/player/player_system.gd",
+	"customers": "res://scripts/customers/customer_system.gd",
+	"employees": "res://scripts/employees/employee_system.gd",
+	"horse_races": "res://scripts/simulation/horse_race_system.gd",
+	"events": "res://scripts/events/game_event_system.gd",
+	"narrative": "res://scripts/narrative/narrative_system.gd",
+	"quests": "res://scripts/quests/quest_system.gd",
+}
+
 var _systems_by_id: Dictionary[String, SimSystem] = {}
 var _ordered_systems: Array[SimSystem] = []
 var _accumulator: float = 0.0
@@ -58,7 +75,7 @@ func register_system(sys: SimSystem) -> void:
 		return
 	var sys_id: String = sys.get_system_id()
 	if sys_id.is_empty():
-		var logger: Node = get_node_or_null("/root/AppLogger")
+		var logger: Node = get_node_or_null("/root/AppLogger") if is_inside_tree() else null
 		if logger != null and logger.has_method("warn"):
 			logger.call("warn", "simulation", "Refused SimSystem with empty system_id")
 		return
@@ -67,6 +84,25 @@ func register_system(sys: SimSystem) -> void:
 		add_child(sys)
 	_systems_by_id[sys_id] = sys
 	_rebuild_order()
+
+
+func attach_all_systems() -> void:
+	## Instantiates and registers all 14 canonical SimSystems not yet attached.
+	_collect_child_systems()
+	for sys_id: String in SYSTEM_ORDER:
+		if _systems_by_id.has(sys_id):
+			continue
+		var script_path: String = SYSTEM_SCRIPTS.get(sys_id, "")
+		if script_path.is_empty() or not ResourceLoader.exists(script_path):
+			continue
+		var sys_script: GDScript = load(script_path) as GDScript
+		if sys_script == null:
+			continue
+		var sys: SimSystem = sys_script.new() as SimSystem
+		if sys == null:
+			continue
+		sys.name = sys_id.to_pascal_case() + "System"
+		register_system(sys)
 
 
 func _collect_child_systems() -> void:
