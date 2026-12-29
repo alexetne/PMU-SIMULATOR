@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "max_events_per_day": 2,
+  "events": [
+    {
+      "id": "forgotten_wallet",
+      "name_key": "EVENT_FORGOTTEN_WALLET",
+      "title_fr": "Le portefeuille oublié",
+      "description_fr": "Un portefeuille gonflé traîne sur le comptoir. Dedans : 45 €, une photo de tracteur et la carte de Gérard.",
+      "probability_per_day": 0.18,
+      "min_day": 1,
+      "duration_sec": 60.0,
+      "hour_min": 9.0,
+      "hour_max": 18.0,
+      "effects": {},
+      "choices": [
+        {
+          "id": "return_now",
+          "label_key": "EVENT_FORGOTTEN_WALLET_RETURN_NOW",
+          "label_fr": "Courir le rendre à Gérard",
+          "result_fr": "Gérard vous paie un café. Avec votre café.",
+          "effects": {
+            "cash": 5.0,
+            "reputation": 2.0,
+            "satisfaction": 0.0,
+            "relationship": {
+              "gerard": 12
+            }
+          }
+        },
+        {
+          "id": "lost_and_found",
+          "label_key": "EVENT_FORGOTTEN_WALLET_LOST_AND_FOUND",
+          "label_fr": "Le mettre aux objets trouvés",
+          "result_fr": "Il y rejoint onze parapluies et un dentier.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 0.5,
+            "satisfaction": 0.0,
+            "relationship": {
+              "gerard": 3
+            }
+          }
+        },
+        {
+          "id": "keep_cash",
+          "label_key": "EVENT_FORGOTTEN_WALLET_KEEP_CASH",
+          "label_fr": "Garder les 45 €",
+          "result_fr": "Monique vous a vu. Donc tout le monde vous a vu.",
+          "effects": {
+            "cash": 45.0,
+            "reputation": -5.0,
+            "satisfaction": -5.0,
+            "relationship": {
+              "gerard": -15,
+              "monique": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "table_hog",
+      "name_key": "EVENT_TABLE_HOG",
+      "title_fr": "Le squatteur de table",
+      "description_fr": "Un café vide, un ordinateur ouvert, trois heures d'occupation. La table commence à prendre racine.",
+      "probability_per_day": 0.22,
+      "min_day": 1,
+      "duration_sec": 120.0,
+      "hour_min": 9.0,
+      "hour_max": 17.0,
+      "effects": {
+        "seats_blocked": 2
+      },
+      "choices": [
+        {
+          "id": "kind_nudge",
+          "label_key": "EVENT_TABLE_HOG_KIND_NUDGE",
+          "label_fr": "Proposer gentiment un second café",
+          "result_fr": "Il en prend deux et une part de tarte. C'était facile.",
+          "effects": {
+            "cash": 6.0,
+            "reputation": 0.5,
+            "satisfaction": 2.0,
+            "relationship": {}
+          }
+        },
+        {
+          "id": "unplug",
+          "label_key": "EVENT_TABLE_HOG_UNPLUG",
+          "label_fr": "Débrancher la multiprise « par erreur »",
+          "result_fr": "Il part. Son avis en ligne, lui, reste.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": -1.5,
+            "satisfaction": 4.0,
+            "relationship": {}
+          }
+        },
+        {
+          "id": "let_be",
+          "label_key": "EVENT_TABLE_HOG_LET_BE",
+          "label_fr": "Le laisser tranquille",
+          "result_fr": "Il écrit un roman. Vous êtes le méchant du chapitre 4, mais un méchant sympathique.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 1.0,
+            "satisfaction": -4.0,
+            "relationship": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "delivery_error",
+      "name_key": "EVENT_DELIVERY_ERROR",
+      "title_fr": "La livraison d'un autre village",
+      "description_fr": "Luc décharge fièrement quarante kilos de choses qui ne sont pas à vous : la commande de la kermesse d'à côté.",
+      "probability_per_day": 0.16,
+      "min_day": 2,
+      "duration_sec": 90.0,
+      "hour_min": 8.0,
+      "hour_max": 15.0,
+      "effects": {
+        "blocks_delivery_zone": true
+      },
+      "choices": [
+        {
+          "id": "help_luc",
+          "label_key": "EVENT_DELIVERY_ERROR_HELP_LUC",
+          "label_fr": "Aider Luc à tout recharger",
+          "result_fr": "Luc promet de ne plus jamais se tromper. Il se trompe de camion en repartant.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 1.0,
+            "satisfaction": -3.0,
+            "relationship": {
+              "luc": 12
+            }
+          }
+        },
+        {
+          "id": "buy_lot",
+          "label_key": "EVENT_DELIVERY_ERROR_BUY_LOT",
+          "label_fr": "Racheter le lot et le revendre sur place",
+          "result_fr": "La kermesse improvisée dure vingt minutes. Bénéfice honorable.",
+          "effects": {
+            "cash": 18.0,
+            "reputation": 0.5,
+            "satisfaction": 3.0,
+            "relationship": {
+              "luc": 5
+            }
+          }
+        },
+        {
+          "id": "call_boss",
+          "label_key": "EVENT_DELIVERY_ERROR_CALL_BOSS",
+          "label_fr": "Appeler les Messageries",
+          "result_fr": "Un geste commercial, et Luc qui ne vous regarde plus dans les yeux.",
+          "effects": {
+            "cash": 30.0,
+            "reputation": 0.0,
+            "satisfaction": 0.0,
+            "relationship": {
+              "luc": -15
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "coffee_breakdown",
+      "name_key": "EVENT_COFFEE_BREAKDOWN",
+      "title_fr": "La machine fait grève",
+      "description_fr": "La machine à café émet un sifflement en si bémol, puis plus rien. Le silence est terrible.",
+      "probability_per_day": 0.08,
+      "min_day": 2,
+      "duration_sec": 90.0,
+      "hour_min": 8.0,
+      "hour_max": 16.0,
+      "effects": {
+        "forces_breakdown": "coffee_machine"
+      },
+      "choices": [
+        {
+          "id": "call_patrick",
+          "label_key": "EVENT_COFFEE_BREAKDOWN_CALL_PATRICK",
+          "label_fr": "Appeler Patrick",
+          "result_fr": "« C'est le joint. » C'était le joint.",
+          "effects": {
+            "cash": -45.0,
+            "reputation": 0.5,
+            "satisfaction": 0.0,
+            "relationship": {
+              "patrick": 8
+            }
+          }
+        },
+        {
+          "id": "hit_it",
+          "label_key": "EVENT_COFFEE_BREAKDOWN_HIT_IT",
+          "label_fr": "Taper dessus comme Marcel",
+          "result_fr": "Au bon endroit, avec la bonne force. René a la larme à l'œil.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 0.5,
+            "satisfaction": -6.0,
+            "relationship": {
+              "rene": 6
+            }
+          }
+        },
+        {
+          "id": "free_mint",
+          "label_key": "EVENT_COFFEE_BREAKDOWN_FREE_MINT",
+          "label_fr": "Offrir des menthes à l'eau en attendant",
+          "result_fr": "Personne n'en voulait. Tout le monde en a repris.",
+          "effects": {
+            "cash": -15.0,
+            "reputation": 1.5,
+            "satisfaction": 4.0,
+            "relationship": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "village_festival",
+      "name_key": "EVENT_VILLAGE_FESTIVAL",
+      "title_fr": "La fanfare débarque",
+      "description_fr": "Trente musiciens, un seul morceau, et tous ont soif en même temps.",
+      "probability_per_day": 0.08,
+      "min_day": 3,
+      "duration_sec": 180.0,
+      "hour_min": 11.0,
+      "hour_max": 18.0,
+      "effects": {
+        "customer_spawn_mult": 1.4,
+        "cleanliness_decay_mult": 1.3
+      },
+      "choices": [
+        {
+          "id": "free_round",
+          "label_key": "EVENT_VILLAGE_FESTIVAL_FREE_ROUND",
+          "label_fr": "Offrir une tournée à la fanfare",
+          "result_fr": "Ils jouent votre nom. Du moins, ils essaient.",
+          "effects": {
+            "cash": -40.0,
+            "reputation": 4.0,
+            "satisfaction": 8.0,
+            "relationship": {
+              "maire_henri": 8
+            }
+          }
+        },
+        {
+          "id": "festival_menu",
+          "label_key": "EVENT_VILLAGE_FESTIVAL_FESTIVAL_MENU",
+          "label_fr": "Improviser un menu fanfare",
+          "result_fr": "« Le Tuba » : casse-croûte et limonade. Succès de cuivre.",
+          "effects": {
+            "cash": 35.0,
+            "reputation": 1.0,
+            "satisfaction": 0.0,
+            "relationship": {}
+          }
+        },
+        {
+          "id": "earplugs",
+          "label_key": "EVENT_VILLAGE_FESTIVAL_EARPLUGS",
+          "label_fr": "Fermer la porte et vendre des bouchons d'oreilles",
+          "result_fr": "Rentable. Peu patriotique.",
+          "effects": {
+            "cash": 20.0,
+            "reputation": -2.0,
+            "satisfaction": -3.0,
+            "relationship": {
+              "maire_henri": -6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "race_debate",
+      "name_key": "EVENT_RACE_DEBATE",
+      "title_fr": "Le grand débat du comptoir",
+      "description_fr": "Gérard et René s'opposent : Sieste Royale dormait-elle vraiment à l'arrivée ? Le ton monte, les bras aussi.",
+      "probability_per_day": 0.22,
+      "min_day": 1,
+      "duration_sec": 75.0,
+      "hour_min": 10.0,
+      "hour_max": 19.5,
+      "effects": {
+        "patience_mult": 0.9
+      },
+      "choices": [
+        {
+          "id": "side_gerard",
+          "label_key": "EVENT_RACE_DEBATE_SIDE_GERARD",
+          "label_fr": "Donner raison à Gérard",
+          "result_fr": "Gérard rayonne. René compte ses alliés.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 0.0,
+            "satisfaction": 2.0,
+            "relationship": {
+              "gerard": 8,
+              "rene": -6
+            }
+          }
+        },
+        {
+          "id": "side_rene",
+          "label_key": "EVENT_RACE_DEBATE_SIDE_RENE",
+          "label_fr": "Donner raison à René",
+          "result_fr": "René lève son crème à la vérité. Gérard boude face au mur.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 0.0,
+            "satisfaction": 2.0,
+            "relationship": {
+              "rene": 8,
+              "gerard": -6
+            }
+          }
+        },
+        {
+          "id": "replay_round",
+          "label_key": "EVENT_RACE_DEBATE_REPLAY_ROUND",
+          "label_fr": "Offrir un café et repasser le ralenti",
+          "result_fr": "Elle dormait. Tout le monde est réconcilié.",
+          "effects": {
+            "cash": -6.0,
+            "reputation": 1.0,
+            "satisfaction": 6.0,
+            "relationship": {
+              "gerard": 4,
+              "rene": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mayor_inspection",
+      "name_key": "EVENT_MAYOR_INSPECTION",
+      "title_fr": "Inspection de Monsieur le Maire",
+      "description_fr": "Henri Moreau entre avec une écharpe, un carnet et l'air de quelqu'un qui n'est « pas du tout là pour ça ».",
+      "probability_per_day": 0.1,
+      "min_day": 3,
+      "duration_sec": 90.0,
+      "hour_min": 10.0,
+      "hour_max": 17.0,
+      "effects": {
+        "triggers_inspection": true
+      },
+      "choices": [
+        {
+          "id": "full_transparency",
+          "label_key": "EVENT_MAYOR_INSPECTION_FULL_TRANSPARENCY",
+          "label_fr": "Ouvrir les registres et la réserve",
+          "result_fr": "Il hoche la tête onze fois. C'est bon signe à partir de neuf.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": 2.0,
+            "satisfaction": 0.0,
+            "relationship": {
+              "maire_henri": 8
+            }
+          }
+        },
+        {
+          "id": "offer_coffee",
+          "label_key": "EVENT_MAYOR_INSPECTION_OFFER_COFFEE",
+          "label_fr": "Offrir un café et une part de tarte",
+          "result_fr": "Il apprécie, mais note tout de même la marque du balai.",
+          "effects": {
+            "cash": -6.0,
+            "reputation": 1.0,
+            "satisfaction": 0.0,
+            "relationship": {
+              "maire_henri": 5
+            }
+          }
+        },
+        {
+          "id": "too_busy",
+          "label_key": "EVENT_MAYOR_INSPECTION_TOO_BUSY",
+          "label_fr": "Dire que ce n'est pas le moment",
+          "result_fr": "« Ce n'est jamais le moment. » Il s'assoit et attend.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": -3.0,
+            "satisfaction": -2.0,
+            "relationship": {
+              "maire_henri": -10
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "rainy_terrace_rush",
+      "name_key": "EVENT_RAINY_TERRACE_RUSH",
+      "title_fr": "Sauve-qui-peut sous l'averse",
+      "description_fr": "Le ciel s'ouvre au-dessus de la place. Tout le village découvre qu'il avait justement envie d'un café.",
+      "probability_per_day": 0.14,
+      "min_day": 2,
+      "duration_sec": 120.0,
+      "hour_min": 11.0,
+      "hour_max": 19.0,
+      "effects": {
+        "customer_spawn_mult": 1.3,
+        "cleanliness_decay_mult": 1.5
+      },
+      "choices": [
+        {
+          "id": "towels",
+          "label_key": "EVENT_RAINY_TERRACE_RUSH_TOWELS",
+          "label_fr": "Distribuer des torchons secs",
+          "result_fr": "On se croirait à la plage, en plus humide et plus aimable.",
+          "effects": {
+            "cash": -8.0,
+            "reputation": 2.0,
+            "satisfaction": 6.0,
+            "relationship": {}
+          }
+        },
+        {
+          "id": "hot_choco",
+          "label_key": "EVENT_RAINY_TERRACE_RUSH_HOT_CHOCO",
+          "label_fr": "Lancer l'offre « Chocolat de secours »",
+          "result_fr": "Mamie Jeanne aurait doublé la dose. Vous aussi.",
+          "effects": {
+            "cash": 25.0,
+            "reputation": 0.5,
+            "satisfaction": 2.0,
+            "relationship": {}
+          }
+        },
+        {
+          "id": "doormat",
+          "label_key": "EVENT_RAINY_TERRACE_RUSH_DOORMAT",
+          "label_fr": "Exiger qu'on s'essuie les pieds",
+          "result_fr": "Le sol vous remercie. Les clients, moins.",
+          "effects": {
+            "cash": 0.0,
+            "reputation": -0.5,
+            "satisfaction": -3.0,
+            "relationship": {}
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "starting_cash": 450.0,
+  "starting_debt": 3000.0,
+  "daily_interest_rate": 0.0,
+  "debt_milestones": [
+    750,
+    1500,
+    2250,
+    3000
+  ],
+  "debt_milestone_target_days": [
+    6,
+    10,
+    14,
+    18
+  ],
+  "debt_milestone_reputation_reward": 2.0,
+  "day_cycle": {
+    "day_duration_sec": 900.0,
+    "day_duration_min_sec": 300.0,
+    "day_duration_max_sec": 1800.0,
+    "clock_start_hour": 6.5,
+    "doors_open_hour": 7.0,
+    "doors_close_hour": 20.0,
+    "clock_end_hour": 20.5
+  },
+  "daily_fixed_charges": {
+    "rent": 35.0,
+    "electricity": 14.0,
+    "water": 6.0,
+    "insurance": 8.0
+  },
+  "initial_reputation": 35.0,
+  "initial_cleanliness": 72.0,
+  "traffic": {
+    "base_customers_per_day": 36,
+    "reputation_spawn_base": 0.65,
+    "reputation_spawn_per_point": 0.01,
+    "weekday_spawn_mult": [
+      0.95,
+      0.95,
+      1.0,
+      1.0,
+      1.1,
+      1.15,
+      0.95
+    ],
+    "villager_visit_chance_per_day": 0.85,
+    "max_items_per_customer": 3,
+    "basket_size_weights": [
+      0.15,
+      0.45,
+      0.4
+    ]
+  },
+  "coop_scaling": {
+    "spawn_mult_by_player_count": [
+      1.0,
+      1.35,
+      1.6,
+      1.8
+    ],
+    "fixed_charges_mult_by_player_count": [
+      1.0,
+      1.25,
+      1.45,
+      1.6
+    ],
+    "max_customers_per_day_by_player_count": [
+      80,
+      100,
+      115,
+      130
+    ]
+  },
+  "satisfaction_weights": {
+    "wait": 0.35,
+    "price": 0.2,
+    "cleanliness": 0.2,
+    "order_accuracy": 0.15,
+    "ambiance": 0.1
+  },
+  "reputation": {
+    "neutral_satisfaction": 50.0,
+    "gain_per_customer": 0.24,
+    "loss_per_customer": 0.32,
+    "soft_cap": 108.0,
+    "abandoned_queue_penalty": 0.25,
+    "min": 0.0,
+    "max": 100.0
+  },
+  "cleanliness": {
+    "decay_per_customer": 0.45,
+    "decay_per_game_hour": 0.5,
+    "mop_action_gain": 6.0,
+    "trash_action_gain": 4.0,
+    "cleaner_gain_per_game_hour": 4.0,
+    "dirty_threshold": 40.0,
+    "min": 0.0,
+    "max": 100.0
+  },
+  "pricing": {
+    "price_elasticity_slope": 1.4,
+    "demand_mult_min": 0.2,
+    "demand_mult_max": 1.25,
+    "above_max_fair_refusal_chance": 0.8,
+    "above_max_fair_reputation_penalty": 0.4
+  },
+  "ambiance": {
+    "base_score": 40.0,
+    "appeal_to_score": 1.5,
+    "appeal_cap": 40.0
+  },
+  "tips": {
+    "base_tip_rate": 0.12,
+    "min_satisfaction": 60.0
+  },
+  "age_check": {
+    "minimum_age": 18,
+    "minor_sale_reputation_penalty": -8.0,
+    "minor_sale_inspection_fine": 120.0,
+    "correct_refusal_reputation_bonus": 0.8,
+    "wrong_refusal_satisfaction_penalty": -25.0,
+    "check_duration_sec": 3.0
+  },
+  "breakdown": {
+    "base_chance_per_day": 0.1,
+    "first_possible_day": 2,
+    "wear_per_100_uses": 0.02,
+    "max_chance_per_day": 0.3,
+    "max_breakdowns_per_day": 1,
+    "repair_cost": 45.0,
+    "self_repair_time_sec": 25.0
+  },
+  "virtual_race_commission": 0.12,
+  "employees": {
+    "daily_wages": {
+      "barista": 55.0,
+      "cleaner": 40.0,
+      "stocker": 45.0
+    },
+    "hire_fees": {
+      "barista": 150.0,
+      "cleaner": 100.0,
+      "stocker": 120.0
+    },
+    "efficiency": {
+      "barista": 0.7,
+      "cleaner": 0.8,
+      "stocker": 0.75
+    },
+    "max_per_role": 1
+  },
+  "service": {
+    "checkout_base_time_sec": 4.5,
+    "self_service_stations": [
+      "shelf",
+      "newspaper_stand"
+    ]
+  },
+  "capacity": {
+    "reserve_base_units": 160,
+    "base_tray_capacity": 1
+  },
+  "modifier_caps": {
+    "customer_spawn_mult_max": 1.6,
+    "reputation_gain_mult_max": 1.4,
+    "tip_bonus_mult_max": 1.4,
+    "checkout_speed_mult_max": 2.2,
+    "coffee_prep_time_mult_min": 0.5,
+    "drink_prep_time_mult_min": 0.5,
+    "delivery_fee_mult_min": 0.5,
+    "delivery_speed_mult_max": 2.0,
+    "fridge_spoilage_mult_min": 0.4,
+    "breakdown_chance_mult_min": 0.4,
+    "cleanliness_decay_mult_min": 0.6,
+    "cleanliness_decay_mult_max": 1.5
+  },
+  "soft_fail": {
+    "cash_threshold": 0.0,
+    "aid_amount": 150.0,
+    "reputation_penalty": 5.0,
+    "max_uses": 3
+  },
+  "valuation": {
+    "base_value": 4000.0,
+    "cash_weight": 1.0,
+    "inventory_wholesale_weight": 0.5,
+    "upgrades_cost_weight": 0.6,
+    "furniture_cost_weight": 0.5,
+    "reputation_point_value": 45.0,
+    "average_daily_profit_multiplier": 12.0,
+    "average_profit_window_days": 7,
+    "remaining_debt_weight": -1.0
+  },
+  "starting_inventory": {
+    "espresso_vallee": 45,
+    "grand_creme": 24,
+    "chocolat_mamie_jeanne": 15,
+    "limonade_petillante": 20,
+    "menthe_du_lavoir": 16,
+    "jus_pomme_coteau": 12,
+    "croissant_fournil": 12,
+    "casse_croute_bourg": 10,
+    "tarte_pommes_simone": 8,
+    "echo_de_loirette": 12,
+    "moissons_et_moteurs": 6,
+    "mots_croises_tata_odile": 8,
+    "pastilles_du_clocher": 12,
+    "caramels_du_lavoir": 12,
+    "sucette_fanfare": 20,
+    "blondines_saint_remy": 12,
+    "aperitif_vieux_marcel": 12,
+    "loterie_du_clocher": 12
+  },
+  "starting_furniture": {
+    "bistro_table": 3,
+    "bistro_chair": 8,
+    "shelf_unit": 1,
+    "fridge_basic": 1,
+    "newspaper_stand": 1,
+    "tobacco_cabinet": 1,
+    "wall_tv": 1,
+    "trash_bin": 1
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "suppliers": [
+    {
+      "id": "torrefaction_vallee",
+      "name_key": "SUPPLIER_TORREFACTION_VALLEE",
+      "display_name_fr": "Torréfaction de la Vallée",
+      "description_fr": "Grains, sirops, limonade et l'apéritif de la maison. Livré à l'heure, emballé au carré, facturé au centime. On s'ennuierait presque.",
+      "delivery_fee": 9.0,
+      "lead_time_sec": 75.0,
+      "error_probability": 0.05,
+      "min_order_qty": 2,
+      "product_ids": [
+        "espresso_vallee",
+        "grand_creme",
+        "chocolat_mamie_jeanne",
+        "limonade_petillante",
+        "menthe_du_lavoir",
+        "aperitif_vieux_marcel"
+      ],
+      "contact_name": "Solange Tibert"
+    },
+    {
+      "id": "messageries_loirette",
+      "name_key": "SUPPLIER_MESSAGERIES_LOIRETTE",
+      "display_name_fr": "Messageries de Loirette",
+      "description_fr": "Journaux, bonbons et articles réglementés, livrés par Luc. Toujours en retard, souvent à côté, jamais à court d'excuses.",
+      "delivery_fee": 6.0,
+      "lead_time_sec": 150.0,
+      "error_probability": 0.22,
+      "min_order_qty": 2,
+      "product_ids": [
+        "echo_de_loirette",
+        "moissons_et_moteurs",
+        "mots_croises_tata_odile",
+        "pastilles_du_clocher",
+        "caramels_du_lavoir",
+        "sucette_fanfare",
+        "blondines_saint_remy",
+        "loterie_du_clocher"
+      ],
+      "contact_name": "Luc Perrin"
+    },
+    {
+      "id": "fournil_saint_remy",
+      "name_key": "SUPPLIER_FOURNIL_SAINT_REMY",
+      "display_name_fr": "Fournil Saint-Rémy",
+      "description_fr": "Viennoiseries, casse-croûte et jus du coteau, encore tièdes. Le fournil est à deux rues : l'odeur arrive avant la commande.",
+      "delivery_fee": 4.0,
+      "lead_time_sec": 45.0,
+      "error_probability": 0.03,
+      "min_order_qty": 1,
+      "product_ids": [
+        "jus_pomme_coteau",
+        "croissant_fournil",
+        "casse_croute_bourg",
+        "tarte_pommes_simone"
+      ],
+      "contact_name": "Bastien Meunier"
+    }
+  ],
+  "delivery_error_types": [
+    {
+      "id": "late",
+      "name_key": "DELIVERY_ERROR_LATE",
+      "weight": 0.35,
+      "description_fr": "Retard : le délai de livraison est multiplié par 1,6.",
+      "effects": {
+        "lead_time_mult": 1.6
+      }
+    },
+    {
+      "id": "missing_crate",
+      "name_key": "DELIVERY_ERROR_MISSING_CRATE",
+      "weight": 0.3,
+      "description_fr": "Un carton manque. Signalé au bon de livraison, il est remboursé.",
+      "effects": {
+        "crate_delta": -1
+      }
+    },
+    {
+      "id": "wrong_product",
+      "name_key": "DELIVERY_ERROR_WRONG_PRODUCT",
+      "weight": 0.25,
+      "description_fr": "Un carton est remplacé par un autre produit du même fournisseur.",
+      "effects": {
+        "swap_crates": 1
+      }
+    },
+    {
+      "id": "surplus_crate",
+      "name_key": "DELIVERY_ERROR_SURPLUS_CRATE",
+      "weight": 0.1,
+      "description_fr": "Un carton de trop. À rendre (réputation) ou à garder (discrètement).",
+      "effects": {
+        "crate_delta": 1,
+        "return_reputation": 1.0,
+        "keep_reputation": -0.5
+      }
+    }
+  ]
+}

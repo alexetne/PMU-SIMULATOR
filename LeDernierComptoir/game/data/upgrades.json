@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "upgrades": [
+    {
+      "id": "svc_moulin_regle",
+      "name_key": "UPGRADE_SVC_MOULIN_REGLE",
+      "display_name_fr": "Moulin Bien Réglé",
+      "description_fr": "On enlève enfin la cuillère que Marcel avait coincée dedans en 1987. Le café coule plus vite.",
+      "branch": "service",
+      "tier": 1,
+      "cost": 80.0,
+      "prerequisites": [],
+      "effects": {
+        "coffee_prep_time_mult": 0.85
+      },
+      "visual_change": "Moulin nettoyé, trémie remplie de grains."
+    },
+    {
+      "id": "svc_plateau_zinc",
+      "name_key": "UPGRADE_SVC_PLATEAU_ZINC",
+      "display_name_fr": "Plateau en Zinc",
+      "description_fr": "Deux commandes d'un coup. Les coudes au corps, le regard loin devant.",
+      "branch": "service",
+      "tier": 1,
+      "cost": 95.0,
+      "prerequisites": [],
+      "effects": {
+        "tray_capacity": 2
+      },
+      "visual_change": "Plateau en zinc visible dans la main du joueur."
+    },
+    {
+      "id": "svc_machine_deux_groupes",
+      "name_key": "UPGRADE_SVC_MACHINE_DEUX_GROUPES",
+      "display_name_fr": "Machine à Deux Groupes",
+      "description_fr": "Elle siffle, elle fume, elle impressionne Gérard.",
+      "branch": "service",
+      "tier": 2,
+      "cost": 320.0,
+      "prerequisites": [
+        "svc_moulin_regle"
+      ],
+      "effects": {
+        "coffee_prep_time_mult": 0.75,
+        "breakdown_chance_mult": 0.9,
+        "visual_tier_coffee": 2
+      },
+      "visual_change": "Machine à café chromée à deux groupes."
+    },
+    {
+      "id": "svc_tireuse_grand_service",
+      "name_key": "UPGRADE_SVC_TIREUSE_GRAND_SERVICE",
+      "display_name_fr": "Tireuse Grand Service",
+      "description_fr": "Limonade, menthe, apéritif : trois becs, une seule main, zéro mousse sur la chemise.",
+      "branch": "service",
+      "tier": 3,
+      "cost": 540.0,
+      "prerequisites": [
+        "svc_machine_deux_groupes",
+        "svc_plateau_zinc"
+      ],
+      "effects": {
+        "drink_prep_time_mult": 0.65,
+        "tray_capacity": 4,
+        "visual_tier_coffee": 3
+      },
+      "visual_change": "Colonne de tirage en laiton et machine à café assortie."
+    },
+    {
+      "id": "log_etageres_reserve",
+      "name_key": "UPGRADE_LOG_ETAGERES_RESERVE",
+      "display_name_fr": "Étagères de Réserve",
+      "description_fr": "La réserve cesse d'être un tas.",
+      "branch": "logistics",
+      "tier": 1,
+      "cost": 110.0,
+      "prerequisites": [],
+      "effects": {
+        "reserve_capacity_bonus": 60
+      },
+      "visual_change": "Rayonnages métalliques étiquetés dans la réserve."
+    },
+    {
+      "id": "log_frigo_pro",
+      "name_key": "UPGRADE_LOG_FRIGO_PRO",
+      "display_name_fr": "Frigo Professionnel",
+      "description_fr": "Il ronronne au lieu de tousser. Les casse-croûte tiennent bien plus longtemps.",
+      "branch": "logistics",
+      "tier": 2,
+      "cost": 290.0,
+      "prerequisites": [
+        "log_etageres_reserve"
+      ],
+      "effects": {
+        "fridge_spoilage_mult": 0.5,
+        "visual_tier_fridge": 2
+      },
+      "visual_change": "Frigo inox à porte vitrée éclairée."
+    },
+    {
+      "id": "log_accord_livreurs",
+      "name_key": "UPGRADE_LOG_ACCORD_LIVREURS",
+      "display_name_fr": "Accord avec les Livreurs",
+      "description_fr": "Un café offert contre une tournée qui commence par chez vous. Luc a signé avec un cœur sur le i qu'il n'a pas.",
+      "branch": "logistics",
+      "tier": 2,
+      "cost": 240.0,
+      "prerequisites": [
+        "log_etageres_reserve"
+      ],
+      "effects": {
+        "delivery_fee_mult": 0.7,
+        "delivery_speed_mult": 1.4
+      },
+      "visual_change": "Zone de livraison peinte devant la réserve."
+    },
+    {
+      "id": "com_presentoirs_malins",
+      "name_key": "UPGRADE_COM_PRESENTOIRS_MALINS",
+      "display_name_fr": "Présentoirs Malins",
+      "description_fr": "Tout ce qui est à hauteur des yeux finit dans une poche. Payé, si possible.",
+      "branch": "commerce",
+      "tier": 1,
+      "cost": 90.0,
+      "prerequisites": [],
+      "effects": {
+        "shelf_capacity_bonus": 8
+      },
+      "visual_change": "Étagères garnies de séparateurs et d'étiquettes."
+    },
+    {
+      "id": "com_caisse_rapide",
+      "name_key": "UPGRADE_COM_CAISSE_RAPIDE",
+      "display_name_fr": "Caisse Qui Ne Coince Plus",
+      "description_fr": "Le tiroir s'ouvre du premier coup. Adieu le petit coup de hanche réglementaire.",
+      "branch": "commerce",
+      "tier": 1,
+      "cost": 130.0,
+      "prerequisites": [],
+      "effects": {
+        "checkout_speed_mult": 1.25,
+        "visual_tier_register": 2
+      },
+      "visual_change": "Caisse enregistreuse rénovée à gros boutons."
+    },
+    {
+      "id": "com_guichet_courses",
+      "name_key": "UPGRADE_COM_GUICHET_COURSES",
+      "display_name_fr": "Guichet des Courses Fictives",
+      "description_fr": "Un vrai guichet pour les faux chevaux. La commission de service grimpe un peu.",
+      "branch": "commerce",
+      "tier": 2,
+      "cost": 260.0,
+      "prerequisites": [
+        "com_caisse_rapide"
+      ],
+      "effects": {
+        "virtual_race_commission_bonus": 0.05,
+        "customer_spawn_mult": 1.03
+      },
+      "visual_change": "Guichet en bois verni sous la télévision murale."
+    },
+    {
+      "id": "com_caisse_tactile",
+      "name_key": "UPGRADE_COM_CAISSE_TACTILE",
+      "display_name_fr": "Caisse Tactile",
+      "description_fr": "René la vouvoie. Elle rend la monnaie juste, elle.",
+      "branch": "commerce",
+      "tier": 3,
+      "cost": 650.0,
+      "prerequisites": [
+        "com_guichet_courses",
+        "com_presentoirs_malins"
+      ],
+      "effects": {
+        "checkout_speed_mult": 1.4,
+        "visual_tier_register": 3
+      },
+      "visual_change": "Écran tactile sur pied et petit afficheur client."
+    },
+    {
+      "id": "staff_petite_annonce_menage",
+      "name_key": "UPGRADE_STAFF_PETITE_ANNONCE_MENAGE",
+      "display_name_fr": "Petite Annonce : Entretien",
+      "description_fr": "« Cherche personne aimant les sols collants. » Trois candidatures, dont une sincère.",
+      "branch": "staff",
+      "tier": 1,
+      "cost": 160.0,
+      "prerequisites": [],
+      "effects": {
+        "unlock_employee_cleaner": true
+      },
+      "visual_change": "Placard à balais et tablier accroché."
+    },
+    {
+      "id": "staff_petite_annonce_barista",
+      "name_key": "UPGRADE_STAFF_PETITE_ANNONCE_BARISTA",
+      "display_name_fr": "Petite Annonce : Barista",
+      "description_fr": "Quelqu'un d'autre que vous sait enfin faire un crème.",
+      "branch": "staff",
+      "tier": 2,
+      "cost": 300.0,
+      "prerequisites": [
+        "svc_moulin_regle"
+      ],
+      "effects": {
+        "unlock_employee_barista": true
+      },
+      "visual_change": "Second tablier et photo de l'équipe derrière le comptoir."
+    },
+    {
+      "id": "staff_petite_annonce_reserve",
+      "name_key": "UPGRADE_STAFF_PETITE_ANNONCE_RESERVE",
+      "display_name_fr": "Petite Annonce : Réserve",
+      "description_fr": "Une paire de bras pour les cartons, une paire d'yeux pour les erreurs de Luc.",
+      "branch": "staff",
+      "tier": 2,
+      "cost": 280.0,
+      "prerequisites": [
+        "staff_petite_annonce_menage",
+        "log_etageres_reserve"
+      ],
+      "effects": {
+        "unlock_employee_stocker": true
+      },
+      "visual_change": "Diable et tableau de tâches dans la réserve."
+    },
+    {
+      "id": "reno_comptoir_cire",
+      "name_key": "UPGRADE_RENO_COMPTOIR_CIRE",
+      "display_name_fr": "Comptoir Ciré",
+      "description_fr": "Sous quarante ans de ronds de verres : du chêne.",
+      "branch": "renovation",
+      "tier": 1,
+      "cost": 180.0,
+      "prerequisites": [],
+      "effects": {
+        "visual_tier_counter": 2,
+        "tip_bonus_mult": 1.1
+      },
+      "visual_change": "Comptoir en chêne ciré et barre de laiton."
+    },
+    {
+      "id": "reno_terrasse",
+      "name_key": "UPGRADE_RENO_TERRASSE",
+      "display_name_fr": "Terrasse sur la Place",
+      "description_fr": "Le Maire a dit oui. Le pigeon, lui, a dit « on verra ».",
+      "branch": "renovation",
+      "tier": 2,
+      "cost": 460.0,
+      "prerequisites": [
+        "reno_comptoir_cire"
+      ],
+      "effects": {
+        "unlock_terrace": true,
+        "customer_spawn_mult": 1.12
+      },
+      "visual_change": "Terrasse délimitée sur la place, posable en mode construction."
+    },
+    {
+      "id": "reno_arriere_salle",
+      "name_key": "UPGRADE_RENO_ARRIERE_SALLE",
+      "display_name_fr": "Arrière-Salle Rouverte",
+      "description_fr": "Derrière la porte condamnée : une salle, un billard sans pieds et une lettre de Marcel.",
+      "branch": "renovation",
+      "tier": 2,
+      "cost": 420.0,
+      "prerequisites": [
+        "reno_comptoir_cire"
+      ],
+      "effects": {
+        "unlock_backroom": true,
+        "reserve_capacity_bonus": 40
+      },
+      "visual_change": "Porte de l'arrière-salle ouverte, pièce accessible."
+    },
+    {
+      "id": "reno_facade_retrouvee",
+      "name_key": "UPGRADE_RENO_FACADE_RETROUVEE",
+      "display_name_fr": "Façade Retrouvée",
+      "description_fr": "L'enseigne s'allume en entier. On peut enfin lire autre chose que « LE DER IER COMP OIR ».",
+      "branch": "renovation",
+      "tier": 3,
+      "cost": 850.0,
+      "prerequisites": [
+        "reno_terrasse",
+        "reno_arriere_salle"
+      ],
+      "effects": {
+        "visual_tier_facade": 2,
+        "visual_tier_counter": 3,
+        "customer_spawn_mult": 1.12,
+        "reputation_gain_mult": 1.1
+      },
+      "visual_change": "Façade repeinte, store neuf, enseigne complète."
+    },
+    {
+      "id": "mkt_ardoise_du_jour",
+      "name_key": "UPGRADE_MKT_ARDOISE_DU_JOUR",
+      "display_name_fr": "Ardoise du Jour",
+      "description_fr": "Une blague par jour, un plat par jour. On ne sait pas toujours lequel est lequel.",
+      "branch": "marketing",
+      "tier": 1,
+      "cost": 85.0,
+      "prerequisites": [],
+      "effects": {
+        "customer_spawn_mult": 1.08
+      },
+      "visual_change": "Ardoise écrite à la craie devant l'entrée."
+    },
+    {
+      "id": "mkt_carte_fidelite",
+      "name_key": "UPGRADE_MKT_CARTE_FIDELITE",
+      "display_name_fr": "Carte de Fidélité Tamponnée",
+      "description_fr": "Dix cafés, un tampon en forme de clocher, une fierté immense.",
+      "branch": "marketing",
+      "tier": 2,
+      "cost": 250.0,
+      "prerequisites": [
+        "mkt_ardoise_du_jour"
+      ],
+      "effects": {
+        "reputation_gain_mult": 1.15,
+        "tip_bonus_mult": 1.15
+      },
+      "visual_change": "Présentoir à cartes et tampon sur le comptoir."
+    },
+    {
+      "id": "mkt_partenaire_fanfare",
+      "name_key": "UPGRADE_MKT_PARTENAIRE_FANFARE",
+      "display_name_fr": "Partenaire Officiel de la Fanfare",
+      "description_fr": "Votre nom sur la grosse caisse. Tout le canton l'entend.",
+      "branch": "marketing",
+      "tier": 3,
+      "cost": 700.0,
+      "prerequisites": [
+        "mkt_carte_fidelite"
+      ],
+      "effects": {
+        "customer_spawn_mult": 1.15,
+        "reputation_gain_mult": 1.1
+      },
+      "visual_change": "Fanions du village et affiche de la fanfare en vitrine."
+    },
+    {
+      "id": "auto_carnet_commandes",
+      "name_key": "UPGRADE_AUTO_CARNET_COMMANDES",
+      "display_name_fr": "Carnet de Commandes Automatique",
+      "description_fr": "Un seuil par produit, une commande au matin. Vous décidez, le carnet exécute.",
+      "branch": "automation",
+      "tier": 2,
+      "cost": 380.0,
+      "prerequisites": [
+        "log_accord_livreurs"
+      ],
+      "effects": {
+        "auto_reorder": true
+      },
+      "visual_change": "Tablette de commande fixée dans la réserve."
+    },
+    {
+      "id": "auto_livraison_rangee",
+      "name_key": "UPGRADE_AUTO_LIVRAISON_RANGEE",
+      "display_name_fr": "Livraison Rangée",
+      "description_fr": "Les cartons vont seuls en réserve. Enfin, « seuls » : Luc a une clé.",
+      "branch": "automation",
+      "tier": 3,
+      "cost": 780.0,
+      "prerequisites": [
+        "auto_carnet_commandes",
+        "staff_petite_annonce_reserve"
+      ],
+      "effects": {
+        "auto_delivery": true,
+        "delivery_speed_mult": 1.2
+      },
+      "visual_change": "Trappe et rail de livraison jusqu'à la réserve."
+    },
+    {
+      "id": "auto_comptoir_synchronise",
+      "name_key": "UPGRADE_AUTO_COMPTOIR_SYNCHRONISE",
+      "display_name_fr": "Comptoir Synchronisé",
+      "description_fr": "Machine, caisse et entretien se parlent. Principalement de vous.",
+      "branch": "automation",
+      "tier": 3,
+      "cost": 1200.0,
+      "prerequisites": [
+        "auto_carnet_commandes",
+        "svc_machine_deux_groupes",
+        "com_caisse_rapide"
+      ],
+      "effects": {
+        "coffee_prep_time_mult": 0.85,
+        "checkout_speed_mult": 1.2,
+        "breakdown_chance_mult": 0.6
+      },
+      "visual_change": "Voyants et petit tableau de bord intégrés au comptoir."
+    }
+  ]
+}

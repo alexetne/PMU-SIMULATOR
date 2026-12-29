@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "is_fictional": true,
+  "uses_real_money": false,
+  "player_can_bet": false,
+  "requires_age_check": true,
+  "horses": [
+    {
+      "id": "eclair_au_cafe",
+      "name": "Éclair au Café",
+      "odds_weight": 18.8,
+      "speed_base": 17.0,
+      "variance": 0.55,
+      "silk_color": "#6B3E26"
+    },
+    {
+      "id": "comete_du_clocher",
+      "name": "Comète du Clocher",
+      "odds_weight": 15.9,
+      "speed_base": 16.9,
+      "variance": 0.6,
+      "silk_color": "#2E5FA3"
+    },
+    {
+      "id": "tartine_beurree",
+      "name": "Tartine Beurrée",
+      "odds_weight": 9.1,
+      "speed_base": 16.8,
+      "variance": 0.5,
+      "silk_color": "#F2C94C"
+    },
+    {
+      "id": "facteur_presse",
+      "name": "Facteur Pressé",
+      "odds_weight": 10.7,
+      "speed_base": 16.7,
+      "variance": 0.65,
+      "silk_color": "#1F8A70"
+    },
+    {
+      "id": "gazelle_du_potager",
+      "name": "Gazelle du Potager",
+      "odds_weight": 7.0,
+      "speed_base": 16.6,
+      "variance": 0.6,
+      "silk_color": "#7DB343"
+    },
+    {
+      "id": "baguette_magique",
+      "name": "Baguette Magique",
+      "odds_weight": 8.7,
+      "speed_base": 16.5,
+      "variance": 0.75,
+      "silk_color": "#D9822B"
+    },
+    {
+      "id": "duchesse_du_fosse",
+      "name": "Duchesse du Fossé",
+      "odds_weight": 3.7,
+      "speed_base": 16.4,
+      "variance": 0.6,
+      "silk_color": "#8E44AD"
+    },
+    {
+      "id": "monsieur_moustache",
+      "name": "Monsieur Moustache",
+      "odds_weight": 4.4,
+      "speed_base": 16.3,
+      "variance": 0.7,
+      "silk_color": "#2C2C2C"
+    },
+    {
+      "id": "grand_cru_de_flaque",
+      "name": "Grand Cru de Flaque",
+      "odds_weight": 5.0,
+      "speed_base": 16.2,
+      "variance": 0.8,
+      "silk_color": "#8C2F39"
+    },
+    {
+      "id": "zigzag_de_loirette",
+      "name": "Zigzag de Loirette",
+      "odds_weight": 7.9,
+      "speed_base": 16.0,
+      "variance": 1.1,
+      "silk_color": "#E84393"
+    },
+    {
+      "id": "pantoufle_express",
+      "name": "Pantoufle Express",
+      "odds_weight": 3.6,
+      "speed_base": 15.9,
+      "variance": 0.9,
+      "silk_color": "#5DADE2"
+    },
+    {
+      "id": "sieste_royale",
+      "name": "Sieste Royale",
+      "odds_weight": 5.2,
+      "speed_base": 15.6,
+      "variance": 1.2,
+      "silk_color": "#F5F5F0"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "course_des_chateaux",
+      "name_key": "TRACK_COURSE_DES_CHATEAUX",
+      "display_name_fr": "Course des Châteaux",
+      "description_fr": "Herbe grasse, aucun château à l'horizon.",
+      "distance_m": 560,
+      "surface": "grass",
+      "speed_mult": 1.0,
+      "variance_mult": 1.0
+    },
+    {
+      "id": "prix_du_lavoir",
+      "name_key": "TRACK_PRIX_DU_LAVOIR",
+      "display_name_fr": "Prix du Lavoir",
+      "description_fr": "Passage dans l'eau obligatoire, serviette non fournie.",
+      "distance_m": 520,
+      "surface": "wet",
+      "speed_mult": 0.96,
+      "variance_mult": 1.3
+    },
+    {
+      "id": "derby_du_clocher",
+      "name_key": "TRACK_DERBY_DU_CLOCHER",
+      "display_name_fr": "Derby du Clocher",
+      "description_fr": "Trois tours du village, arrivée à l'heure de l'angélus.",
+      "distance_m": 600,
+      "surface": "cobble",
+      "speed_mult": 0.98,
+      "variance_mult": 1.1
+    },
+    {
+      "id": "grand_prix_des_meules",
+      "name_key": "TRACK_GRAND_PRIX_DES_MEULES",
+      "display_name_fr": "Grand Prix des Meules",
+      "description_fr": "Ligne droite dans les chaumes, vaches au premier rang.",
+      "distance_m": 540,
+      "surface": "stubble",
+      "speed_mult": 1.02,
+      "variance_mult": 0.9
+    }
+  ],
+  "schedule_hours": [
+    9.5,
+    12.0,
+    14.5,
+    17.0,
+    19.5
+  ],
+  "horses_per_race": 6,
+  "race_duration_sec": 35.0,
+  "ticket_sales_close_before_sec": 10.0,
+  "virtual_ticket_price": 5.0,
+  "commission_rate": 0.12,
+  "commentary_keys": [
+    "RACE_COMMENT_START",
+    "RACE_COMMENT_LEAD",
+    "RACE_COMMENT_OVERTAKE",
+    "RACE_COMMENT_SLOW",
+    "RACE_COMMENT_MIDWAY",
+    "RACE_COMMENT_FINAL_STRETCH",
+    "RACE_COMMENT_PHOTO_FINISH",
+    "RACE_COMMENT_WIN",
+    "RACE_COMMENT_UPSET"
+  ],
+  "commentary_fr": {
+    "RACE_COMMENT_START": "Ils sont partis ! Enfin, presque tous.",
+    "RACE_COMMENT_LEAD": "{horse} prend la tête, l'air de ne pas l'avoir fait exprès.",
+    "RACE_COMMENT_OVERTAKE": "{horse} double par l'extérieur, clignotant mis !",
+    "RACE_COMMENT_SLOW": "{horse} s'arrête brouter. Son entraîneur aussi.",
+    "RACE_COMMENT_MIDWAY": "Mi-course : tout est encore possible, surtout n'importe quoi.",
+    "RACE_COMMENT_FINAL_STRETCH": "Dernière ligne droite ! Gérard est debout sur sa chaise !",
+    "RACE_COMMENT_PHOTO_FINISH": "Au coude à coude ! On sort la loupe de Monique.",
+    "RACE_COMMENT_WIN": "Victoire de {horse} ! Le village réclame un tour d'honneur et une tournée.",
+    "RACE_COMMENT_UPSET": "{horse} gagne ! Personne ne l'avait vu venir, lui compris."
+  }
+}
