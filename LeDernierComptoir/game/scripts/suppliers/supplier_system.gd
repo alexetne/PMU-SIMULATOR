@@ -11,9 +11,16 @@ var _claims: Dictionary = {}
 var _next_order: int = 1
 var _clock: float = 0.0
 var _last_reorder_day: int = 0
+var _catalog: Node
 var _inventory: InventorySystem
 var _economy: EconomySystem
 var _upgrades: UpgradeSystem
+
+
+func _data() -> Node:
+	if _catalog == null:
+		_catalog = get_data_loader()
+	return _catalog
 
 
 func get_system_id() -> String:
@@ -25,6 +32,7 @@ func get_handled_commands() -> Array[String]:
 
 
 func setup() -> void:
+	_catalog = get_data_loader()
 	_inventory = root.get_system("inventory") as InventorySystem
 	_economy = root.get_system("economy") as EconomySystem
 	_upgrades = root.get_system("upgrades") as UpgradeSystem
@@ -37,10 +45,11 @@ func setup() -> void:
 	_rng.randomize()
 	_errors.clear()
 	# Les erreurs sont à la racine du catalogue, hors des fiches fournisseurs.
-	for entry: Dictionary in DataLoader._get_root("suppliers").get("delivery_error_types", []):
+	for entry: Dictionary in _data()._get_root("suppliers").get("delivery_error_types", []):
 		_errors[entry.id] = entry
-	if not EventBus.day_started.is_connected(_on_day_started):
-		EventBus.day_started.connect(_on_day_started)
+	var bus: Node = get_event_bus()
+	if bus != null and not bus.day_started.is_connected(_on_day_started):
+		bus.day_started.connect(_on_day_started)
 
 
 func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dictionary:
@@ -76,7 +85,7 @@ func get_order_history() -> Array[Dictionary]:
 
 
 func _crate_cost(id: String) -> float:
-	var product: Dictionary = DataLoader.get_product(id)
+	var product: Dictionary = _data().get_product(id)
 	return GameConstants.round_money(product.wholesale_price * product.crate_qty)
 
 
@@ -85,7 +94,7 @@ func place_order(supplier_id: String, items: Dictionary) -> Dictionary:
 		return CommandTypes.make_result(false, GameConstants.ERR_UNAUTHORIZED)
 	if _inventory == null or _economy == null or not _errors.has("late"):
 		return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
-	var supplier: Dictionary = DataLoader.get_supplier(supplier_id)
+	var supplier: Dictionary = _data().get_supplier(supplier_id)
 	if supplier.is_empty():
 		return CommandTypes.make_result(false, GameConstants.ERR_NOT_FOUND)
 	var check: Dictionary = CommandTypes.validate_payload(CommandTypes.CMD_ORDER_SUPPLIER,
@@ -96,7 +105,7 @@ func place_order(supplier_id: String, items: Dictionary) -> Dictionary:
 	var count: int = 0
 	var cost: float = 0.0
 	for id: String in items:
-		if id not in supplier.product_ids or DataLoader.get_product(id).is_empty():
+		if id not in supplier.product_ids or _data().get_product(id).is_empty():
 			return CommandTypes.make_result(false, GameConstants.ERR_INVALID_PAYLOAD)
 		if items[id] > 0:
 			crates[id] = items[id]
@@ -119,7 +128,8 @@ func place_order(supplier_id: String, items: Dictionary) -> Dictionary:
 		return payment
 	var probability: float = supplier.error_probability
 	var narrative: Node = root.get_system("narrative")
-	if supplier_id == "messageries_loirette" and narrative != null and narrative.get_relationship("luc") >= 75:
+	if supplier_id == "messageries_loirette" and narrative != null \
+			and narrative.has_method("get_relationship") and narrative.get_relationship("luc") >= 75:
 		probability *= 0.5
 	var late: Dictionary = _errors.late
 	var delay: float = 0.0
@@ -161,7 +171,7 @@ func _manifest(order: Dictionary) -> Array[String]:
 	order["affected_product"] = original
 	var effects: Dictionary = _errors[order.error_type].effects
 	if effects.get("swap_crates", 0) > 0:
-		var choices: Array = DataLoader.get_supplier(order.supplier_id).product_ids.duplicate()
+		var choices: Array = _data().get_supplier(order.supplier_id).product_ids.duplicate()
 		choices.erase(original)
 		products[index] = choices[_rng.randi_range(0, choices.size() - 1)]
 		order["refund"] = _crate_cost(original)
@@ -192,7 +202,7 @@ func _deliver(pending: Dictionary) -> void:
 	for id: String in products:
 		while occupied.has(_drop_position(slot)):
 			slot += 1
-		ids.append(_inventory.add_crate(order.order_id, id, DataLoader.get_product(id).crate_qty, _drop_position(slot)))
+		ids.append(_inventory.add_crate(order.order_id, id, _data().get_product(id).crate_qty, _drop_position(slot)))
 		counted[id] = counted.get(id, 0) + 1
 		slot += 1
 	order["crate_ids"] = ids
@@ -209,6 +219,8 @@ func _deliver(pending: Dictionary) -> void:
 func report_discrepancy(order_id: String) -> Dictionary:
 	if not root.is_authority():
 		return CommandTypes.make_result(false, GameConstants.ERR_UNAUTHORIZED)
+	if not _history.has(order_id) and not _orders.has(order_id):
+		return CommandTypes.make_result(false, GameConstants.ERR_NOT_FOUND)
 	var order: Dictionary = _history.get(order_id, {})
 	if order.get("reported", false):
 		return CommandTypes.make_result(false, GameConstants.ERR_ALREADY_DONE)
@@ -252,7 +264,7 @@ func _on_day_started(day: int) -> void:
 	_commit({"reorder_day": day})
 	if _upgrades == null or not _upgrades.has_flag("auto_reorder") or _inventory == null:
 		return
-	for supplier: Dictionary in DataLoader.get_all_suppliers():
+	for supplier: Dictionary in _data().get_all_suppliers():
 		var items: Dictionary = {}
 		var count: int = 0
 		for id: String in supplier.product_ids:
@@ -260,7 +272,7 @@ func _on_day_started(day: int) -> void:
 			if threshold <= 0:
 				continue
 			var stock: int = _inventory.get_total(id) + _inventory.get_quantity(id, GameConstants.LOCATION_CRATE)
-			var units: int = DataLoader.get_product(id).crate_qty
+			var units: int = _data().get_product(id).crate_qty
 			for pending: Dictionary in _orders.values():
 				stock += pending.items.get(id, 0) * units
 			if stock <= threshold:
@@ -306,19 +318,22 @@ func _update(delta: Dictionary) -> void:
 
 
 func _notify(delta: Dictionary) -> void:
+	var bus: Node = get_event_bus()
+	if bus == null:
+		return
 	if delta.has("placed"):
 		var order: Dictionary = delta.placed
-		EventBus.supplier_order_placed.emit(order.duplicate(true))
-		EventBus.delivery_scheduled.emit(order.order_id, order.eta_sec)
+		bus.supplier_order_placed.emit(order.duplicate(true))
+		bus.delivery_scheduled.emit(order.order_id, order.eta_sec)
 		if order.delay_sec > 0.0:
-			EventBus.delivery_delayed.emit(order.order_id, order.delay_sec)
+			bus.delivery_delayed.emit(order.order_id, order.delay_sec)
 	if delta.has("arrived"):
 		var ids: Array[String] = []
 		ids.assign(delta.arrived.crate_ids)
-		EventBus.delivery_arrived.emit(delta.arrived.order_id, ids)
-		EventBus.delivery_completed.emit(delta.arrived.order_id)
+		bus.delivery_arrived.emit(delta.arrived.order_id, ids)
+		bus.delivery_completed.emit(delta.arrived.order_id)
 	if delta.has("reported"):
-		EventBus.discrepancy_reported.emit(delta.reported, delta.refund)
+		bus.discrepancy_reported.emit(delta.reported, delta.refund)
 
 
 ## WorldSerializer conserve le RNG à part, hors des instantanés clients.
@@ -351,7 +366,7 @@ func from_save_dict(data: Dictionary) -> void:
 		var order: Dictionary = _restore_order(raw)
 		order["due_sec"] = order.get("due_sec", _clock + order.eta_sec)
 		order["delay_sec"] = order.get("delay_sec", 0.0)
-		var supplier: Dictionary = DataLoader.get_supplier(order.supplier_id)
+		var supplier: Dictionary = _data().get_supplier(order.supplier_id)
 		order["error_probability"] = order.get("error_probability", supplier.get("error_probability", 0.0))
 		_orders[order.order_id] = order
 
@@ -360,6 +375,8 @@ func _restore_order(raw: Dictionary) -> Dictionary:
 	var order: Dictionary = raw.duplicate(true)
 	_next_order = maxi(_next_order, order.order_id.get_slice("_", 1).to_int() + 1)
 	for field: String in ["items", "delivered"]:
-		for id: String in order.get(field, {}):
-			order[field][id] = int(order[field][id])
+		if order.has(field) and order[field] is Dictionary:
+			for id: String in order[field]:
+				order[field][id] = int(order[field][id])
+			order[field].sort()
 	return order

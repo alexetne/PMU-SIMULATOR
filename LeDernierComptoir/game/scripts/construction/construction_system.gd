@@ -8,6 +8,7 @@ const STATION_BY_CAPACITY: Dictionary = {
 }
 const FACING: Array[Vector2i] = [Vector2i.DOWN, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]
 
+var _catalog: Node
 var _navigation := FloorNavigationGrid.new()
 var _furniture: Dictionary = {}
 var _surfaces: Dictionary = {}
@@ -15,6 +16,12 @@ var _rooms: Array[String] = []
 var _next_uid: int = 1
 var _upgrades: UpgradeSystem
 var _economy: EconomySystem
+
+
+func _data() -> Node:
+	if _catalog == null:
+		_catalog = get_data_loader()
+	return _catalog
 
 
 func get_system_id() -> String:
@@ -27,12 +34,13 @@ func get_handled_commands() -> Array[String]:
 
 
 func setup() -> void:
+	_catalog = get_data_loader()
 	_upgrades = root.get_system("upgrades") as UpgradeSystem
 	_economy = root.get_system("economy") as EconomySystem
 	_surfaces.clear()
 	_rooms.clear()
 	_next_uid = 1
-	for style: Dictionary in DataLoader.get_all_renovations():
+	for style: Dictionary in _data().get_all_renovations():
 		if style.is_default:
 			_surfaces[style.type] = style.id
 	_reset_grid()
@@ -58,7 +66,7 @@ func _reset_grid() -> void:
 
 
 func _entry(uid: String, id: String, cell: Vector2i, rotation: int) -> Dictionary:
-	var definition: Dictionary = DataLoader.get_furniture(id)
+	var definition: Dictionary = _data().get_furniture(id)
 	var type: String = STATION_BY_CAPACITY.get(definition.capacity_type, "")
 	if definition.category == "seating" and definition.capacity_type != "seats":
 		type = GameConstants.STATION_TABLE
@@ -71,12 +79,12 @@ func _entry(uid: String, id: String, cell: Vector2i, rotation: int) -> Dictionar
 
 
 func _area(entry: Dictionary) -> Rect2i:
-	var definition: Dictionary = DataLoader.get_furniture(entry.furniture_id)
+	var definition: Dictionary = _data().get_furniture(entry.furniture_id)
 	return GameConstants.get_footprint(entry.cell, Vector2i(definition.grid_w, definition.grid_h), entry.rotation)
 
 
 func _is_seat(entry: Dictionary) -> bool:
-	return DataLoader.get_furniture(entry.furniture_id).capacity_type == "seats"
+	return _data().get_furniture(entry.furniture_id).capacity_type == "seats"
 
 
 func _track_access(entry: Dictionary) -> void:
@@ -174,14 +182,14 @@ func is_room_unlocked(room_id: String) -> bool:
 func get_total_appeal_bonus() -> float:
 	var appeal: float = 0.0
 	for entry: Dictionary in _furniture.values():
-		appeal += DataLoader.get_furniture(entry.furniture_id).appeal_bonus
+		appeal += _data().get_furniture(entry.furniture_id).appeal_bonus
 	for id: String in _surfaces.values():
-		appeal += DataLoader.get_renovation(id).appeal_bonus
-	return minf(appeal, DataLoader.get_economy_balance().ambiance.appeal_cap)
+		appeal += _data().get_renovation(id).appeal_bonus
+	return minf(appeal, _data().get_economy_balance().ambiance.appeal_cap)
 
 
 func _missing_upgrade(definition: Dictionary) -> bool:
-	return definition.requires_upgrade != "" and _upgrades != null and not _upgrades.has_upgrade(definition.requires_upgrade)
+	return definition.requires_upgrade != "" and (_upgrades == null or not _upgrades.has_upgrade(definition.requires_upgrade))
 
 
 func _error(code: String) -> Dictionary:
@@ -189,7 +197,7 @@ func _error(code: String) -> Dictionary:
 
 
 func can_place(furniture_id: String, cell: Vector2i, rotation: int, ignored_uid: String = "") -> Dictionary:
-	var definition: Dictionary = DataLoader.get_furniture(furniture_id)
+	var definition: Dictionary = _data().get_furniture(furniture_id)
 	if definition.is_empty():
 		return _error(GameConstants.ERR_NOT_FOUND)
 	if rotation < 0 or rotation > 3 or (not definition.rotatable and rotation != 0):
@@ -275,7 +283,7 @@ func handle_command(_peer_id: int, cmd_type: String, payload: Dictionary) -> Dic
 		return check
 	if uid == "":
 		uid = "furn_%d" % _next_uid
-		var payment: Dictionary = _economy.debit(DataLoader.get_furniture(id).cost, "furniture", {"uid": uid, "furniture_id": id})
+		var payment: Dictionary = _economy.debit(_data().get_furniture(id).cost, "furniture", {"uid": uid, "furniture_id": id})
 		if not payment.ok:
 			return payment
 		return _commit({"placed": _entry(uid, id, cell, payload.rotation), "next_uid": _next_uid + 1}, {"uid": uid})
@@ -287,10 +295,10 @@ func _remove(entry: Dictionary) -> Dictionary:
 		return _error(GameConstants.ERR_WRONG_STATE)
 	var inventory: Node = root.get_system("inventory")
 	if inventory != null and entry.station_id != "":
-		for product: Dictionary in DataLoader.get_all_products():
+		for product: Dictionary in _data().get_all_products():
 			if inventory.get_quantity(product.id, entry.station_id) > 0:
 				return _error(GameConstants.ERR_WRONG_STATE)
-	var definition: Dictionary = DataLoader.get_furniture(entry.furniture_id)
+	var definition: Dictionary = _data().get_furniture(entry.furniture_id)
 	var refund: float = GameConstants.round_money(definition.cost * definition.sell_refund_ratio)
 	var credit: Dictionary = _economy.credit(refund, "refund", {"uid": entry.uid})
 	if not credit.ok:
@@ -299,22 +307,24 @@ func _remove(entry: Dictionary) -> Dictionary:
 
 
 func _renovate(surface: String, id: String) -> Dictionary:
-	var style: Dictionary = DataLoader.get_renovation(id)
+	var style: Dictionary = _data().get_renovation(id)
 	if style.is_empty():
 		return _error(GameConstants.ERR_NOT_FOUND)
-	if style.type != surface:
+	var room_id: String = style.get("room_id", "")
+	if style.type != surface and not (style.type == "room" and room_id != "" and surface == room_id):
 		return _error(GameConstants.ERR_INVALID_PAYLOAD)
 	if _missing_upgrade(style):
 		return _error(GameConstants.ERR_PREREQ_MISSING)
-	if _surfaces.get(surface) == id:
+	var surface_key: String = room_id if style.type == "room" and room_id != "" else style.type
+	if _surfaces.get(surface_key) == id:
 		return _error(GameConstants.ERR_ALREADY_DONE)
 	if style.cost > 0:
 		var payment: Dictionary = _economy.debit(style.cost, "renovation", {"style_id": id})
 		if not payment.ok:
 			return payment
-	var delta: Dictionary = {"surface": surface, "style": id}
-	if surface == "room" and not is_room_unlocked(style.room_id):
-		delta["room"] = style.room_id
+	var delta: Dictionary = {"surface": surface, "surface_key": surface_key, "style": id}
+	if style.type == "room" and room_id != "" and not is_room_unlocked(room_id):
+		delta["room"] = room_id
 	return _commit(delta)
 
 
@@ -332,7 +342,7 @@ func apply_delta(delta: Dictionary) -> void:
 
 func _update(delta: Dictionary) -> Rect2i:
 	if delta.has("surface"):
-		_surfaces[delta.surface] = delta.style
+		_surfaces[delta.get("surface_key", delta.surface)] = delta.style
 		if delta.has("room") and delta.room not in _rooms:
 			_rooms.append(delta.room)
 		return Rect2i()
@@ -354,18 +364,21 @@ func _update(delta: Dictionary) -> Rect2i:
 
 
 func _notify(delta: Dictionary, region: Rect2i) -> void:
+	var bus: Node = get_event_bus()
+	if bus == null:
+		return
 	if region.has_area():
-		EventBus.navigation_changed.emit(region)
+		bus.navigation_changed.emit(region)
 	if delta.has("placed"):
-		EventBus.furniture_placed.emit(delta.placed.duplicate())
+		bus.furniture_placed.emit(delta.placed.duplicate())
 	elif delta.has("moved"):
-		EventBus.furniture_moved.emit(delta.moved.uid, delta.moved.cell, delta.moved.rotation)
+		bus.furniture_moved.emit(delta.moved.uid, delta.moved.cell, delta.moved.rotation)
 	elif delta.has("removed"):
-		EventBus.furniture_removed.emit(delta.removed, delta.refund)
+		bus.furniture_removed.emit(delta.removed, delta.refund)
 	elif delta.has("surface"):
-		EventBus.surface_renovated.emit(delta.surface, delta.style)
+		bus.surface_renovated.emit(delta.surface, delta.style)
 		if delta.has("room"):
-			EventBus.room_unlocked.emit(delta.room)
+			bus.room_unlocked.emit(delta.room)
 
 
 func to_save_dict() -> Dictionary:
@@ -389,7 +402,7 @@ func from_save_dict(data: Dictionary) -> void:
 	_reset_grid()
 	for raw: Dictionary in data.furniture:
 		var cell: Vector2i = GameConstants.key_to_cell(raw.cell)
-		if not GameConstants.is_cell_in_bounds(cell) or DataLoader.get_furniture(raw.furniture_id).is_empty():
+		if not GameConstants.is_cell_in_bounds(cell) or _data().get_furniture(raw.furniture_id).is_empty():
 			continue
 		var entry: Dictionary = _entry(raw.uid, raw.furniture_id, cell, posmod(int(raw.rotation), 4))
 		entry.station_id = raw.get("station_id", entry.station_id)

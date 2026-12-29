@@ -17,16 +17,31 @@ var _request: int = 0
 var _refresh_in: float = 0.0
 
 
+func _bus() -> Node:
+	return get_node_or_null("/root/EventBus")
+
+
+func _data() -> Node:
+	return get_node_or_null("/root/DataLoader")
+
+
+func _router() -> Node:
+	return get_node_or_null("/root/CommandRouter")
+
+
 func _ready() -> void:
 	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	EventBus.build_mode_changed.connect(_on_mode_changed)
-	EventBus.command_completed.connect(_on_command_completed)
+	var bus: Node = _bus()
+	if bus != null:
+		bus.build_mode_changed.connect(_on_mode_changed)
+		bus.command_completed.connect(_on_command_completed)
 	_on_mode_changed(false, "")
 
 
 func _construction() -> ConstructionSystem:
-	var simulation: SimulationRoot = CommandRouter.get_simulation()
+	var router: Node = _router()
+	var simulation: SimulationRoot = router.get_simulation() if router != null else null
 	return simulation.get_system("construction") as ConstructionSystem if simulation != null else null
 
 
@@ -46,11 +61,14 @@ func _on_mode_changed(active: bool, furniture_id: String) -> void:
 	set_process_unhandled_input(active)
 	if not active or furniture_id.is_empty():
 		return
-	_definition = DataLoader.get_furniture(furniture_id)
+	var catalog: Node = _data()
+	if catalog == null:
+		return
+	_definition = catalog.get_furniture(furniture_id)
 	if _definition.is_empty() and _construction() != null:
 		var existing: Dictionary = _construction().get_furniture_by_uid(furniture_id)
 		if not existing.is_empty():
-			_definition = DataLoader.get_furniture(existing.furniture_id)
+			_definition = catalog.get_furniture(existing.furniture_id)
 			_moving_uid = existing.uid
 			_turns = existing.rotation
 	if not _definition.is_empty():
@@ -126,8 +144,11 @@ func _target_uid() -> String:
 	var construction: ConstructionSystem = _construction()
 	if construction == null or _cell == Vector2i.MAX or not _definition.is_empty():
 		return ""
+	var catalog: Node = _data()
+	if catalog == null:
+		return ""
 	for entry: Dictionary in construction.get_furniture_list():
-		var definition: Dictionary = DataLoader.get_furniture(entry.furniture_id)
+		var definition: Dictionary = catalog.get_furniture(entry.furniture_id)
 		var size := Vector2i(definition.grid_w, definition.grid_h)
 		if GameConstants.get_footprint(entry.cell, size, entry.rotation).has_point(_cell):
 			return entry.uid
@@ -140,32 +161,34 @@ func _confirm() -> void:
 	_refresh(_floor_cell())
 	if _definition.is_empty():
 		var uid: String = _target_uid()
-		if uid != "":
-			EventBus.build_mode_changed.emit(true, uid)
+		if uid != "" and _bus() != null:
+			_bus().build_mode_changed.emit(true, uid)
 		return
-	if not _valid:
+	if not _valid or _router() == null:
 		return
 	var payload: Dictionary = {"cell_x": _cell.x, "cell_z": _cell.y, "rotation": _turns}
 	if _moving_uid == "":
 		payload["furniture_id"] = _definition.id
-		_request = CommandRouter.submit(CommandTypes.CMD_PLACE_FURNITURE, payload)
+		_request = _router().submit(CommandTypes.CMD_PLACE_FURNITURE, payload)
 	else:
 		payload["furniture_uid"] = _moving_uid
-		_request = CommandRouter.submit(CommandTypes.CMD_MOVE_FURNITURE, payload)
+		_request = _router().submit(CommandTypes.CMD_MOVE_FURNITURE, payload)
 
 
 func _on_command_completed(request_id: int, _cmd_type: String, result: Dictionary) -> void:
 	if _request != 0 and request_id == _request:
 		_request = 0
 		if result.ok:
-			EventBus.build_mode_changed.emit(false, "")
+			if _bus() != null:
+				_bus().build_mode_changed.emit(false, "")
 		else:
 			_refresh_in = 0.0
 
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_menu"):
-		EventBus.build_mode_changed.emit(false, "")
+		if _bus() != null:
+			_bus().build_mode_changed.emit(false, "")
 	elif event.is_action_pressed("rotate_left") or event.is_action_pressed("rotate_right"):
 		if _definition.get("rotatable", false):
 			_turns = posmod(_turns + (1 if event.is_action_pressed("rotate_right") else -1), 4)
@@ -175,8 +198,8 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_DELETE:
 		_refresh(_floor_cell())
 		var uid: String = _target_uid()
-		if uid != "" and _request == 0:
-			_request = CommandRouter.submit(CommandTypes.CMD_REMOVE_FURNITURE, {"furniture_uid": uid})
+		if uid != "" and _request == 0 and _router() != null:
+			_request = _router().submit(CommandTypes.CMD_REMOVE_FURNITURE, {"furniture_uid": uid})
 	else:
 		return
 	get_viewport().set_input_as_handled()
@@ -189,7 +212,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		MOUSE_BUTTON_LEFT:
 			_confirm()
 		MOUSE_BUTTON_RIGHT:
-			EventBus.build_mode_changed.emit(false, "")
+			if _bus() != null:
+				_bus().build_mode_changed.emit(false, "")
 		_:
 			return
 	get_viewport().set_input_as_handled()

@@ -1,8 +1,15 @@
 class_name UpgradeSystem
 extends SimSystem
 
+var _catalog: Node
 var _owned: Array[String] = []
 var _modifiers: Dictionary = {}
+
+
+func _data() -> Node:
+	if _catalog == null:
+		_catalog = get_data_loader()
+	return _catalog
 
 
 func get_system_id() -> String:
@@ -14,6 +21,7 @@ func get_handled_commands() -> Array[String]:
 
 
 func setup() -> void:
+	_catalog = get_data_loader()
 	_owned.clear()
 	_merge_effects()
 
@@ -40,8 +48,9 @@ func get_all_modifiers() -> Dictionary:
 
 func _merge_effects() -> void:
 	_modifiers = {}
+	var catalog: Node = _data()
 	# Repartir des effets bruts, jamais d'un résultat déjà plafonné.
-	for upgrade: Dictionary in DataLoader.get_all_upgrades():
+	for upgrade: Dictionary in catalog.get_all_upgrades():
 		var owned: bool = has_upgrade(upgrade.id)
 		for key: String in upgrade.effects:
 			var value: Variant = upgrade.effects[key]
@@ -53,14 +62,14 @@ func _merge_effects() -> void:
 				_modifiers[key] = has_flag(key) or (owned and bool(value))
 			elif key.begins_with("visual_tier_") or key == "tray_capacity":
 				_modifiers[key] = maxi(int(get_modifier(key)), int(value) if owned else 1)
-	var caps: Dictionary = DataLoader.get_economy_balance().modifier_caps
+	var caps: Dictionary = catalog.get_economy_balance().modifier_caps
 	for key: String in _modifiers:
 		if key.ends_with("_mult"):
 			_modifiers[key] = clampf(_modifiers[key], caps.get(key + "_min", -INF), caps.get(key + "_max", INF))
 
 
 func can_buy_upgrade(upgrade_id: String) -> Dictionary:
-	var upgrade: Dictionary = DataLoader.get_upgrade(upgrade_id)
+	var upgrade: Dictionary = _data().get_upgrade(upgrade_id)
 	if upgrade.is_empty():
 		return CommandTypes.make_result(false, GameConstants.ERR_NOT_FOUND)
 	if has_upgrade(upgrade_id):
@@ -73,7 +82,7 @@ func can_buy_upgrade(upgrade_id: String) -> Dictionary:
 		return CommandTypes.make_result(false, GameConstants.ERR_WRONG_STATE)
 	if not economy.can_afford(upgrade.cost):
 		return CommandTypes.make_result(false, GameConstants.ERR_INSUFFICIENT_FUNDS)
-	return CommandTypes.make_result(true, GameConstants.OK, {"upgrade_id": upgrade_id, "effects": upgrade.effects})
+	return CommandTypes.make_result(true, GameConstants.OK, {"upgrade_id": upgrade_id, "effects": upgrade.effects.duplicate(true)})
 
 
 func handle_command(peer_id: int, cmd_type: String, payload: Dictionary) -> Dictionary:
@@ -88,7 +97,7 @@ func handle_command(peer_id: int, cmd_type: String, payload: Dictionary) -> Dict
 	if not check.ok:
 		return check
 	var economy: EconomySystem = root.get_system("economy") as EconomySystem
-	var payment: Dictionary = economy.debit(DataLoader.get_upgrade(payload.upgrade_id).cost, "upgrade", payload)
+	var payment: Dictionary = economy.debit(_data().get_upgrade(payload.upgrade_id).cost, "upgrade", payload)
 	if not payment.ok:
 		return payment
 	var previous: Dictionary = _modifiers
@@ -101,13 +110,16 @@ func handle_command(peer_id: int, cmd_type: String, payload: Dictionary) -> Dict
 
 
 func _notify(delta: Dictionary, previous: Dictionary) -> void:
-	EventBus.upgrade_purchased.emit(delta.upgrade_id, delta.peer_id)
-	EventBus.modifiers_changed.emit(get_all_modifiers())
+	var bus: Node = get_event_bus()
+	if bus == null:
+		return
+	bus.upgrade_purchased.emit(delta.upgrade_id, delta.peer_id)
+	bus.modifiers_changed.emit(get_all_modifiers())
 	for key: String in _modifiers:
 		if key.begins_with("visual_tier_") and previous.get(key, 1) != _modifiers[key]:
-			EventBus.visual_tier_changed.emit(key.trim_prefix("visual_tier_"), _modifiers[key])
+			bus.visual_tier_changed.emit(key.trim_prefix("visual_tier_"), _modifiers[key])
 		elif key in ["unlock_terrace", "unlock_backroom"] and has_flag(key) and not previous.get(key, false):
-			EventBus.room_unlocked.emit(key.trim_prefix("unlock_"))
+			bus.room_unlocked.emit(key.trim_prefix("unlock_"))
 
 
 func to_save_dict() -> Dictionary:
@@ -117,7 +129,7 @@ func to_save_dict() -> Dictionary:
 func from_save_dict(data: Dictionary) -> void:
 	_owned.clear()
 	for id: String in data.get("owned", []):
-		if not has_upgrade(id) and not DataLoader.get_upgrade(id).is_empty():
+		if not has_upgrade(id) and not _data().get_upgrade(id).is_empty():
 			_owned.append(id)
 	_merge_effects()
 
