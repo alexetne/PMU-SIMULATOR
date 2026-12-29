@@ -1,0 +1,1125 @@
+keys,fr,en
+RESULT_OK,C'est fait.,Done.
+RESULT_ERR_INVALID_CMD,Cette action n'existe pas.,This action doesn't exist.
+RESULT_ERR_INVALID_PAYLOAD,Cette demande est incomplète ou incorrecte.,This request is incomplete or incorrect.
+RESULT_ERR_NOT_FOUND,Introuvable. C'était pourtant là hier.,"Not found. It was here yesterday, though."
+RESULT_ERR_LOCKED,Quelqu'un s'en occupe déjà.,Someone is already on it.
+RESULT_ERR_ALREADY_DONE,C'est déjà fait.,Already done.
+RESULT_ERR_WRONG_STATE,Ce n'est pas le moment.,Not right now.
+RESULT_ERR_OUT_OF_RANGE,C'est trop loin. Approchez-vous.,Too far away. Step closer.
+RESULT_ERR_INSUFFICIENT_FUNDS,Il n'y a pas assez dans la caisse.,There isn't enough money in the till.
+RESULT_ERR_INSUFFICIENT_STOCK,Il n'y en a plus assez en stock.,Not enough left in stock.
+RESULT_ERR_CAPACITY_FULL,Il n'y a plus de place.,There's no room left.
+RESULT_ERR_HANDS_FULL,Vous avez déjà les mains pleines.,Your hands are already full.
+RESULT_ERR_HANDS_EMPTY,Vous avez les mains vides.,Your hands are empty.
+RESULT_ERR_PREREQ_MISSING,Il manque un prérequis.,Something else is needed first.
+RESULT_ERR_CELL_BLOCKED,La place est prise.,That spot is taken.
+RESULT_ERR_NAV_BLOCKED,"Ici, vous bloqueriez le passage.",That would block the way through.
+RESULT_ERR_ZONE_FORBIDDEN,Cet objet n'a pas sa place dans cette zone.,That item doesn't belong in this area.
+RESULT_ERR_AGE_CHECK_REQUIRED,Demandez d'abord une pièce d'identité.,Ask for ID first.
+RESULT_ERR_AGE_REFUSED,Vente refusée : client mineur.,Sale refused: customer is underage.
+RESULT_ERR_STATION_BROKEN,En panne. Il faut réparer.,Out of order. It needs repairing.
+RESULT_ERR_STATION_BUSY,Déjà en cours d'utilisation.,Already in use.
+RESULT_ERR_UNAUTHORIZED,Seul l'hôte peut faire cela.,Only the host can do that.
+RESULT_ERR_RATE_LIMITED,Doucement ! Une chose à la fois.,Easy now! One thing at a time.
+RESULT_ERR_NOT_CONNECTED,Aucune connexion à la partie.,You're not connected to the game.
+RESULT_ERR_TIMEOUT,Le serveur ne répond pas.,The server isn't responding.
+RESULT_ERR_SERVER_FULL,Le bar est complet : la partie est pleine.,The bar is packed: this game is full.
+RESULT_ERR_VERSION_MISMATCH,Vos versions du jeu sont différentes.,Your game versions don't match.
+RESULT_ERR_SAVE_CORRUPTED,Cette sauvegarde est abîmée.,This save file is damaged.
+RESULT_ERR_SAVE_TOO_RECENT,Cette sauvegarde vient d'une version plus récente du jeu.,This save comes from a newer version of the game.
+RESULT_ERR_IO,Impossible de lire ou d'écrire le fichier.,The file couldn't be read or written.
+RESULT_ERR_INTERNAL,Un problème inattendu est survenu.,Something unexpected went wrong.
+GAME_TITLE,Le Dernier Comptoir,Le Dernier Comptoir
+GAME_SUBTITLE,"Un village, un bar, une dette.","One village, one bar, one debt."
+COMMON_OK,D'accord,OK
+COMMON_CANCEL,Annuler,Cancel
+COMMON_CONFIRM,Confirmer,Confirm
+COMMON_BACK,Retour,Back
+COMMON_CLOSE,Fermer,Close
+COMMON_CONTINUE,Continuer,Continue
+COMMON_YES,Oui,Yes
+COMMON_NO,Non,No
+COMMON_APPLY,Appliquer,Apply
+COMMON_RESET,Réinitialiser,Reset
+COMMON_SAVE,Sauvegarder,Save
+COMMON_LOAD,Charger,Load
+COMMON_DELETE,Supprimer,Delete
+COMMON_QUIT,Quitter,Quit
+COMMON_LOADING,Chargement…,Loading…
+COMMON_NONE,Aucun,None
+COMMON_ALL,Tout,All
+COMMON_PRICE,Prix,Price
+COMMON_COST,Coût : {amount} €,Cost: €{amount}
+COMMON_AMOUNT,{amount} €,€{amount}
+COMMON_QUANTITY,Quantité,Quantity
+COMMON_TOTAL,Total,Total
+COMMON_DAY,Jour {day},Day {day}
+COMMON_OWNED,Possédé,Owned
+COMMON_LOCKED,Verrouillé,Locked
+COMMON_AVAILABLE,Disponible,Available
+COMMON_BUY,Acheter,Buy
+COMMON_SELL,Vendre,Sell
+COMMON_FREE,Gratuit,Free
+COMMON_REQUIRES,Nécessite : {name},Requires: {name}
+COMMON_ON,Activé,On
+COMMON_OFF,Désactivé,Off
+MENU_NEW_GAME,Nouvelle partie,New Game
+MENU_CONTINUE,Continuer,Continue
+MENU_LOAD_GAME,Charger une partie,Load Game
+MENU_MULTIPLAYER,Multijoueur,Multiplayer
+MENU_HOST_GAME,Héberger une partie,Host Game
+MENU_JOIN_GAME,Rejoindre une partie,Join Game
+MENU_SOLO,Partie solo,Single Player
+MENU_SETTINGS,Paramètres,Settings
+MENU_CREDITS,Crédits,Credits
+MENU_QUIT,Quitter le jeu,Quit Game
+MENU_QUIT_CONFIRM,Quitter le jeu ? Gérard gardera votre place.,Quit the game? Gérard will save your seat.
+MENU_NEW_GAME_CONFIRM,Commencer une nouvelle partie remplacera la sauvegarde automatique.,Starting a new game will replace the autosave.
+MENU_NO_SAVE,Aucune sauvegarde,No saved game
+MENU_SAVE_SLOT,Emplacement {slot},Slot {slot}
+MENU_SAVE_INFO,Jour {day} · {cash} €,Day {day} · €{cash}
+MENU_VERSION,Version {version},Version {version}
+LOBBY_TITLE,Salon,Lobby
+LOBBY_PLAYER_NAME,Votre prénom,Your name
+LOBBY_ADDRESS,Adresse du serveur,Server address
+LOBBY_PORT,Port,Port
+LOBBY_MAX_PLAYERS,Joueurs maximum,Maximum players
+LOBBY_PLAYERS,Joueurs ({count}/{max}),Players ({count}/{max})
+LOBBY_HOST,Hôte,Host
+LOBBY_START,Ouvrir le bar,Open the Bar
+LOBBY_WAITING,En attente de l'hôte…,Waiting for the host…
+LOBBY_CONNECT,Se connecter,Connect
+LOBBY_DISCONNECT,Se déconnecter,Disconnect
+LOBBY_CONNECTING,Connexion en cours…,Connecting…
+LOBBY_HANDSHAKING,Vérification de la version…,Checking version…
+LOBBY_SYNCING,Récupération de la partie…,Fetching the game…
+LOBBY_CONNECTED,Connecté,Connected
+LOBBY_RECONNECTING,Reconnexion en cours…,Reconnecting…
+LOBBY_DISCONNECTED,Déconnecté,Disconnected
+LOBBY_LATENCY,{ms} ms,{ms} ms
+LOBBY_PLAYER_JOINED,{name} pousse la porte.,{name} walks in.
+LOBBY_PLAYER_LEFT,{name} a quitté le bar.,{name} has left the bar.
+LOBBY_SERVER_CLOSED,L'hôte a fermé la partie.,The host has closed the game.
+LOBBY_KICKED,L'hôte vous a fait sortir de la partie.,You have been removed from the game.
+SETTINGS_TITLE,Paramètres,Settings
+SETTINGS_TAB_GRAPHICS,Graphismes,Graphics
+SETTINGS_TAB_AUDIO,Son,Audio
+SETTINGS_TAB_CONTROLS,Commandes,Controls
+SETTINGS_TAB_GAMEPLAY,Jeu,Gameplay
+SETTINGS_LANGUAGE,Langue,Language
+SETTINGS_LANGUAGE_FR,Français,Français
+SETTINGS_LANGUAGE_EN,English,English
+SETTINGS_QUALITY,Qualité graphique,Graphics quality
+SETTINGS_QUALITY_LOW,Basse,Low
+SETTINGS_QUALITY_MEDIUM,Moyenne,Medium
+SETTINGS_QUALITY_HIGH,Élevée,High
+SETTINGS_RESOLUTION,Résolution,Resolution
+SETTINGS_FULLSCREEN,Plein écran,Fullscreen
+SETTINGS_VSYNC,Synchronisation verticale,VSync
+SETTINGS_MAX_FPS,Images par seconde max.,Max frame rate
+SETTINGS_VOLUME_MASTER,Volume général,Master volume
+SETTINGS_VOLUME_MUSIC,Musique,Music
+SETTINGS_VOLUME_SFX,Effets sonores,Sound effects
+SETTINGS_VOLUME_AMBIENCE,Ambiance,Ambience
+SETTINGS_VOLUME_UI,Interface,Interface
+SETTINGS_MOUSE_SENSITIVITY,Sensibilité de la souris,Mouse sensitivity
+SETTINGS_DAY_DURATION,Durée d'une journée,Day length
+SETTINGS_DAY_DURATION_VALUE,{minutes} min,{minutes} min
+SETTINGS_DAY_DURATION_HINT,S'applique dès la prochaine journée.,Takes effect from the next day.
+SETTINGS_REBIND,Appuyez sur une touche…,Press a key…
+SETTINGS_REBIND_CONFLICT,Cette touche sert déjà à : {action},This key is already used for: {action}
+SETTINGS_RESET_CONTROLS,Rétablir les touches par défaut,Restore default controls
+INPUT_MOVE_FORWARD,Avancer,Move forward
+INPUT_MOVE_BACK,Reculer,Move back
+INPUT_MOVE_LEFT,Aller à gauche,Move left
+INPUT_MOVE_RIGHT,Aller à droite,Move right
+INPUT_SPRINT,Courir,Sprint
+INPUT_CROUCH,S'accroupir,Crouch
+INPUT_INTERACT,Interagir,Interact
+INPUT_SECONDARY_INTERACT,Action secondaire,Secondary action
+INPUT_DROP_ITEM,Poser l'objet,Drop item
+INPUT_TOGGLE_INVENTORY,Stocks,Inventory
+INPUT_TOGGLE_SUPPLIERS,Fournisseurs,Suppliers
+INPUT_TOGGLE_CONSTRUCTION,Mode construction,Build mode
+INPUT_TOGGLE_UPGRADES,Améliorations,Upgrades
+INPUT_TOGGLE_DASHBOARD,Tableau de bord,Dashboard
+INPUT_TOGGLE_QUESTS,Missions,Quests
+INPUT_TOGGLE_EMPLOYEES,Équipe,Staff
+INPUT_PAUSE_MENU,Menu pause,Pause menu
+INPUT_ROTATE_LEFT,Tourner à gauche,Rotate left
+INPUT_ROTATE_RIGHT,Tourner à droite,Rotate right
+HUD_CASH,Caisse,Cash
+HUD_DEBT,Dette,Debt
+HUD_REPUTATION,Réputation,Reputation
+HUD_CLEANLINESS,Propreté,Cleanliness
+HUD_SATISFACTION,Satisfaction,Satisfaction
+HUD_CUSTOMERS,Clients,Customers
+HUD_QUEUE,File d'attente : {count},Queue: {count}
+HUD_DAY_TIME,Jour {day} · {time},Day {day} · {time}
+HUD_OPEN,Ouvert,Open
+HUD_CLOSED,Fermé,Closed
+HUD_PAUSED,En pause,Paused
+HUD_HELD_ITEM,En main : {item},Holding: {item}
+HUD_HANDS_EMPTY,Mains vides,Empty hands
+HUD_CURRENT_QUEST,Mission en cours,Current quest
+HUD_PRESS_KEY,[{key}] {action},[{key}] {action}
+HUD_EVENT_WAITING,Une décision vous attend,A decision awaits you
+PHASE_PREPARATION,Mise en place,Setting Up
+PHASE_OPEN,Ouvert,Open
+PHASE_CLOSING,Fermeture,Closing
+PHASE_SUMMARY,Bilan,Summary
+ACTION_USE,Utiliser,Use
+ACTION_INSPECT,Regarder,Inspect
+ACTION_PICKUP,Prendre,Pick up
+ACTION_DROP,Poser,Put down
+ACTION_TAKE,Prendre,Take
+ACTION_SERVE,Servir,Serve
+ACTION_PREPARE,Préparer,Prepare
+ACTION_CHECKOUT,Encaisser,Check out
+ACTION_PAY,Payer,Pay
+ACTION_CLEAN,Nettoyer,Clean
+ACTION_REPAIR,Réparer,Repair
+ACTION_RESTOCK,Regarnir,Restock
+ACTION_RECEIVE,Réceptionner,Receive
+ACTION_UNPACK,Déballer,Unpack
+ACTION_WATCH,Regarder la course,Watch the race
+ACTION_TALK,Parler,Talk
+ACTION_AGE_CHECK,Vérifier l'âge,Check age
+ACTION_READ_LETTER,Lire la lettre,Read letter
+ACTION_OPEN_BAR,Ouvrir le bar,Open the bar
+ACTION_CLOSE_BAR,Fermer le bar,Close the bar
+ACTION_NEXT_DAY,Journée suivante,Next day
+ACTION_THROW_AWAY,Jeter,Throw away
+ACTION_ROTATE,Tourner,Rotate
+ACTION_PLACE,Placer,Place
+STATION_COFFEE_MACHINE,Machine à café,Coffee machine
+STATION_TAP_DISPENSER,Tireuse,Drinks dispenser
+STATION_SHELF,Étagère,Shelf
+STATION_NEWSPAPER_STAND,Présentoir à journaux,Newspaper stand
+STATION_TOBACCO_COUNTER,Comptoir réglementé,Regulated counter
+STATION_REGISTER,Caisse,Till
+STATION_FRIDGE,Frigo,Fridge
+STATION_SINK,Évier,Sink
+STATION_TABLE,Table,Table
+STATION_TELEVISION,Télévision,Television
+STATION_RESERVE_SHELF,Rayonnage de réserve,Stockroom rack
+STATION_TRASH_BIN,Poubelle,Bin
+STATION_BROKEN,En panne,Out of order
+STATION_BUSY,Occupée,In use
+STATION_READY,Prêt !,Ready!
+ZONE_BAR,Salle,Bar room
+ZONE_RESERVE,Réserve,Stockroom
+ZONE_RESTROOM,Sanitaires,Restroom
+ZONE_TERRACE,Terrasse,Terrace
+ZONE_STREET,Rue,Street
+CATEGORY_HOT_DRINK,Boissons chaudes,Hot drinks
+CATEGORY_COLD_DRINK,Boissons fraîches,Cold drinks
+CATEGORY_SNACK,En-cas,Snacks
+CATEGORY_PRESS,Presse,Press
+CATEGORY_CONFECTIONERY,Confiserie,Sweets
+CATEGORY_REGULATED,Réglementé (18+),Regulated (18+)
+INVENTORY_TITLE,Stocks,Inventory
+INVENTORY_RESERVE,Réserve,Stockroom
+INVENTORY_SHELF,Rayon,On shelf
+INVENTORY_CRATE,Cartons,Crates
+INVENTORY_CAPACITY,Réserve : {used}/{max},Stockroom: {used}/{max}
+INVENTORY_RETAIL_PRICE,Prix de vente,Retail price
+INVENTORY_WHOLESALE_PRICE,Prix de gros,Wholesale price
+INVENTORY_SUGGESTED_PRICE,Prix conseillé : {price} €,Suggested price: €{price}
+INVENTORY_MAX_FAIR_PRICE,"Au-delà de {price} €, les clients grognent.","Above €{price}, customers grumble."
+INVENTORY_THRESHOLD,Seuil d'alerte,Low-stock threshold
+INVENTORY_EXPIRES_IN,Périme dans {days} j,Expires in {days} d
+INVENTORY_NOT_PERISHABLE,Non périssable,Doesn't expire
+INVENTORY_AGE_RESTRICTED,Vente interdite aux mineurs,Not for sale to minors
+INVENTORY_LOW_STOCK,Stock bas : {product},Low stock: {product}
+INVENTORY_OUT_OF_STOCK,Rupture : {product},Out of stock: {product}
+INVENTORY_MOVE_TO_SHELF,Mettre en rayon,Move to shelf
+INVENTORY_SET_PRICE,Changer le prix,Change price
+SUPPLIERS_TITLE,Fournisseurs,Suppliers
+SUPPLIERS_ORDER,Commander,Place order
+SUPPLIERS_CART,Bon de commande,Order form
+SUPPLIERS_CART_EMPTY,Aucun carton sélectionné,No crates selected
+SUPPLIERS_CRATE_SIZE,Carton de {quantity},Crate of {quantity}
+SUPPLIERS_DELIVERY_FEE,Frais de livraison : {fee} €,Delivery fee: €{fee}
+SUPPLIERS_LEAD_TIME,Délai : {seconds} s,Lead time: {seconds} s
+SUPPLIERS_MIN_ORDER,Minimum : {count} carton(s),Minimum: {count} crate(s)
+SUPPLIERS_CONTACT,Contact : {name},Contact: {name}
+SUPPLIERS_RELIABILITY,Fiabilité,Reliability
+SUPPLIERS_PENDING,Livraisons en cours,Pending deliveries
+SUPPLIERS_NO_PENDING,Rien en route,Nothing on its way
+SUPPLIERS_ETA,Arrivée dans {seconds} s,Arriving in {seconds} s
+SUPPLIERS_ARRIVED,Livraison de {supplier} arrivée !,Delivery from {supplier} has arrived!
+SUPPLIERS_DELAYED,Livraison retardée. Luc a une explication.,Delivery delayed. There is an explanation.
+SUPPLIERS_REPORT,Signaler une erreur,Report an error
+SUPPLIERS_REPORT_HINT,Comparez le bon et les cartons.,Compare the delivery note with the crates.
+SUPPLIERS_REFUND,Remboursé : {amount} €,Refunded: €{amount}
+CONSTRUCTION_TITLE,Aménagement,Build Mode
+CONSTRUCTION_FURNITURE,Meubles,Furniture
+CONSTRUCTION_RENOVATIONS,Rénovations,Renovations
+CONSTRUCTION_WALL,Murs,Walls
+CONSTRUCTION_FLOOR,Sol,Floor
+CONSTRUCTION_FACADE,Façade,Façade
+CONSTRUCTION_LIGHTING,Éclairage,Lighting
+CONSTRUCTION_ROOM,Pièces,Rooms
+CONSTRUCTION_PLACE,Placer,Place
+CONSTRUCTION_MOVE,Déplacer,Move
+CONSTRUCTION_SELL,Revendre ({refund} €),Sell (€{refund})
+CONSTRUCTION_SEATS,Places assises : +{count},Seats: +{count}
+CONSTRUCTION_APPEAL,Attrait : +{value},Appeal: +{value}
+CONSTRUCTION_CURRENT_STYLE,Style actuel,Current style
+CONSTRUCTION_HELP,"Cliquez pour placer, tournez avec les touches de rotation.","Click to place, use the rotate keys to turn."
+CONSTRUCTION_ZONE_INDOOR,Intérieur,Indoor
+CONSTRUCTION_ZONE_TERRACE,Terrasse,Terrace
+CONSTRUCTION_ZONE_RESERVE,Réserve,Stockroom
+CONSTRUCTION_ZONE_ANY,Partout,Anywhere
+EMPLOYEES_TITLE,Équipe,Staff
+EMPLOYEES_HIRE,Embaucher ({fee} €),Hire (€{fee})
+EMPLOYEES_FIRE,Se séparer,Let go
+EMPLOYEES_FIRE_CONFIRM,Vous séparer de {name} ? Son tablier restera au crochet.,Let {name} go? The apron stays on its hook.
+EMPLOYEES_WAGE,Salaire : {wage} € / jour,Wage: €{wage} / day
+EMPLOYEES_EFFICIENCY,Efficacité : {percent} %,Efficiency: {percent}%
+EMPLOYEES_NONE,Personne pour l'instant. À part vous.,Nobody yet. Apart from you.
+EMPLOYEES_STATE_IDLE,En attente,Idle
+EMPLOYEES_STATE_WORKING,Au travail,Working
+EMPLOYEES_STATE_SUSPENDED,Suspendu : salaire impayé,Suspended: unpaid wages
+EMPLOYEES_HIRED,{name} rejoint l'équipe !,{name} joins the team!
+ROLE_BARISTA,Barista,Barista
+ROLE_BARISTA_DESC,Prépare les boissons et encaisse.,Prepares drinks and handles checkout.
+ROLE_CLEANER,Entretien,Cleaner
+ROLE_CLEANER_DESC,"Garde la salle propre, heure après heure.","Keeps the room clean, hour after hour."
+ROLE_STOCKER,Réserve,Stocker
+ROLE_STOCKER_DESC,Regarnit les rayons et contrôle les livraisons.,Restocks shelves and checks deliveries.
+UPGRADES_TITLE,Améliorations,Upgrades
+UPGRADES_BUY,Acheter ({cost} €),Buy (€{cost})
+UPGRADES_TIER,Palier {tier},Tier {tier}
+UPGRADES_OWNED,Installée,Installed
+UPGRADES_LOCKED,Prérequis : {names},Requires: {names}
+UPGRADES_EFFECTS,Effets,Effects
+UPGRADES_PURCHASED,Amélioration installée : {name},Upgrade installed: {name}
+UPGRADES_CLOSEST,Encore {amount} € pour « {name} »,€{amount} more for '{name}'
+BRANCH_SERVICE,Service,Service
+BRANCH_LOGISTICS,Logistique,Logistics
+BRANCH_COMMERCE,Commerce,Commerce
+BRANCH_STAFF,Équipe,Staff
+BRANCH_RENOVATION,Rénovation,Renovation
+BRANCH_MARKETING,Rayonnement,Marketing
+BRANCH_AUTOMATION,Automatisation,Automation
+DASHBOARD_TITLE,Tableau de bord,Dashboard
+DASHBOARD_FINANCES,Finances,Finances
+DASHBOARD_LEDGER,Livre de comptes,Ledger
+DASHBOARD_HISTORY,Journées passées,Past days
+DASHBOARD_VALUE,Valeur de l'établissement,Business value
+DASHBOARD_DEBT_REMAINING,Dette restante : {amount} €,Remaining debt: €{amount}
+DASHBOARD_PAY_DEBT,Rembourser,Repay
+DASHBOARD_PAY_DEBT_AMOUNT,Rembourser {amount} €,Repay €{amount}
+DASHBOARD_NEXT_MILESTONE,Prochaine tranche : {amount} €,Next instalment: €{amount}
+DASHBOARD_MILESTONE_REACHED,Tranche remboursée : {amount} € !,Instalment repaid: €{amount}!
+DASHBOARD_DEBT_FREE,Dette soldée. Marcel serait fier.,Debt cleared. Marcel would be proud.
+DASHBOARD_RELATIONSHIPS,Relations,Relationships
+RELATIONSHIP_LOW,Distant,Distant
+RELATIONSHIP_NEUTRAL,Cordial,Cordial
+RELATIONSHIP_GOOD,Amical,Friendly
+RELATIONSHIP_BEST,De la famille,Like family
+RELATIONSHIP_UP,{name} vous apprécie davantage.,{name} thinks more of you.
+RELATIONSHIP_DOWN,{name} vous apprécie un peu moins.,{name} thinks a little less of you.
+REASON_SALE,Vente,Sale
+REASON_TIP,Pourboire,Tip
+REASON_SUPPLIER,Fournisseur,Supplier
+REASON_REFUND,Remboursement,Refund
+REASON_UPGRADE,Amélioration,Upgrade
+REASON_FURNITURE,Mobilier,Furniture
+REASON_RENOVATION,Rénovation,Renovation
+REASON_WAGES,Salaires,Wages
+REASON_HIRE,Embauche,Hiring
+REASON_RENT,Charges fixes,Fixed costs
+REASON_REPAIR,Réparation,Repair
+REASON_FINE,Amende,Fine
+REASON_DEBT,Remboursement de la dette,Debt repayment
+REASON_EVENT,Événement,Event
+REASON_QUEST,Mission,Quest
+REASON_RACE_COMMISSION,Commission des courses fictives,Fictional race commission
+QUESTS_TITLE,Missions,Quests
+QUESTS_ACTIVE,En cours,Active
+QUESTS_AVAILABLE,Disponibles,Available
+QUESTS_COMPLETED,Terminées,Completed
+QUESTS_ACCEPT,Accepter,Accept
+QUESTS_PROGRESS,{current} / {target},{current} / {target}
+QUESTS_REWARD,Récompense,Reward
+QUESTS_REWARD_CASH,+{amount} €,+€{amount}
+QUESTS_REWARD_REPUTATION,+{amount} réputation,+{amount} reputation
+QUESTS_NONE,Rien au programme. Profitez-en.,Nothing planned. Enjoy it.
+QUESTS_FREE_PLAY,Les missions ne sont jamais obligatoires.,Quests are never mandatory.
+QUESTS_NEW,Nouvelle mission : {name},New quest: {name}
+QUESTS_DONE,Mission accomplie : {name},Quest complete: {name}
+QUESTS_CHAPTER_STARTED,Nouveau chapitre : {name},New chapter: {name}
+LETTERS_TITLE,Lettres de Marcel,Marcel's Letters
+LETTERS_NEW,René a « retrouvé » une lettre de Marcel.,René has 'found' a letter from Marcel.
+LETTERS_READ,Lire,Read
+LETTERS_LOCKED,Cette lettre viendra en son temps.,This letter will come in its own time.
+LETTERS_NONE,Aucune lettre pour l'instant,No letters yet
+SUMMARY_TITLE,Bilan du jour {day},Day {day} Report
+SUMMARY_REVENUE,Recettes,Revenue
+SUMMARY_COST_OF_GOODS,Coût des marchandises,Cost of goods
+SUMMARY_FIXED_CHARGES,Charges fixes,Fixed costs
+SUMMARY_WAGES,Salaires,Wages
+SUMMARY_OTHER_EXPENSES,Autres dépenses,Other expenses
+SUMMARY_SPOILED,Pertes et périmés,Spoilage
+SUMMARY_PROFIT,Bénéfice,Profit
+SUMMARY_LOSS,Perte,Loss
+SUMMARY_CUSTOMERS_SERVED,Clients servis,Customers served
+SUMMARY_CUSTOMERS_LOST,Clients partis fâchés,Customers who left angry
+SUMMARY_SATISFACTION,Satisfaction moyenne,Average satisfaction
+SUMMARY_REPUTATION,Réputation,Reputation
+SUMMARY_CLEANLINESS,Propreté,Cleanliness
+SUMMARY_CASH,En caisse,Cash in hand
+SUMMARY_DEBT,Dette restante,Remaining debt
+SUMMARY_NEXT_DAY,Encore une journée,One more day
+SUMMARY_TOMORROW,Et demain ?,What about tomorrow?
+SUMMARY_COMMENT_GOOD,Belle journée. Même Gérard n'a rien trouvé à redire.,Lovely day. Even Gérard had no complaints.
+SUMMARY_COMMENT_OK,Journée honnête. Le comptoir en a vu d'autres.,An honest day. The counter has seen worse.
+SUMMARY_COMMENT_BAD,Rude journée. Le café de demain sera meilleur.,Rough day. Tomorrow's coffee will be better.
+SUMMARY_AID,René a « retrouvé » 150 € dans un vieux manteau.,René has 'found' €150 in an old coat.
+CHECKOUT_TITLE,Encaissement,Checkout
+CHECKOUT_TOTAL,Total : {amount} €,Total: €{amount}
+CHECKOUT_CASH_GIVEN,Reçu : {amount} €,Received: €{amount}
+CHECKOUT_CHANGE_DUE,À rendre : {amount} €,Change due: €{amount}
+CHECKOUT_CHANGE_GIVEN,Monnaie rendue,Change given
+CHECKOUT_CONFIRM,Encaisser,Confirm payment
+CHECKOUT_CANCEL,Annuler l'encaissement,Cancel checkout
+CHECKOUT_TIP,Pourboire : {amount} €,Tip: €{amount}
+CHECKOUT_THANKS,"Merci, à demain !","Thanks, see you tomorrow!"
+CHECKOUT_WRONG_CHANGE,Le compte n'y est pas.,That doesn't add up.
+CHECKOUT_ORDER,Commande,Order
+CHECKOUT_TAKEAWAY,À emporter,To go
+AGE_CHECK_TITLE,Contrôle d'âge,Age Check
+AGE_CHECK_REMINDER,Article réservé aux majeurs : vérifiez la carte d'identité.,Adults only: check their ID.
+AGE_CHECK_CARD,Carte d'identité,ID card
+AGE_CHECK_NAME,Prénom : {name},Name: {name}
+AGE_CHECK_BIRTH_DATE,Né(e) le {date},Born {date}
+AGE_CHECK_TODAY,Nous sommes le {date},Today is {date}
+AGE_CHECK_APPROVE,Accepter la vente,Approve sale
+AGE_CHECK_REFUSE,Refuser la vente,Refuse sale
+AGE_CHECK_CORRECT,Bonne décision.,Good call.
+AGE_CHECK_SOLD_TO_MINOR,Vente à un mineur : infraction inscrite au registre.,Sold to a minor: violation recorded.
+AGE_CHECK_WRONG_REFUSAL,Cette personne était majeure. Aïe.,That person was an adult. Ouch.
+DIALOGUE_CONTINUE,Continuer,Continue
+DIALOGUE_LEAVE,Retourner au comptoir,Back to the bar
+DIALOGUE_RELATIONSHIP,Relation : {value},Relationship: {value}
+DIALOGUE_TOO_EXPENSIVE,Trop cher pour la caisse,Too expensive for the till
+DIALOGUE_BUSY,{name} discute déjà avec quelqu'un.,{name} is already chatting with someone.
+EVENT_TITLE,Il se passe quelque chose…,Something's happening…
+EVENT_EXPIRED,L'affaire s'est réglée sans vous.,It sorted itself out without you.
+EVENT_TIME_LEFT,Encore {seconds} s,{seconds} s left
+EVENT_INSPECTION_PASSED,Inspection : rien à signaler.,Inspection: all in order.
+EVENT_INSPECTION_FAILED,Inspection : amende de {amount} €.,Inspection: fined €{amount}.
+EVENT_INSPECTION_DIRTY,Inspection : Monsieur le Maire a collé au sol.,Inspection: the Mayor stuck to the floor.
+RACE_SCHEDULE,Prochaine course,Next race
+RACE_LIVE,EN DIRECT,LIVE
+RACE_RESULTS,Arrivée,Results
+RACE_TITLE,Courses fictives,Fictional Races
+RACE_TICKET,Ticket virtuel : {price} €,Virtual ticket: €{price}
+RACE_COMMISSION,Commission de service : {amount} €,Service commission: €{amount}
+RACE_HORSE,Cheval,Horse
+RACE_TRACK,Hippodrome,Track
+RACE_DISCLAIMER,"Courses imaginaires. Aucun argent réel, aucun pari du joueur.","Imaginary races. No real money, and the player never bets."
+RACE_WINNER,{horse} l'emporte !,{horse} wins!
+TUTORIAL_TITLE,Premiers pas,First Steps
+TUTORIAL_SKIP,Passer le tutoriel,Skip tutorial
+TUTORIAL_NEXT,Suite,Next
+TUTORIAL_WELCOME,Bienvenue au Dernier Comptoir. René est déjà devant la porte.,Welcome to Le Dernier Comptoir. René is already at the door.
+TUTORIAL_MOVE,Déplacez-vous et regardez autour de vous.,Move around and have a look.
+TUTORIAL_OPEN_BAR,Retournez la pancarte pour ouvrir le bar.,Flip the sign to open the bar.
+TUTORIAL_COFFEE,Préparez un petit noir à la machine à café.,Make an espresso at the coffee machine.
+TUTORIAL_SERVE,Apportez la commande au client qui attend.,Take the order to the waiting customer.
+TUTORIAL_CHECKOUT,Encaissez le client à la caisse.,Check the customer out at the till.
+TUTORIAL_RESTOCK,Regarnissez une étagère depuis la réserve.,Restock a shelf from the stockroom.
+TUTORIAL_AGE_CHECK,Article réglementé : demandez toujours la carte d'identité.,Regulated item: always ask for ID.
+TUTORIAL_CLEAN,Un coup de serpillière garde les clients de bonne humeur.,A quick mop keeps customers in a good mood.
+TUTORIAL_ORDER,Commandez des cartons auprès d'un fournisseur.,Order some crates from a supplier.
+TUTORIAL_UPGRADE,"Le soir venu, achetez votre première amélioration.","When evening comes, buy your first upgrade."
+TUTORIAL_TALK,"Parlez aux habitués : ils savent tout, surtout le reste.","Talk to the regulars: they know everything, and then some."
+TUTORIAL_DONE,"Vous savez l'essentiel. Le reste, Gérard vous le dira.",You know the basics. Gérard will tell you the rest.
+PAUSE_TITLE,Pause café,Coffee Break
+PAUSE_RESUME,Reprendre,Resume
+PAUSE_SAVE,Sauvegarder,Save game
+PAUSE_LOAD,Charger,Load game
+PAUSE_SETTINGS,Paramètres,Settings
+PAUSE_MAIN_MENU,Menu principal,Main menu
+PAUSE_QUIT_CONFIRM,Quitter sans sauvegarder ?,Quit without saving?
+PAUSE_COOP_HINT,"En coopération, le bar continue de tourner.","In co-op, the bar keeps running."
+TOAST_SAVED,Partie sauvegardée,Game saved
+TOAST_LOADED,Partie chargée,Game loaded
+TOAST_SAVE_FAILED,La sauvegarde a échoué,Saving failed
+TOAST_SAVE_MIGRATED,Ancienne sauvegarde mise à jour,Old save updated
+TOAST_BAR_OPENED,Le bar est ouvert !,The bar is open!
+TOAST_BAR_CLOSED,Le bar ferme ses portes.,The bar is closing.
+TOAST_BREAKDOWN,En panne : {station},Out of order: {station}
+TOAST_REPAIRED,Réparé : {station},Repaired: {station}
+TOAST_CUSTOMER_ANGRY,Un client est parti sans attendre.,A customer gave up waiting.
+TOAST_SPOILED,Périmé : {product} ×{quantity},Spoiled: {product} ×{quantity}
+TOAST_FUNDS_WARNING,La caisse est presque vide.,The till is nearly empty.
+TOAST_BAR_DIRTY,Le bar est sale. Les clients le remarquent.,The bar is dirty. Customers are noticing.
+TOAST_ROOM_UNLOCKED,Nouvelle pièce accessible !,New room unlocked!
+PRODUCT_ESPRESSO_VALLEE,Petit Noir « Café de la Vallée »,Espresso 'Café de la Vallée'
+PRODUCT_GRAND_CREME,Grand Crème du Comptoir,House Grand Crème
+PRODUCT_CHOCOLAT_MAMIE_JEANNE,Chocolat Chaud de Mamie Jeanne,Grandma Jeanne's Hot Chocolate
+PRODUCT_LIMONADE_PETILLANTE,Limonade La Pétillante,La Pétillante Lemonade
+PRODUCT_MENTHE_DU_LAVOIR,Menthe à l'Eau du Lavoir,Lavoir Mint Cordial
+PRODUCT_JUS_POMME_COTEAU,Jus de Pomme des Vergers du Coteau,Coteau Orchards Apple Juice
+PRODUCT_CROISSANT_FOURNIL,Croissant Pur Beurre du Fournil,All-Butter Croissant
+PRODUCT_CASSE_CROUTE_BOURG,Casse-Croûte du Bourg,Village Baguette Sandwich
+PRODUCT_TARTE_POMMES_SIMONE,Part de Tarte aux Pommes de Simone,Slice of Simone's Apple Tart
+PRODUCT_ECHO_DE_LOIRETTE,L'Écho de Loirette,L'Écho de Loirette
+PRODUCT_MOISSONS_ET_MOTEURS,Moissons & Moteurs de Loirette,Loirette Harvests & Engines
+PRODUCT_MOTS_CROISES_TATA_ODILE,Les Mots Croisés de Tata Odile,Aunt Odile's Crosswords
+PRODUCT_PASTILLES_DU_CLOCHER,Pastilles du Clocher,Clocher Lozenges
+PRODUCT_CARAMELS_DU_LAVOIR,Caramels Mous du Lavoir,Soft Lavoir Caramels
+PRODUCT_SUCETTE_FANFARE,Sucette de la Fanfare,Brass Band Lollipop
+PRODUCT_BLONDINES_SAINT_REMY,Blondines Saint-Rémy,Blondines Saint-Rémy
+PRODUCT_APERITIF_VIEUX_MARCEL,Apéritif du Vieux Marcel,Old Marcel's Aperitif
+PRODUCT_LOTERIE_DU_CLOCHER,Ticket « Loterie du Clocher »,'Church Tower Lottery' Ticket
+SUPPLIER_TORREFACTION_VALLEE,Torréfaction de la Vallée,Vallée Coffee Roasters
+SUPPLIER_TORREFACTION_VALLEE_DESC,"Grains, sirops, limonade et l'apéritif de la maison. Livré à l'heure, emballé au carré, facturé au centime. On s'ennuierait presque.","Beans, syrups, lemonade and the house aperitif. Delivered on time, packed square, billed to the cent. Almost boring, really."
+SUPPLIER_MESSAGERIES_LOIRETTE,Messageries de Loirette,Loirette Couriers
+SUPPLIER_MESSAGERIES_LOIRETTE_DESC,"Journaux, bonbons et articles réglementés, livrés par Luc. Toujours en retard, souvent à côté, jamais à court d'excuses.","Newspapers, sweets and regulated goods, delivered by Luc. Always late, often off target, never short of an excuse."
+SUPPLIER_FOURNIL_SAINT_REMY,Fournil Saint-Rémy,Saint-Rémy Bakehouse
+SUPPLIER_FOURNIL_SAINT_REMY_DESC,"Viennoiseries, casse-croûte et jus du coteau, encore tièdes. Le fournil est à deux rues : l'odeur arrive avant la commande.","Pastries, sandwiches and orchard juice, still warm. The bakery is two streets away: the smell arrives before the order."
+DELIVERY_ERROR_LATE,Livraison en retard,Late Delivery
+DELIVERY_ERROR_LATE_DESC,"Retard : le délai de livraison est multiplié par 1,6.",Delay: delivery time is multiplied by 1.6.
+DELIVERY_ERROR_MISSING_CRATE,Carton manquant,Missing Crate
+DELIVERY_ERROR_MISSING_CRATE_DESC,"Un carton manque. Signalé au bon de livraison, il est remboursé.",One crate is missing. Report it on the delivery note to get a refund.
+DELIVERY_ERROR_WRONG_PRODUCT,Mauvais produit,Wrong Product
+DELIVERY_ERROR_WRONG_PRODUCT_DESC,Un carton est remplacé par un autre produit du même fournisseur.,One crate has been swapped for another product from the same supplier.
+DELIVERY_ERROR_SURPLUS_CRATE,Carton en trop,Extra Crate
+DELIVERY_ERROR_SURPLUS_CRATE_DESC,Un carton de trop. À rendre (réputation) ou à garder (discrètement).,One crate too many. Return it (reputation) or keep it (discreetly).
+UPGRADE_SVC_MOULIN_REGLE,Moulin Bien Réglé,Well-Tuned Grinder
+UPGRADE_SVC_MOULIN_REGLE_DESC,On enlève enfin la cuillère que Marcel avait coincée dedans en 1987. Le café coule plus vite.,We finally removed the spoon Marcel jammed in there in 1987. Coffee flows faster.
+UPGRADE_SVC_MOULIN_REGLE_VISUAL,"Moulin nettoyé, trémie remplie de grains.","Clean grinder, hopper full of beans."
+UPGRADE_SVC_PLATEAU_ZINC,Plateau en Zinc,Zinc Tray
+UPGRADE_SVC_PLATEAU_ZINC_DESC,"Deux commandes d'un coup. Les coudes au corps, le regard loin devant.","Two orders at once. Elbows in, eyes on the horizon."
+UPGRADE_SVC_PLATEAU_ZINC_VISUAL,Plateau en zinc visible dans la main du joueur.,Zinc tray visible in the player's hand.
+UPGRADE_SVC_MACHINE_DEUX_GROUPES,Machine à Deux Groupes,Two-Group Machine
+UPGRADE_SVC_MACHINE_DEUX_GROUPES_DESC,"Elle siffle, elle fume, elle impressionne Gérard.","It whistles, it steams, it impresses Gérard."
+UPGRADE_SVC_MACHINE_DEUX_GROUPES_VISUAL,Machine à café chromée à deux groupes.,Chrome two-group coffee machine.
+UPGRADE_SVC_TIREUSE_GRAND_SERVICE,Tireuse Grand Service,Full-Service Dispenser
+UPGRADE_SVC_TIREUSE_GRAND_SERVICE_DESC,"Limonade, menthe, apéritif : trois becs, une seule main, zéro mousse sur la chemise.","Lemonade, mint, aperitif: three spouts, one hand, no foam on your shirt."
+UPGRADE_SVC_TIREUSE_GRAND_SERVICE_VISUAL,Colonne de tirage en laiton et machine à café assortie.,Brass dispenser column with a matching coffee machine.
+UPGRADE_LOG_ETAGERES_RESERVE,Étagères de Réserve,Stockroom Shelving
+UPGRADE_LOG_ETAGERES_RESERVE_DESC,La réserve cesse d'être un tas.,The stockroom stops being a heap.
+UPGRADE_LOG_ETAGERES_RESERVE_VISUAL,Rayonnages métalliques étiquetés dans la réserve.,Labelled metal shelving in the stockroom.
+UPGRADE_LOG_FRIGO_PRO,Frigo Professionnel,Professional Fridge
+UPGRADE_LOG_FRIGO_PRO_DESC,Il ronronne au lieu de tousser. Les casse-croûte tiennent bien plus longtemps.,It purrs instead of coughing. Sandwiches keep much longer.
+UPGRADE_LOG_FRIGO_PRO_VISUAL,Frigo inox à porte vitrée éclairée.,Stainless fridge with a lit glass door.
+UPGRADE_LOG_ACCORD_LIVREURS,Accord avec les Livreurs,Driver Agreement
+UPGRADE_LOG_ACCORD_LIVREURS_DESC,Un café offert contre une tournée qui commence par chez vous. Luc a signé avec un cœur sur le i qu'il n'a pas.,A free coffee in exchange for a round that starts at your door. Luc signed with a heart over the i his name doesn't have.
+UPGRADE_LOG_ACCORD_LIVREURS_VISUAL,Zone de livraison peinte devant la réserve.,Painted delivery bay in front of the stockroom.
+UPGRADE_COM_PRESENTOIRS_MALINS,Présentoirs Malins,Clever Displays
+UPGRADE_COM_PRESENTOIRS_MALINS_DESC,"Tout ce qui est à hauteur des yeux finit dans une poche. Payé, si possible.","Anything at eye level ends up in a pocket. Paid for, ideally."
+UPGRADE_COM_PRESENTOIRS_MALINS_VISUAL,Étagères garnies de séparateurs et d'étiquettes.,Shelves fitted with dividers and labels.
+UPGRADE_COM_CAISSE_RAPIDE,Caisse Qui Ne Coince Plus,Till That No Longer Sticks
+UPGRADE_COM_CAISSE_RAPIDE_DESC,Le tiroir s'ouvre du premier coup. Adieu le petit coup de hanche réglementaire.,The drawer opens first time. Farewell to the regulation hip bump.
+UPGRADE_COM_CAISSE_RAPIDE_VISUAL,Caisse enregistreuse rénovée à gros boutons.,Refurbished cash register with big buttons.
+UPGRADE_COM_GUICHET_COURSES,Guichet des Courses Fictives,Fictional Races Counter
+UPGRADE_COM_GUICHET_COURSES_DESC,Un vrai guichet pour les faux chevaux. La commission de service grimpe un peu.,A real counter for make-believe horses. The service commission goes up a little.
+UPGRADE_COM_GUICHET_COURSES_VISUAL,Guichet en bois verni sous la télévision murale.,Varnished wooden counter under the wall TV.
+UPGRADE_COM_CAISSE_TACTILE,Caisse Tactile,Touchscreen Till
+UPGRADE_COM_CAISSE_TACTILE_DESC,"René la vouvoie. Elle rend la monnaie juste, elle.","René addresses it formally. It gives the right change, at least."
+UPGRADE_COM_CAISSE_TACTILE_VISUAL,Écran tactile sur pied et petit afficheur client.,Touchscreen on a stand with a small customer display.
+UPGRADE_STAFF_PETITE_ANNONCE_MENAGE,Petite Annonce : Entretien,Help Wanted: Cleaning
+UPGRADE_STAFF_PETITE_ANNONCE_MENAGE_DESC,"« Cherche personne aimant les sols collants. » Trois candidatures, dont une sincère.","'Seeking someone fond of sticky floors.' Three applicants, one of them sincere."
+UPGRADE_STAFF_PETITE_ANNONCE_MENAGE_VISUAL,Placard à balais et tablier accroché.,Broom cupboard with an apron on its hook.
+UPGRADE_STAFF_PETITE_ANNONCE_BARISTA,Petite Annonce : Barista,Help Wanted: Barista
+UPGRADE_STAFF_PETITE_ANNONCE_BARISTA_DESC,Quelqu'un d'autre que vous sait enfin faire un crème.,"At last, someone other than you can make a crème."
+UPGRADE_STAFF_PETITE_ANNONCE_BARISTA_VISUAL,Second tablier et photo de l'équipe derrière le comptoir.,A second apron and a team photo behind the bar.
+UPGRADE_STAFF_PETITE_ANNONCE_RESERVE,Petite Annonce : Réserve,Help Wanted: Stockroom
+UPGRADE_STAFF_PETITE_ANNONCE_RESERVE_DESC,"Une paire de bras pour les cartons, une paire d'yeux pour les erreurs de Luc.","A pair of arms for the crates, a pair of eyes for Luc's mistakes."
+UPGRADE_STAFF_PETITE_ANNONCE_RESERVE_VISUAL,Diable et tableau de tâches dans la réserve.,Hand truck and task board in the stockroom.
+UPGRADE_RENO_COMPTOIR_CIRE,Comptoir Ciré,Waxed Counter
+UPGRADE_RENO_COMPTOIR_CIRE_DESC,Sous quarante ans de ronds de verres : du chêne.,Under forty years of glass rings: solid oak.
+UPGRADE_RENO_COMPTOIR_CIRE_VISUAL,Comptoir en chêne ciré et barre de laiton.,Waxed oak counter with a brass rail.
+UPGRADE_RENO_TERRASSE,Terrasse sur la Place,Terrace on the Square
+UPGRADE_RENO_TERRASSE_DESC,"Le Maire a dit oui. Le pigeon, lui, a dit « on verra ».",The Mayor said yes. The pigeon said 'we'll see'.
+UPGRADE_RENO_TERRASSE_VISUAL,"Terrasse délimitée sur la place, posable en mode construction.","Terrace marked out on the square, ready for build mode."
+UPGRADE_RENO_ARRIERE_SALLE,Arrière-Salle Rouverte,Reopened Back Room
+UPGRADE_RENO_ARRIERE_SALLE_DESC,"Derrière la porte condamnée : une salle, un billard sans pieds et une lettre de Marcel.","Behind the boarded-up door: a room, a billiard table with no legs and a letter from Marcel."
+UPGRADE_RENO_ARRIERE_SALLE_VISUAL,"Porte de l'arrière-salle ouverte, pièce accessible.","Back-room door open, room accessible."
+UPGRADE_RENO_FACADE_RETROUVEE,Façade Retrouvée,Restored Façade
+UPGRADE_RENO_FACADE_RETROUVEE_DESC,L'enseigne s'allume en entier. On peut enfin lire autre chose que « LE DER IER COMP OIR ».,The whole sign lights up. At last it no longer reads 'LE DER IER COMP OIR'.
+UPGRADE_RENO_FACADE_RETROUVEE_VISUAL,"Façade repeinte, store neuf, enseigne complète.","Repainted façade, new awning, complete sign."
+UPGRADE_MKT_ARDOISE_DU_JOUR,Ardoise du Jour,Board of the Day
+UPGRADE_MKT_ARDOISE_DU_JOUR_DESC,"Une blague par jour, un plat par jour. On ne sait pas toujours lequel est lequel.","One joke a day, one dish a day. It isn't always clear which is which."
+UPGRADE_MKT_ARDOISE_DU_JOUR_VISUAL,Ardoise écrite à la craie devant l'entrée.,Chalkboard in front of the entrance.
+UPGRADE_MKT_CARTE_FIDELITE,Carte de Fidélité Tamponnée,Stamped Loyalty Card
+UPGRADE_MKT_CARTE_FIDELITE_DESC,"Dix cafés, un tampon en forme de clocher, une fierté immense.","Ten coffees, one church-tower stamp, boundless pride."
+UPGRADE_MKT_CARTE_FIDELITE_VISUAL,Présentoir à cartes et tampon sur le comptoir.,Card holder and stamp on the counter.
+UPGRADE_MKT_PARTENAIRE_FANFARE,Partenaire Officiel de la Fanfare,Official Brass Band Partner
+UPGRADE_MKT_PARTENAIRE_FANFARE_DESC,Votre nom sur la grosse caisse. Tout le canton l'entend.,Your name on the bass drum. The whole county can hear it.
+UPGRADE_MKT_PARTENAIRE_FANFARE_VISUAL,Fanions du village et affiche de la fanfare en vitrine.,Village bunting and band poster in the window.
+UPGRADE_AUTO_CARNET_COMMANDES,Carnet de Commandes Automatique,Automatic Order Book
+UPGRADE_AUTO_CARNET_COMMANDES_DESC,"Un seuil par produit, une commande au matin. Vous décidez, le carnet exécute.","One threshold per product, one order each morning. You decide, the book obeys."
+UPGRADE_AUTO_CARNET_COMMANDES_VISUAL,Tablette de commande fixée dans la réserve.,Ordering tablet mounted in the stockroom.
+UPGRADE_AUTO_LIVRAISON_RANGEE,Livraison Rangée,Self-Stowing Deliveries
+UPGRADE_AUTO_LIVRAISON_RANGEE_DESC,"Les cartons vont seuls en réserve. Enfin, « seuls » : Luc a une clé.","Crates go to the stockroom by themselves. Well, 'by themselves': Luc has a key."
+UPGRADE_AUTO_LIVRAISON_RANGEE_VISUAL,Trappe et rail de livraison jusqu'à la réserve.,Hatch and delivery rail leading to the stockroom.
+UPGRADE_AUTO_COMPTOIR_SYNCHRONISE,Comptoir Synchronisé,Synchronised Counter
+UPGRADE_AUTO_COMPTOIR_SYNCHRONISE_DESC,"Machine, caisse et entretien se parlent. Principalement de vous.","Machine, till and cleaning all talk to each other. Mostly about you."
+UPGRADE_AUTO_COMPTOIR_SYNCHRONISE_VISUAL,Voyants et petit tableau de bord intégrés au comptoir.,Indicator lights and a small dashboard built into the bar.
+FURNITURE_BISTRO_TABLE,Table de Bistrot,Bistro Table
+FURNITURE_BISTRO_TABLE_MARBLE,Table de Bistrot Façon Marbre,Marble-Effect Bistro Table
+FURNITURE_BISTRO_CHAIR,Chaise de Bistrot,Bistro Chair
+FURNITURE_BISTRO_CHAIR_RED,Chaise de Bistrot Rouge Fanfare,Brass Band Red Bistro Chair
+FURNITURE_TERRACE_TABLE,Table de Terrasse,Terrace Table
+FURNITURE_TERRACE_CHAIR,Chaise de Terrasse,Terrace Chair
+FURNITURE_SHELF_UNIT,Étagère de Vente,Display Shelf
+FURNITURE_RESERVE_SHELF,Rayonnage de Réserve,Stockroom Rack
+FURNITURE_FRIDGE_BASIC,Frigo d'Appoint,Small Fridge
+FURNITURE_FRIDGE_PRO,Frigo Vitré Professionnel,Professional Glass-Door Fridge
+FURNITURE_NEWSPAPER_STAND,Présentoir à Journaux,Newspaper Stand
+FURNITURE_NEWSPAPER_STAND_LARGE,Kiosque Mural de Loirette,Loirette Wall Kiosk
+FURNITURE_TOBACCO_CABINET,Meuble Réglementé Fermé,Locked Regulated Cabinet
+FURNITURE_COUNTER_RENOVATED,Module de Comptoir en Chêne,Oak Counter Module
+FURNITURE_WALL_TV,Télévision Murale,Wall-Mounted TV
+FURNITURE_TRASH_BIN,Poubelle à Pédale,Pedal Bin
+FURNITURE_CHALKBOARD_SIGN,Ardoise de Trottoir,Pavement Chalkboard
+FURNITURE_STREET_LAMP,Réverbère de la Place,Village Square Street Lamp
+RENOVATION_WALL_MARCEL_YELLOWED,Papier Peint Jauni de Marcel,Marcel's Yellowed Wallpaper
+RENOVATION_WALL_CREAM_PAINT,Peinture Crème Propre,Clean Cream Paint
+RENOVATION_WALL_BOTTLE_GREEN,Lambris Vert Bouteille,Bottle Green Panelling
+RENOVATION_WALL_VILLAGE_FRESCO,Fresque du Village,Village Mural
+RENOVATION_FLOOR_WORN_TILES,Carrelage Fatigué,Tired Tiles
+RENOVATION_FLOOR_CHECKERED,Damier Noir et Blanc,Black and White Checkerboard
+RENOVATION_FLOOR_OAK,Parquet de Chêne,Oak Floorboards
+RENOVATION_FACADE_FADED,Façade Défraîchie,Faded Façade
+RENOVATION_FACADE_BURGUNDY,Façade Bordeaux et Or,Burgundy and Gold Façade
+RENOVATION_FACADE_LOIRETTE_BLUE,Façade Bleu Loirette,Loirette Blue Façade
+RENOVATION_LIGHTING_FLICKERING_NEON,Néon Qui Clignote,Flickering Neon Tube
+RENOVATION_LIGHTING_OPALINE,Suspensions en Opaline,Opaline Pendant Lamps
+RENOVATION_LIGHTING_GARLAND,Guirlande Guinguette,Guinguette String Lights
+RENOVATION_ROOM_TERRACE_GUINGUETTE,Aménagement Guinguette,Guinguette Terrace Fit-Out
+RENOVATION_ROOM_BACKROOM_GAMES,Arrière-Salle Jeux de Cartes,Card Games Back Room
+ARCHETYPE_RETRAITE_MATINAL,Retraité matinal,Early-Bird Pensioner
+ARCHETYPE_RETRAITE_MATINAL_ROLE,"Lit le journal, commente le journal, repose le journal.","Reads the paper, comments on the paper, puts the paper back."
+ARCHETYPE_OUVRIER_CHANTIER,Ouvrier du chantier,Construction Worker
+ARCHETYPE_OUVRIER_CHANTIER_ROLE,"Dix minutes de pause, pas onze.","Ten-minute break, not eleven."
+ARCHETYPE_AGRICULTEUR,Agriculteur entre deux champs,Farmer Between Two Fields
+ARCHETYPE_AGRICULTEUR_ROLE,Gare le tracteur en double file. Personne ne dit rien.,Double-parks the tractor. Nobody says a word.
+ARCHETYPE_PARENT_PRESSE,Parent pressé,Parent in a Hurry
+ARCHETYPE_PARENT_PRESSE_ROLE,"Trois sacs, deux enfants, une minute.","Three bags, two children, one minute."
+ARCHETYPE_LYCEEN,Lycéen du car de 16 h,Student off the 4 pm Bus
+ARCHETYPE_LYCEEN_ROLE,Jure qu'il a 18 ans « depuis longtemps ». Son sac à dos dit le contraire.,Swears to have been 18 'for ages'. The school bag says otherwise.
+ARCHETYPE_APPRENTI,Apprentie en pause,Apprentice on Break
+ARCHETYPE_APPRENTI_ROLE,"Dix-sept ans, un CAP, et une carte d'identité « oubliée au vestiaire ».","Seventeen, in training, with an ID card 'left in the locker'."
+ARCHETYPE_JEUNE_ADULTE,Jeune adulte au visage d'ado,Baby-Faced Young Adult
+ARCHETYPE_JEUNE_ADULTE_ROLE,"Vingt ans, en paraît quinze. Sa carte est usée à force de la montrer.","Twenty, looks fifteen. The ID card is worn out from being shown."
+ARCHETYPE_TOURISTE,Touriste égaré,Lost Tourist
+ARCHETYPE_TOURISTE_ROLE,Cherche le château. Il n'y a pas de château.,Looking for the castle. There is no castle.
+ARCHETYPE_TELETRAVAILLEUR,Télétravailleur nomade,Nomadic Remote Worker
+ARCHETYPE_TELETRAVAILLEUR_ROLE,"Un crème, une prise, quatre visioconférences.","One crème, one socket, four video calls."
+ARCHETYPE_CYCLISTE,Cycliste du dimanche (tous les jours),Sunday Cyclist (Every Day)
+ARCHETYPE_CYCLISTE_ROLE,Claque des cales jusqu'au comptoir et parle de dénivelé.,Clicks across the floor in cleats and talks about elevation gain.
+ARCHETYPE_PASSIONNE_COURSES,Passionné de courses fictives,Fictional Racing Enthusiast
+ARCHETYPE_PASSIONNE_COURSES_ROLE,A un système infaillible. Il change chaque jour.,Has a foolproof system. It changes daily.
+ARCHETYPE_EMISSAIRE_BETONPLUS,Émissaire de BétonPlus,BétonPlus Envoy
+ARCHETYPE_EMISSAIRE_BETONPLUS_ROLE,Mesure la salle en pas pendant que son café refroidit.,Paces out the room while the coffee goes cold.
+VILLAGER_GERARD,Gérard,Gérard
+VILLAGER_GERARD_ROLE,"Pilier de comptoir, ancien garde champêtre","Pillar of the bar, retired village constable"
+VILLAGER_GERARD_CATCHPHRASE,"« Moi je dis ça, je dis rien. Mais je le dis. »",'I'm not saying anything. But I'm saying it.'
+VILLAGER_GERARD_PERK,À 75 de relation : ses histoires calment la file (patience des clients +10 % quand il est au comptoir).,At 75 relationship: his stories calm the queue (customer patience +10% while he's at the bar).
+VILLAGER_MONIQUE,Monique,Monique
+VILLAGER_MONIQUE_ROLE,"Institutrice retraitée, agence de presse officieuse","Retired schoolteacher, unofficial news agency"
+VILLAGER_MONIQUE_CATCHPHRASE,« Je ne répète jamais rien. Donc écoutez bien. »,'I never repeat anything. So listen carefully.'
+VILLAGER_MONIQUE_PERK,À 75 de relation : annonce la veille l'événement du lendemain.,At 75 relationship: announces tomorrow's event the day before.
+VILLAGER_PATRICK,Patrick,Patrick
+VILLAGER_PATRICK_ROLE,Plombier-chauffagiste et bricoleur universel,"Plumber, heating engineer and universal handyman"
+VILLAGER_PATRICK_CATCHPHRASE,« C'est le joint. C'est toujours le joint. »,'It's the seal. It's always the seal.'
+VILLAGER_PATRICK_PERK,À 75 de relation : réparations à moitié prix.,At 75 relationship: repairs at half price.
+VILLAGER_LUC,Luc,Luc
+VILLAGER_LUC_ROLE,Livreur des Messageries de Loirette,Loirette Couriers delivery driver
+VILLAGER_LUC_CATCHPHRASE,« J'avais noté l'adresse. Sur l'autre camion. »,'I'd written the address down. On the other truck.'
+VILLAGER_LUC_PERK,À 75 de relation : probabilité d'erreur des Messageries divisée par deux.,At 75 relationship: the couriers' error chance is halved.
+VILLAGER_RENE,René,René
+VILLAGER_RENE_ROLE,"Doyen du village, meilleur ami de Marcel","The village's oldest resident, Marcel's best friend"
+VILLAGER_RENE_CATCHPHRASE,« Marcel l'aurait fait autrement. En moins bien. »,'Marcel would have done it differently. Not as well.'
+VILLAGER_RENE_PERK,À 75 de relation : ajoute une anecdote inédite à chaque souvenir de Marcel débloqué.,At 75 relationship: adds an untold anecdote to each of Marcel's memories.
+VILLAGER_CAMILLE,Camille,Camille
+VILLAGER_CAMILLE_ROLE,Journaliste débutante à L'Écho de Loirette,Rookie reporter at L'Écho de Loirette
+VILLAGER_CAMILLE_CATCHPHRASE,"« Je peux vous citer ? Trop tard, c'est noté. »","'Can I quote you? Too late, I've written it down.'"
+VILLAGER_CAMILLE_PERK,À 75 de relation : un article favorable par semaine (réputation +3).,At 75 relationship: one favourable article a week (reputation +3).
+VILLAGER_MAIRE_HENRI,Henri Moreau,Henri Moreau
+VILLAGER_MAIRE_HENRI_ROLE,Maire de Saint-Rémy-sur-Loirette,Mayor of Saint-Rémy-sur-Loirette
+VILLAGER_MAIRE_HENRI_CATCHPHRASE,"« En tant que Maire, et surtout en tant que client… »","'As Mayor, and above all as a customer…'"
+VILLAGER_MAIRE_HENRI_PERK,À 75 de relation : prévient un jour avant chaque inspection.,At 75 relationship: gives one day's notice before each inspection.
+TRACK_COURSE_DES_CHATEAUX,Course des Châteaux,Châteaux Stakes
+TRACK_COURSE_DES_CHATEAUX_DESC,"Herbe grasse, aucun château à l'horizon.","Lush grass, not a castle in sight."
+TRACK_PRIX_DU_LAVOIR,Prix du Lavoir,Lavoir Prize
+TRACK_PRIX_DU_LAVOIR_DESC,"Passage dans l'eau obligatoire, serviette non fournie.","Water crossing mandatory, towel not provided."
+TRACK_DERBY_DU_CLOCHER,Derby du Clocher,Church Tower Derby
+TRACK_DERBY_DU_CLOCHER_DESC,"Trois tours du village, arrivée à l'heure de l'angélus.","Three laps of the village, finishing as the bells ring."
+TRACK_GRAND_PRIX_DES_MEULES,Grand Prix des Meules,Haystack Grand Prix
+TRACK_GRAND_PRIX_DES_MEULES_DESC,"Ligne droite dans les chaumes, vaches au premier rang.","A straight run through the stubble, cows in the front row."
+EVENT_FORGOTTEN_WALLET,Le portefeuille oublié,The Forgotten Wallet
+EVENT_FORGOTTEN_WALLET_DESC,"Un portefeuille gonflé traîne sur le comptoir. Dedans : 45 €, une photo de tracteur et la carte de Gérard.","A bulging wallet sits on the counter. Inside: €45, a photo of a tractor and Gérard's card."
+EVENT_FORGOTTEN_WALLET_RETURN_NOW,Courir le rendre à Gérard,Run and return it to Gérard
+EVENT_FORGOTTEN_WALLET_RETURN_NOW_RESULT,Gérard vous paie un café. Avec votre café.,Gérard buys you a coffee. One of your own.
+EVENT_FORGOTTEN_WALLET_LOST_AND_FOUND,Le mettre aux objets trouvés,Put it in lost property
+EVENT_FORGOTTEN_WALLET_LOST_AND_FOUND_RESULT,Il y rejoint onze parapluies et un dentier.,It joins eleven umbrellas and a set of dentures.
+EVENT_FORGOTTEN_WALLET_KEEP_CASH,Garder les 45 €,Keep the €45
+EVENT_FORGOTTEN_WALLET_KEEP_CASH_RESULT,Monique vous a vu. Donc tout le monde vous a vu.,Monique saw you. So everyone saw you.
+EVENT_TABLE_HOG,Le squatteur de table,The Table Hog
+EVENT_TABLE_HOG_DESC,"Un café vide, un ordinateur ouvert, trois heures d'occupation. La table commence à prendre racine.","One empty cup, one open laptop, three hours of occupation. The table is starting to take root."
+EVENT_TABLE_HOG_KIND_NUDGE,Proposer gentiment un second café,Kindly offer a second coffee
+EVENT_TABLE_HOG_KIND_NUDGE_RESULT,Il en prend deux et une part de tarte. C'était facile.,He orders two and a slice of tart. That was easy.
+EVENT_TABLE_HOG_UNPLUG,Débrancher la multiprise « par erreur »,Unplug the power strip 'by accident'
+EVENT_TABLE_HOG_UNPLUG_RESULT,"Il part. Son avis en ligne, lui, reste.",He leaves. His online review does not.
+EVENT_TABLE_HOG_LET_BE,Le laisser tranquille,Leave him be
+EVENT_TABLE_HOG_LET_BE_RESULT,"Il écrit un roman. Vous êtes le méchant du chapitre 4, mais un méchant sympathique.","He's writing a novel. You're the villain of chapter 4, but a likeable one."
+EVENT_DELIVERY_ERROR,La livraison d'un autre village,Another Village's Delivery
+EVENT_DELIVERY_ERROR_DESC,Luc décharge fièrement quarante kilos de choses qui ne sont pas à vous : la commande de la kermesse d'à côté.,Luc proudly unloads forty kilos of things that aren't yours: the order for the fête next door.
+EVENT_DELIVERY_ERROR_HELP_LUC,Aider Luc à tout recharger,Help Luc load it all back up
+EVENT_DELIVERY_ERROR_HELP_LUC_RESULT,Luc promet de ne plus jamais se tromper. Il se trompe de camion en repartant.,Luc promises never to get it wrong again. He leaves in the wrong truck.
+EVENT_DELIVERY_ERROR_BUY_LOT,Racheter le lot et le revendre sur place,Buy the lot and sell it on the spot
+EVENT_DELIVERY_ERROR_BUY_LOT_RESULT,La kermesse improvisée dure vingt minutes. Bénéfice honorable.,The impromptu fête lasts twenty minutes. A respectable profit.
+EVENT_DELIVERY_ERROR_CALL_BOSS,Appeler les Messageries,Call the courier company
+EVENT_DELIVERY_ERROR_CALL_BOSS_RESULT,"Un geste commercial, et Luc qui ne vous regarde plus dans les yeux.","A goodwill gesture, and a Luc who no longer looks you in the eye."
+EVENT_COFFEE_BREAKDOWN,La machine fait grève,The Machine Goes on Strike
+EVENT_COFFEE_BREAKDOWN_DESC,"La machine à café émet un sifflement en si bémol, puis plus rien. Le silence est terrible.","The coffee machine lets out a whistle in B flat, then nothing. The silence is terrible."
+EVENT_COFFEE_BREAKDOWN_CALL_PATRICK,Appeler Patrick,Call Patrick
+EVENT_COFFEE_BREAKDOWN_CALL_PATRICK_RESULT,« C'est le joint. » C'était le joint.,'It's the seal.' It was the seal.
+EVENT_COFFEE_BREAKDOWN_HIT_IT,Taper dessus comme Marcel,Hit it the way Marcel did
+EVENT_COFFEE_BREAKDOWN_HIT_IT_RESULT,"Au bon endroit, avec la bonne force. René a la larme à l'œil.","Right spot, right force. René has a tear in his eye."
+EVENT_COFFEE_BREAKDOWN_FREE_MINT,Offrir des menthes à l'eau en attendant,Hand out free mint cordials meanwhile
+EVENT_COFFEE_BREAKDOWN_FREE_MINT_RESULT,Personne n'en voulait. Tout le monde en a repris.,Nobody wanted one. Everyone had seconds.
+EVENT_VILLAGE_FESTIVAL,La fanfare débarque,The Brass Band Drops In
+EVENT_VILLAGE_FESTIVAL_DESC,"Trente musiciens, un seul morceau, et tous ont soif en même temps.","Thirty musicians, one tune, and all of them thirsty at once."
+EVENT_VILLAGE_FESTIVAL_FREE_ROUND,Offrir une tournée à la fanfare,Buy the band a round
+EVENT_VILLAGE_FESTIVAL_FREE_ROUND_RESULT,"Ils jouent votre nom. Du moins, ils essaient.",They play your name. Or try to.
+EVENT_VILLAGE_FESTIVAL_FESTIVAL_MENU,Improviser un menu fanfare,Improvise a brass band menu
+EVENT_VILLAGE_FESTIVAL_FESTIVAL_MENU_RESULT,« Le Tuba » : casse-croûte et limonade. Succès de cuivre.,'The Tuba': sandwich and lemonade. A resounding success.
+EVENT_VILLAGE_FESTIVAL_EARPLUGS,Fermer la porte et vendre des bouchons d'oreilles,Shut the door and sell earplugs
+EVENT_VILLAGE_FESTIVAL_EARPLUGS_RESULT,Rentable. Peu patriotique.,Profitable. Not very patriotic.
+EVENT_RACE_DEBATE,Le grand débat du comptoir,The Great Counter Debate
+EVENT_RACE_DEBATE_DESC,"Gérard et René s'opposent : Sieste Royale dormait-elle vraiment à l'arrivée ? Le ton monte, les bras aussi.","Gérard and René disagree: was Sieste Royale really asleep at the finish? Voices rise, and so do arms."
+EVENT_RACE_DEBATE_SIDE_GERARD,Donner raison à Gérard,Side with Gérard
+EVENT_RACE_DEBATE_SIDE_GERARD_RESULT,Gérard rayonne. René compte ses alliés.,Gérard beams. René counts his allies.
+EVENT_RACE_DEBATE_SIDE_RENE,Donner raison à René,Side with René
+EVENT_RACE_DEBATE_SIDE_RENE_RESULT,René lève son crème à la vérité. Gérard boude face au mur.,René raises his crème to the truth. Gérard sulks facing the wall.
+EVENT_RACE_DEBATE_REPLAY_ROUND,Offrir un café et repasser le ralenti,Offer coffee and replay it in slow motion
+EVENT_RACE_DEBATE_REPLAY_ROUND_RESULT,Elle dormait. Tout le monde est réconcilié.,She was asleep. Everyone makes up.
+EVENT_MAYOR_INSPECTION,Inspection de Monsieur le Maire,The Mayor's Inspection
+EVENT_MAYOR_INSPECTION_DESC,"Henri Moreau entre avec une écharpe, un carnet et l'air de quelqu'un qui n'est « pas du tout là pour ça ».","Henri Moreau walks in with a sash, a notebook and the look of a man who is 'not here for that at all'."
+EVENT_MAYOR_INSPECTION_FULL_TRANSPARENCY,Ouvrir les registres et la réserve,Open the books and the stockroom
+EVENT_MAYOR_INSPECTION_FULL_TRANSPARENCY_RESULT,Il hoche la tête onze fois. C'est bon signe à partir de neuf.,He nods eleven times. Anything above nine is a good sign.
+EVENT_MAYOR_INSPECTION_OFFER_COFFEE,Offrir un café et une part de tarte,Offer a coffee and a slice of tart
+EVENT_MAYOR_INSPECTION_OFFER_COFFEE_RESULT,"Il apprécie, mais note tout de même la marque du balai.","He's grateful, but notes down the brand of the broom all the same."
+EVENT_MAYOR_INSPECTION_TOO_BUSY,Dire que ce n'est pas le moment,Say it's not a good time
+EVENT_MAYOR_INSPECTION_TOO_BUSY_RESULT,« Ce n'est jamais le moment. » Il s'assoit et attend.,'It's never a good time.' He sits down and waits.
+EVENT_RAINY_TERRACE_RUSH,Sauve-qui-peut sous l'averse,Run for Cover
+EVENT_RAINY_TERRACE_RUSH_DESC,Le ciel s'ouvre au-dessus de la place. Tout le village découvre qu'il avait justement envie d'un café.,The heavens open over the square. The whole village discovers it was just in the mood for coffee.
+EVENT_RAINY_TERRACE_RUSH_TOWELS,Distribuer des torchons secs,Hand out dry tea towels
+EVENT_RAINY_TERRACE_RUSH_TOWELS_RESULT,"On se croirait à la plage, en plus humide et plus aimable.","It's like the beach, only wetter and friendlier."
+EVENT_RAINY_TERRACE_RUSH_HOT_CHOCO,Lancer l'offre « Chocolat de secours »,Launch the 'Emergency Hot Chocolate' offer
+EVENT_RAINY_TERRACE_RUSH_HOT_CHOCO_RESULT,Mamie Jeanne aurait doublé la dose. Vous aussi.,Grandma Jeanne would have doubled the dose. So did you.
+EVENT_RAINY_TERRACE_RUSH_DOORMAT,Exiger qu'on s'essuie les pieds,Insist that everyone wipe their feet
+EVENT_RAINY_TERRACE_RUSH_DOORMAT_RESULT,"Le sol vous remercie. Les clients, moins.","The floor thanks you. The customers, less so."
+DLG_GERARD_VICTORY_START,"Vous savez ce que j'ai fait, ce matin ? J'ai raccompagné M. Vasseur jusqu'au panneau de sortie du village. Au sifflet. Il a dit merci. Les gens polis, c'est déroutant.",Know what I did this morning? I walked Mr Vasseur to the sign at the edge of the village. Whistling him along. He said thank you. Polite people are unsettling.
+DLG_GERARD_VICTORY_START_MEDAL,"Gérard, ce tabouret porte désormais votre nom.","Gérard, that stool now has your name on it."
+DLG_GERARD_VICTORY_START_ROUND,Tournée générale !,Drinks on the house!
+DLG_GERARD_VICTORY_PLAQUE,"Mon nom ? Sur une plaque ? … J'ai une poussière dans l'œil. Trente ans que je dis qu'il faut aérer, ici.",My name? On a plaque? … Something in my eye. Thirty years I've been saying this place needs airing.
+DLG_GERARD_VICTORY_PLAQUE_AIR,"J'ouvre la fenêtre, Gérard.","I'll open the window, Gérard."
+DLG_GERARD_SULK_START,J'ai changé de trottoir pour ne pas passer devant chez vous. Puis je me suis rappelé qu'il n'y a qu'un bar. Alors me voilà. Mais fâché.,I crossed the road so I wouldn't walk past your place. Then I remembered there's only one bar. So here I am. But cross.
+DLG_GERARD_SULK_START_SORRY,"Pardon, Gérard. Le café est pour moi.","I'm sorry, Gérard. Coffee's on me."
+DLG_GERARD_SULK_START_LISTEN,Asseyez-vous et dites-moi tout.,Sit down and tell me everything.
+DLG_GERARD_SULK_START_SHRUG,"Fâché, c'est au bout du comptoir.",Cross people sit at the far end.
+DLG_GERARD_SULK_THAW,"Bon. Je suis encore fâché, mais assis. C'est un début. Moi je dis ça, je dis rien.","Right. I'm still cross, but I'm sitting. It's a start. I'm not saying anything, mind you."
+DLG_GERARD_SULK_THAW_START_OVER,On repart de zéro ?,Shall we start over?
+DLG_GERARD_INTRO_START,"Ah ! C'est vous, la relève. Je vous préviens : ce tabouret, c'est le mien. Il a pris la forme. Moi je dis ça, je dis rien. Mais je le dis.",Ah! So you're the new management. Fair warning: this stool is mine. It's moulded to me. I'm not saying anything. But I'm saying it.
+DLG_GERARD_INTRO_START_COFFEE,"Le premier café est pour moi, Gérard.","First coffee's on me, Gérard."
+DLG_GERARD_INTRO_START_POLISHED,Je l'ai fait cirer exprès pour vous.,I had it polished just for you.
+DLG_GERARD_INTRO_START_RULES,"Ici, les tabourets sont à tout le monde.","In here, stools belong to everyone."
+DLG_GERARD_INTRO_PRINCIPLE,"Un principe. Bon. Marcel aussi en avait un. Il l'a perdu en 1991, derrière le frigo.","A principle. Fine. Marcel had one too. He lost it in 1991, behind the fridge."
+DLG_GERARD_INTRO_PRINCIPLE_FRIDGE,Je regarderai derrière le frigo.,I'll check behind the fridge.
+DLG_GERARD_INTRO_PRINCIPLE_LATER,On en reparlera.,We'll talk about it later.
+DLG_GERARD_INTRO_MARCEL,"Votre oncle et moi, on a gardé ce village. Lui la soif, moi les champs. Et si un monsieur en costume vient mesurer les murs, sifflez-moi. J'ai rendu l'uniforme, pas le sifflet.","Your uncle and I looked after this village. He handled thirst, I handled fields. And if a gentleman in a suit comes measuring the walls, whistle for me. I gave back the uniform, not the whistle."
+DLG_GERARD_INTRO_MARCEL_SUIT,Un monsieur en costume ?,A gentleman in a suit?
+DLG_GERARD_INTRO_MARCEL_WHISTLE,"Je sifflerai, promis.","I'll whistle, promise."
+DLG_GERARD_INTRO_VASSEUR,"Vasseur. BétonPlus. Il sourit comme un devis. Marcel ne l'a jamais laissé finir une phrase, ni un café.","Vasseur. BétonPlus. He smiles like an estimate. Marcel never let him finish a sentence, or a coffee."
+DLG_GERARD_INTRO_VASSEUR_TECHNIQUE,Je retiens la technique.,I'll remember the technique.
+DLG_GERARD_TICKET_START,"Faut que je vous avoue un truc. En trente ans de carrière, j'ai mis une seule amende. À Marcel. Stationnement gênant d'un piano.",I have a confession. Thirty years on the job and I only ever wrote one fine. To Marcel. Obstructive parking of a piano.
+DLG_GERARD_TICKET_START_PIANO,Un piano ?!,A piano?!
+DLG_GERARD_TICKET_START_PAY,Je règle l'amende. Avec quarante ans de retard.,I'll pay the fine. Forty years late.
+DLG_GERARD_TICKET_PIANO,"Il l'avait gagné à la loterie du clocher. Il ne passait pas la porte. On a dansé sur le trottoir jusqu'à deux heures. Après, j'ai verbalisé. La loi, c'est la loi.",He'd won it in the church-tower raffle. It wouldn't fit through the door. We danced on the pavement till two in the morning. Then I wrote the fine. The law's the law.
+DLG_GERARD_TICKET_PIANO_FRAME,On encadre l'amende au-dessus du comptoir.,We're framing that fine above the bar.
+DLG_GERARD_TICKET_PIANO_TEASE,Donc vous avez dansé pendant le délit.,So you danced while the offence was in progress.
+DLG_GERARD_TICKET_PAID,… Vous êtes bien de la famille. Lui aussi payait en pièces de vingt centimes.,"… You're family, all right. He paid in twenty-cent coins too."
+DLG_GERARD_TICKET_PAID_RECEIPT,Je peux avoir un reçu ?,May I have a receipt?
+DLG_GERARD_DAILY_RACES_START,"Aujourd'hui, je sens bien Pantoufle Express. J'ai un système : je regarde lequel a l'air le plus reposé.",I've a good feeling about Pantoufle Express today. I have a system: I look for the one that seems best rested.
+DLG_GERARD_DAILY_RACES_START_AGREE,"Il a l'air très reposé, en effet.",He does look very well rested.
+DLG_GERARD_DAILY_RACES_START_NAP,Alors c'est Sieste Royale qu'il vous faut.,Then Sieste Royale is your horse.
+DLG_GERARD_DAILY_RACES_START_WORK,"Je vous laisse, j'ai un rush.","Got to go, it's busy."
+DLG_GERARD_DAILY_PATROL_START,"Ronde du matin : deux chats, un vélo mal garé, et le clocher qui retarde toujours de quatre minutes. Rien à signaler, donc je signale.","Morning patrol: two cats, one badly parked bike, and the church clock still four minutes slow. Nothing to report, so I'm reporting it."
+DLG_GERARD_DAILY_PATROL_START_REPORT,"Rapport bien reçu, chef.","Report received, chief."
+DLG_GERARD_DAILY_PATROL_START_CROISSANT,Un croissant pour la patrouille.,A croissant for the patrol.
+DLG_GERARD_DAILY_PATROL_START_CLOCK,"Et le clocher, vous l'avez verbalisé ?",Did you fine the clock?
+DLG_MONIQUE_VICTORY_START,"Je ne répète jamais rien. Donc écoutez bien : la dette est soldée, Vasseur a commandé un café, et il a dit « s'il vous plaît ». Tout le canton est au courant. Je me demande bien par qui.","I never repeat anything. So listen carefully: the debt is paid, Vasseur ordered a coffee, and he said 'please'. The whole county knows. I can't imagine who told them."
+DLG_MONIQUE_VICTORY_START_THANKS,"Merci, Monique. Pour tout ce que vous n'avez pas répété.","Thank you, Monique. For everything you didn't repeat."
+DLG_MONIQUE_VICTORY_START_CHOCOLATE,"Un chocolat, offert par la maison.","A hot chocolate, on the house."
+DLG_MONIQUE_VICTORY_GRADE,"En quarante ans de classe, je n'ai mis que deux vingt sur vingt. Le premier, c'était à Marcel, en récitation. Voici le second.","In forty years of teaching I only gave two perfect marks. The first went to Marcel, for reciting a poem. Here is the second."
+DLG_MONIQUE_VICTORY_GRADE_PROUD,Je vais l'accrocher derrière la caisse.,I'm hanging it behind the till.
+DLG_MONIQUE_NOTEBOOK_START,"Le carnet de crédit ! Montrez-moi. Ah, voilà : mes corrections, au stylo rouge. Marcel écrivait « chocolat » avec deux T. Je n'ai jamais pu laisser passer.","The credit notebook! Show me. Ah, there: my corrections, in red ink. Marcel spelled 'chocolat' with two Ts. I never could let that go."
+DLG_MONIQUE_NOTEBOOK_START_DEBT,Il y a aussi une ligne à votre nom…,There's also a line with your name on it…
+DLG_MONIQUE_NOTEBOOK_START_MARK,Et il avait la moyenne ?,Did he get a passing grade?
+DLG_MONIQUE_NOTEBOOK_DEBT,"Trois chocolats, hiver 1998. Le poêle de l'école était en panne, j'avais amené toute la classe. Il m'a dit : « Trois, ça suffira. » Ils étaient vingt-deux. Tenez, voilà mes douze euros.","Three hot chocolates, winter of 1998. The school stove had died and I'd brought the whole class. He said: 'Three will do.' There were twenty-two of them. Here, my twelve euros."
+DLG_MONIQUE_NOTEBOOK_DEBT_ACCEPT,"Une dette est une dette. Merci, Monique.","A debt is a debt. Thank you, Monique."
+DLG_MONIQUE_NOTEBOOK_DEBT_TEAR,Je raye la ligne. En rouge.,I'm crossing it out. In red.
+DLG_MONIQUE_INTRO_START,Bonjour. Votre ardoise annonce des « croissant ». Au singulier. Il n'y en a qu'un ?,Good morning. Your board says 'croissant'. Singular. Is there only the one?
+DLG_MONIQUE_INTRO_START_CHALK,"Je vous tends la craie, madame.","Here, take the chalk, please."
+DLG_MONIQUE_INTRO_START_ONLY_ONE,"Oui, mais il est très bon.","Yes, but it's a very good one."
+DLG_MONIQUE_INTRO_START_FINE,Les clients comprennent.,Customers get the idea.
+DLG_MONIQUE_INTRO_STRICT,"Ils comprennent, oui. Ils comprennent aussi que personne ne relit. Je repasserai demain. Avec un dictionnaire.",They do. They also get the idea that nobody proofreads. I'll be back tomorrow. With a dictionary.
+DLG_MONIQUE_INTRO_STRICT_DICTIONARY,Il y aura un chocolat à côté.,There'll be a hot chocolate beside it.
+DLG_MONIQUE_INTRO_STRICT_BYE,"À demain, donc.","See you tomorrow, then."
+DLG_MONIQUE_INTRO_NEWS,"Bien. Je ne suis pas curieuse, je suis informée. Le Maire vous trouve jeune, Patrick vous trouve du cran, et M. Vasseur vous trouve… provisoire. Vous n'avez rien entendu.","Good. I'm not nosy, I'm informed. The Mayor finds you young, Patrick finds you brave, and Mr Vasseur finds you… temporary. You didn't hear it from me."
+DLG_MONIQUE_INTRO_NEWS_TEMPORARY,Provisoire ? On verra ça.,Temporary? We'll see about that.
+DLG_MONIQUE_INTRO_NEWS_NOTHING,Entendu quoi ?,Hear what?
+DLG_MONIQUE_RUMOUR_START,"Deux messieurs de BétonPlus ont mesuré votre terrasse à sept heures du matin. Avec un mètre laser. J'arrosais mes géraniums. En novembre, oui. On s'adapte.","Two gentlemen from BétonPlus measured your terrace at seven this morning. With a laser. I was watering my geraniums. In November, yes. One adapts."
+DLG_MONIQUE_RUMOUR_START_SPREAD,Dites à tout le monde que la terrasse est hantée.,Tell everyone the terrace is haunted.
+DLG_MONIQUE_RUMOUR_START_FLYER,On imprime un tract. C'est moi qui paie.,Let's print a leaflet. I'm paying.
+DLG_MONIQUE_RUMOUR_START_DISCREET,"Gardons ça pour nous, d'accord ?","Let's keep this between us, all right?"
+DLG_MONIQUE_RUMOUR_HAUNTED,"Hantée par qui ? Il faut un nom, sinon ça ne prend pas. … Marcel. Évidemment. Il réclame l'addition. Parfait, à midi c'est fait.","Haunted by whom? It needs a name, or it won't catch on. … Marcel. Naturally. He's asking for the bill. Perfect, it'll be done by noon."
+DLG_MONIQUE_RUMOUR_HAUNTED_NOON,"Vous êtes redoutable, Monique.","You're formidable, Monique."
+DLG_MONIQUE_DAILY_GOSSIP_START,"Je ne dis rien, mais Luc a livré douze cartons de confettis chez le notaire. Le notaire n'a rien commandé. Le notaire ne les a pas rendus.","I'm not saying anything, but Luc delivered twelve boxes of confetti to the notary. The notary didn't order any. The notary didn't send them back."
+DLG_MONIQUE_DAILY_GOSSIP_START_INTRIGUED,Je veux connaître la suite.,I want to know what happens next.
+DLG_MONIQUE_DAILY_GOSSIP_START_PASTILLES,Des pastilles pour votre gorge ? Offertes.,Lozenges for your throat? On me.
+DLG_MONIQUE_DAILY_GOSSIP_START_BUSY,"Je n'ai rien entendu, promis.","I didn't hear a thing, promise."
+DLG_MONIQUE_DAILY_CROSSWORD_START,"Sept lettres, « refuge des gens qui n'ont rien à faire et tout à se dire ».",Seven letters: 'refuge for people with nothing to do and everything to talk about'.
+DLG_MONIQUE_DAILY_CROSSWORD_START_COMPTOIR,"« Comptoir ». Ah non, huit.","'Comptoir'. Oh no, that's eight."
+DLG_MONIQUE_DAILY_CROSSWORD_START_BISTROT,"« Bistrot ». Sept, pile.","'Bistrot'. Seven, spot on."
+DLG_MONIQUE_DAILY_CROSSWORD_START_MAIRIE,"« Mairie », avec une faute.","'Mairie', with a spelling mistake."
+DLG_PATRICK_VICTORY_START,Paraît que Vasseur a cherché la fuite dans votre dossier. Y en avait pas. J'avais refait le joint.,Word is Vasseur went looking for the leak in your paperwork. There wasn't one. I'd done the seal.
+DLG_PATRICK_VICTORY_START_BEST,Le meilleur joint de toute la Loirette.,Finest seal in all of Loirette.
+DLG_PATRICK_VICTORY_START_LUNCH,"Casse-croûte offert, chef.","Lunch is on me, chief."
+DLG_PATRICK_INTRO_START,Bougez pas. Je suis sous l'évier. … Voilà. C'est le joint. C'est toujours le joint.,Don't move. I'm under the sink. … There. It's the seal. It's always the seal.
+DLG_PATRICK_INTRO_START_PAY,Combien je vous dois ?,How much do I owe you?
+DLG_PATRICK_INTRO_START_SANDWICH,Un casse-croûte pour la peine ?,A sandwich for your trouble?
+DLG_PATRICK_INTRO_START_WHO,Qui vous a laissé entrer ?,Who let you in?
+DLG_PATRICK_INTRO_KEY,"Marcel m'a donné la clé en 2003. Pour une fuite. Elle fuit toujours, mais on s'est attachés.","Marcel gave me the key in 2003. For a leak. It still leaks, but we've grown fond of each other."
+DLG_PATRICK_INTRO_KEY_KEEP,Gardez la clé. On ne sait jamais.,Keep the key. You never know.
+DLG_PATRICK_INTRO_KEY_RETURN,Je préfère récupérer la clé.,I'd rather have the key back.
+DLG_PATRICK_INTRO_PRICE,"Ça ira. Marcel me payait en cafés, je suis à jour jusqu'en 2031. Par contre, votre machine : elle siffle en si bémol. Quand elle passera en do, appelez-moi.","We're good. Marcel paid me in coffee, I'm settled up until 2031. Your machine, though: it whistles in B flat. When it goes up to C, call me."
+DLG_PATRICK_INTRO_PRICE_NOTED,"Si bémol, tout va bien. Do, je cours.","B flat, all good. C, I run."
+DLG_PATRICK_CONTRACT_START,"BétonPlus m'a proposé un chantier. Quarante salles de bains. Quarante. À la place de… ben, d'ici. Je sais pas quoi leur dire.","BétonPlus offered me a job. Forty bathrooms. Forty. In place of… well, here. I don't know what to tell them."
+DLG_PATRICK_CONTRACT_START_CONTRACT,"Je vous propose un contrat d'entretien. Signé, payé.",I'll offer you a maintenance contract. Signed and paid.
+DLG_PATRICK_CONTRACT_START_HONEST,Prenez-le si vous en avez besoin. Vraiment.,Take it if you need it. I mean that.
+DLG_PATRICK_CONTRACT_START_GUILT,"Quarante salles de bains, et personne pour vous dire bonjour.","Forty bathrooms, and nobody to say good morning."
+DLG_PATRICK_CONTRACT_SIGNED,Un vrai contrat ? Avec mon nom écrit pareil des deux côtés ? … Je leur dis non ce soir. Poliment. Par téléphone. Depuis chez vous.,A real contract? With my name spelled the same on both sides? … I'll turn them down tonight. Politely. By phone. From here.
+DLG_PATRICK_CONTRACT_SIGNED_PHONE,Le téléphone est au bout du comptoir.,Phone's at the end of the bar.
+DLG_PATRICK_CONTRACT_HONEST,"C'est gentil, ça. C'est même agaçant de gentillesse. Bon. Je vais leur faire un devis tellement honnête qu'ils vont changer de plombier.","That's kind. Annoyingly kind, even. Right. I'll send them a quote so honest they'll find another plumber."
+DLG_PATRICK_CONTRACT_HONEST_LAUGH,Mettez bien « joint » à chaque ligne.,Make sure every line says 'seal'.
+DLG_PATRICK_NEW_MACHINE_START,Oh. Deux groupes. Chromée. Je peux la toucher ? Juste le capot.,Oh. Two groups. Chrome. May I touch it? Just the casing.
+DLG_PATRICK_NEW_MACHINE_START_TOUCH,Allez-y. Avec les mains propres.,Go ahead. Clean hands only.
+DLG_PATRICK_NEW_MACHINE_START_FIRST,Vous aurez le premier café qui en sort.,You'll get the first coffee out of it.
+DLG_PATRICK_NEW_MACHINE_START_NO,On ne touche pas.,No touching.
+DLG_PATRICK_DAILY_BREAK_START,"Dix minutes de pause. J'en ai déjà passé quatre à chercher où me garer, et deux à vous le raconter.","Ten-minute break. I've spent four looking for a parking space, and two telling you about it."
+DLG_PATRICK_DAILY_BREAK_START_QUICK,"Petit noir, tout de suite.","One espresso, right away."
+DLG_PATRICK_DAILY_BREAK_START_TRACTOR,"Derrière le tracteur, il y a toujours une place.",There's always a spot behind the tractor.
+DLG_PATRICK_DAILY_NOISE_START,Vous entendez ? Non ? Moi si. Le tuyau du fond. Il dit « ploc » le mardi et « plic » le reste du temps.,Hear that? No? I do. Pipe at the back. It goes 'plop' on Tuesdays and 'plip' the rest of the time.
+DLG_PATRICK_DAILY_NOISE_START_SEAL,C'est le joint ?,Is it the seal?
+DLG_PATRICK_DAILY_NOISE_START_LOOK,"Jetez un œil, je vous dois un café.","Take a look, I owe you a coffee."
+DLG_PATRICK_DAILY_NOISE_START_TUESDAY,On n'est pas mardi.,It isn't Tuesday.
+DLG_LUC_VICTORY_START,"J'ai un colis pour vous ! La bonne adresse, le bon jour, le bon camion. J'ai vérifié trois fois. C'est un gâteau. Il est… il est un peu arrivé sur le côté.","I've got a parcel for you! Right address, right day, right truck. I checked three times. It's a cake. It… arrived slightly on its side."
+DLG_LUC_VICTORY_START_SHARE,On le partage avec toute la salle.,Let's share it with the whole room.
+DLG_LUC_VICTORY_START_PERFECT,C'est la livraison la plus réussie de ta carrière.,That's the finest delivery of your career.
+DLG_LUC_INTRO_START,"Livraison ! Un trombone, à signer là. … Vous n'avez pas commandé de trombone ? J'avais noté l'adresse. Sur l'autre camion.","Delivery! One trombone, sign here. … You didn't order a trombone? I'd written the address down. On the other truck."
+DLG_LUC_INTRO_START_HELP,"Viens, on trouve à qui il est.","Come on, let's find out whose it is."
+DLG_LUC_INTRO_START_SIGN,Je signe. On verra bien.,I'll sign. We'll see what happens.
+DLG_LUC_INTRO_START_REFUSE,"Reprends ton trombone, Luc.","Take your trombone back, Luc."
+DLG_LUC_INTRO_OWNER,"« Fanfare de Saint-Rémy, troisième pupitre. » C'était écrit sur l'étui ! Chapeau. Moi je lis surtout les panneaux. Après être passé.","'Saint-Rémy Brass Band, third desk.' It was written on the case! You're good. I mostly read road signs. After I've driven past them."
+DLG_LUC_INTRO_OWNER_COFFEE,Limonade avant de repartir ?,Lemonade before you go?
+DLG_LUC_INTRO_OWNER_GO,"File, ils répètent à quatorze heures.","Off you go, they rehearse at two."
+DLG_LUC_INTRO_BAND,"Merci ! Vous me sauvez la tournée. Si la fanfare passe avec un air triste, c'est qu'il leur manque un trombone. Ça s'entend à peine.","Thanks! You've saved my round. If the band looks sad, it's because they're missing a trombone. You can barely hear the difference."
+DLG_LUC_INTRO_BAND_RETURN_IT,Je le leur rapporterai.,I'll take it to them.
+DLG_LUC_INTRO_BAND_WALL,Il ira très bien au mur.,It'll look lovely on the wall.
+DLG_LUC_LEAFLETS_START,"J'ai fait une bêtise. BétonPlus m'a payé pour distribuer cinq cents tracts « Vendez, partez, respirez ». Je les ai tous livrés… dans le village d'à côté.","I messed up. BétonPlus paid me to hand out five hundred leaflets saying 'Sell up, move out, breathe'. I delivered them all… in the next village."
+DLG_LUC_LEAFLETS_START_GENIUS,"Luc, c'est ta plus belle erreur.","Luc, that's your finest mistake ever."
+DLG_LUC_LEAFLETS_START_WHY,Mais pourquoi avoir accepté ?,But why did you say yes?
+DLG_LUC_LEAFLETS_WHY,"Le camion a besoin de freins. Enfin, un seul. L'autre marche. … Je voulais pas vous faire de tort.","The truck needs brakes. Well, one brake. The other works. … I didn't mean you any harm."
+DLG_LUC_LEAFLETS_WHY_BRAKES,"Tiens, pour le frein. On ne plaisante pas avec ça.","Here, for the brake. That's no joke."
+DLG_LUC_LEAFLETS_WHY_FORGIVE,"Je sais, Luc. Sans rancune.","I know, Luc. No hard feelings."
+DLG_LUC_LEAFLETS_PROUD,"Une erreur… exprès, alors ? Je peux dire que c'était exprès ? Ma mère va être tellement fière.","A mistake… on purpose, then? Can I say it was on purpose? My mum's going to be so proud."
+DLG_LUC_LEAFLETS_PROUD_PURPOSE,C'était exprès depuis le début.,It was on purpose all along.
+DLG_LUC_FAMOUS_START,"Hier, un touriste m'a demandé la route du « bar dont tout le monde parle ». Je lui ai indiqué. Il est arrivé à la piscine. Mais il vous cherchait, vous !",Yesterday a tourist asked me the way to 'that bar everyone's talking about'. I gave directions. He ended up at the swimming pool. But he was looking for you!
+DLG_LUC_FAMOUS_START_MAP,On va te dessiner un plan. Plastifié.,We'll draw you a map. Laminated.
+DLG_LUC_FAMOUS_START_POOL,Et l'eau était bonne ?,Was the water nice?
+DLG_LUC_DAILY_EXCUSE_START,"Je suis en retard, mais j'ai une excuse. Un canard. Je peux pas en dire plus, l'enquête est en cours.","I'm late, but I have an excuse. A duck. I can't say more, it's an ongoing investigation."
+DLG_LUC_DAILY_EXCUSE_START_DUCK,"Et le canard, il va bien ?",Is the duck all right?
+DLG_LUC_DAILY_EXCUSE_START_CROISSANT,"Mange un croissant, tu me raconteras.",Have a croissant and tell me about it.
+DLG_LUC_DAILY_EXCUSE_START_LATE,"Hier, c'était une oie.",Yesterday it was a goose.
+DLG_LUC_DAILY_SHORTCUT_START,"J'ai trouvé un raccourci ! Il prend vingt minutes de plus, mais on voit la rivière.","I've found a shortcut! It takes twenty minutes longer, but you can see the river."
+DLG_LUC_DAILY_SHORTCUT_START_VIEW,La vue vaut bien un détour.,The view's worth the detour.
+DLG_LUC_DAILY_SHORTCUT_START_BOXES,Tant que les cartons aiment la rivière.,As long as the boxes like rivers.
+DLG_RENE_VICTORY_START,"Il a payé, vous savez. Le petit Vasseur. Un café, et un pourboire tout rond : le prix d'une menthe à l'eau, celui de l'époque. Il n'a rien dit. Marcel aurait su quoi répondre. En moins bien que vous.","He paid up, you know. Young Vasseur. One coffee, and an odd little tip: the price of a mint cordial, back in the day. He didn't say a word. Marcel would have known what to answer. Not as well as you, though."
+DLG_RENE_VICTORY_START_EXTRA_CUP,J'ai préparé un café de plus. Pour lui.,I made one extra coffee. For him.
+DLG_RENE_VICTORY_START_QUIET,"On est bien, là. On ne dit rien.",This is nice. Let's just sit.
+DLG_RENE_VICTORY_TOAST,"À Marcel. Au village. Et au café de trop, qui ne l'est jamais. … Il est un peu fort. Il l'a toujours été.","To Marcel. To the village. And to the one coffee too many, which never is. … It's a bit strong. It always was."
+DLG_RENE_VICTORY_TOAST_CHEERS,À Marcel.,To Marcel.
+DLG_RENE_RECIPE_START,"Il vous a parlé de la recette, hein ? Quarante ans que je devine. J'ai trouvé la pomme en 1989 et le caramel en 2006. Le troisième, il l'a emporté.","He told you about the recipe, eh? Forty years I've been guessing. I worked out the apple in 1989 and the caramel in 2006. The third one he took with him."
+DLG_RENE_RECIPE_START_TASTE,"On goûte, et on cherche ensemble.",Let's taste it and work it out together.
+DLG_RENE_RECIPE_START_SECRET,Il m'a fait promettre de ne rien dire.,He made me promise not to tell.
+DLG_RENE_RECIPE_TASTE,"Attendez… C'est frais. Au fond, là. Comme quand la cloche sonne en hiver. Je l'ai sur le bout de la langue. Littéralement.",Wait… It's cool. Right at the back. Like the church bell in winter. It's on the tip of my tongue. Literally.
+DLG_RENE_RECIPE_TASTE_BELL,« Comme la cloche »… Je note.,'Like the bell'… I'm writing that down.
+DLG_RENE_RECIPE_TASTE_ANOTHER,"Demain, on regoûte.",We'll taste again tomorrow.
+DLG_RENE_RECIPE_PROMISE,"Une promesse à Marcel, ça se tient. Même quand ça m'agace. Surtout quand ça m'agace.",A promise to Marcel is a promise kept. Even when it annoys me. Especially when it annoys me.
+DLG_RENE_RECIPE_PROMISE_HINT,Je vous préviens si vous chauffez.,I'll tell you when you're getting warm.
+DLG_RENE_FLOOD_START,"La crue de 1986. L'eau montait jusque-là, regardez, la marque est sous la peinture. Au matin il ne restait que le comptoir. Et Marcel, assis dessus, qui faisait du café sur un réchaud.","The flood of '86. The water came up to here, look, the mark's under the paint. By morning only the counter was left. And Marcel, sitting on it, making coffee on a camping stove."
+DLG_RENE_FLOOD_START_THEN,Et ensuite ?,And then?
+DLG_RENE_FLOOD_START_MARK,"On va dégager cette marque, qu'on la voie.",Let's uncover that mark so people can see it.
+DLG_RENE_FLOOD_THEN,"Ensuite ils sont tous venus. Avec des seaux, des briques, une porte de grange. La vôtre, tiens, la porte. Personne n'a envoyé de facture. Vasseur, lui, cherche encore à qui il doit racheter.","Then they all came. With buckets, bricks, a barn door. That door there, in fact. Nobody ever sent a bill. Vasseur is still trying to work out who he'd have to buy it from."
+DLG_RENE_FLOOD_THEN_EVERYONE,"À tout le monde, donc.","From everyone, then."
+DLG_RENE_FLOOD_THEN_DOOR,Je me disais bien qu'elle sentait le foin.,I thought it smelled of hay.
+DLG_RENE_INTRO_START,"Vous ouvrez avec quatre minutes de retard sur le clocher, qui en a déjà quatre. Marcel l'aurait fait autrement. En moins bien.","You're opening four minutes behind the church clock, which is already four minutes slow. Marcel would have done it differently. Not as well."
+DLG_RENE_INTRO_START_CREME,"Votre crème est déjà prêt, René.","Your crème is ready, René."
+DLG_RENE_INTRO_START_ABOUT,Vous le connaissiez bien ?,Did you know him well?
+DLG_RENE_INTRO_START_LATER,"Une minute, j'allume la machine.","Give me a minute, I'm warming up the machine."
+DLG_RENE_INTRO_MARCEL,"Soixante ans d'amitié et un seul désaccord : il prétendait que son café était bon. Il vous a laissé des lettres. Une à la fois, il a dit. Il savait que vous sauteriez à la fin.","Sixty years of friendship and only one disagreement: he claimed his coffee was good. He left you letters. One at a time, he said. He knew you'd skip to the end."
+DLG_RENE_INTRO_MARCEL_LETTERS,Combien de lettres ?,How many letters?
+DLG_RENE_INTRO_MARCEL_PATIENT,J'attendrai mon tour.,I'll wait my turn.
+DLG_RENE_INTRO_LETTERS,"Cinq. Six, si on compte celle qu'il m'a écrite pour me réclamer son échelle. Remboursez la dette, écoutez les gens, et elles viendront toutes seules.","Five. Six if you count the one he wrote me asking for his ladder back. Pay down the debt, listen to people, and they'll turn up by themselves."
+DLG_RENE_INTRO_LETTERS_LADDER,Et l'échelle ?,What about the ladder?
+DLG_RENE_INTRO_LETTERS_THANKS,"Merci, René.","Thank you, René."
+DLG_RENE_DAILY_PAPER_START,"L'Écho annonce du soleil. Donc prenez un parapluie. Page quatre, ils se sont encore trompés sur la hauteur du clocher.","L'Écho says sunshine. So take an umbrella. Page four, they've got the height of the church tower wrong again."
+DLG_RENE_DAILY_PAPER_START_UMBRELLA,J'en ai onze aux objets trouvés.,I've got eleven in lost property.
+DLG_RENE_DAILY_PAPER_START_LETTER,"Écrivez-leur, vous leur manquez.","Write to them, they miss you."
+DLG_RENE_DAILY_MEMORY_START,"À cette heure-ci, Marcel tapait deux coups sur la machine. Le premier pour la réveiller, le second pour s'excuser.","About this time, Marcel used to give the machine two taps. The first to wake it up, the second to apologise."
+DLG_RENE_DAILY_MEMORY_START_TAP,"Comme ça ? *toc, toc*","Like this? *tap, tap*"
+DLG_RENE_DAILY_MEMORY_START_CREME,"Un crème, pour la route des souvenirs.","A crème, for the trip down memory lane."
+DLG_RENE_DAILY_MEMORY_START_WARRANTY,"Ça annule la garantie, non ?",Doesn't that void the warranty?
+DLG_CAMILLE_VICTORY_START,"J'ai la une ! « Le Dernier Comptoir reste le premier. » Mon rédacteur en chef a pleuré. Il dit que c'est le prix de l'encre, mais je sais reconnaître une larme.","I've got the front page! 'The Last Counter Comes First.' My editor cried. He says it's the price of ink, but I know a tear when I see one."
+DLG_CAMILLE_VICTORY_START_FRAME,"On l'encadre, et tout de suite.","We're framing it, right now."
+DLG_CAMILLE_VICTORY_START_QUOTE,Je peux relire ma citation ?,Can I check my quote?
+DLG_CAMILLE_VICTORY_QUOTE,"« Un café de plus, toujours. » C'est bien vous qui l'avez dit ? Trop tard, c'est imprimé. En gros.","'Always one more coffee.' You did say that, didn't you? Too late, it's printed. In large type."
+DLG_CAMILLE_VICTORY_QUOTE_PERFECT,C'était Marcel. Mais laissez.,That was Marcel. But leave it.
+DLG_CAMILLE_BAD_PRESS_START,"J'ai reçu onze lettres de lecteurs sur votre bar. Dix se plaignent. La onzième est de Gérard, il demande qu'on ne touche pas à son tabouret. Un commentaire ?","I've had eleven readers' letters about your bar. Ten are complaints. The eleventh is from Gérard, asking that nobody touch his stool. Any comment?"
+DLG_CAMILLE_BAD_PRESS_START_HONEST,Ils ont raison. On fait mieux dès demain.,"They're right. We'll do better, starting tomorrow."
+DLG_CAMILLE_BAD_PRESS_START_VISIT,Passez une heure derrière le comptoir. Vous jugerez.,Spend an hour behind the bar. Then judge.
+DLG_CAMILLE_BAD_PRESS_START_NO_COMMENT,Aucun commentaire.,No comment.
+DLG_CAMILLE_BAD_PRESS_HONEST,"Ça, c'est une vraie réponse. Je peux vous citer ? Trop tard, c'est noté.","Now that's a proper answer. Can I quote you? Too late, I've written it down."
+DLG_CAMILLE_BAD_PRESS_HONEST_OK,Mettez juste la bonne date.,Just get the date right.
+DLG_CAMILLE_INTRO_START,"Camille, L'Écho de Loirette ! C'est mon premier vrai sujet. Avant, j'avais « Le rond-point fête ses dix ans ». Alors, pourquoi reprendre un bar endetté ?","Camille, from L'Écho de Loirette! This is my first real story. Before this I had 'Roundabout turns ten'. So, why take over a bar that's in debt?"
+DLG_CAMILLE_INTRO_START_TRUTH,"Parce que sans lui, on ne se croiserait plus.","Because without it, we'd stop running into each other."
+DLG_CAMILLE_INTRO_START_DRAMA,"Pour l'argent, la gloire et les croissants.","For the money, the fame and the croissants."
+DLG_CAMILLE_INTRO_START_OFF,Hors micro : je n'en sais trop rien.,Off the record: I'm not entirely sure.
+DLG_CAMILLE_INTRO_QUOTE,"Oh, c'est bien, ça. Je peux vous citer ? Trop tard, c'est noté.","Oh, that's good. Can I quote you? Too late, I've written it down."
+DLG_CAMILLE_INTRO_QUOTE_FINE,Alors écrivez « comptoir » avec un P.,Then make sure 'comptoir' has a P in it.
+DLG_CAMILLE_INTRO_QUOTE_PIE,Une part de tarte pour la presse ?,A slice of tart for the press?
+DLG_CAMILLE_INTRO_OFF,Personne ne me dit jamais « hors micro » ! C'est le plus beau jour de ma carrière. Je n'écrirai rien. C'est affreux. Mais je n'écrirai rien.,Nobody ever says 'off the record' to me! This is the best day of my career. I won't write a word. It's agony. But I won't.
+DLG_CAMILLE_INTRO_OFF_TRUST,Je vous fais confiance.,I trust you.
+DLG_CAMILLE_INVESTIGATION_START,La « Résidence Les Terrasses du Bar » : j'ai vu les plans. Pas de terrasse. Pas de bar. Même pas un banc. Il me manque une preuve que Marcel avait refusé.,The 'Bar Terraces Residence': I've seen the plans. No terrace. No bar. Not even a bench. All I'm missing is proof that Marcel said no.
+DLG_CAMILLE_INVESTIGATION_START_GIVE,Voici sa lettre. Publiez-la.,Here's his letter. Print it.
+DLG_CAMILLE_INVESTIGATION_START_ANONYMOUS,Citez « une source proche du comptoir ».,Quote 'a source close to the bar'.
+DLG_CAMILLE_INVESTIGATION_START_PRIVATE,"Cette lettre, je la garde pour moi.",I'm keeping that letter to myself.
+DLG_CAMILLE_INVESTIGATION_PUBLISH,"« Vous pouvez acheter les murs, petit. Pas les coudes qui sont posés dessus. » … Je n'aurai jamais un meilleur titre. Jamais.","'You can buy the walls, lad. Not the elbows leaning on them.' … I will never have a better headline. Ever."
+DLG_CAMILLE_INVESTIGATION_PUBLISH_PRINT,Gardez-moi un exemplaire.,Save me a copy.
+DLG_CAMILLE_DAILY_SCOOP_START,Conférence de rédaction : on hésite entre « Une poule traverse la route » et « La route traverse la poule ». Votre avis ?,Editorial meeting: we're torn between 'Hen crosses road' and 'Road crosses hen'. Thoughts?
+DLG_CAMILLE_DAILY_SCOOP_START_FIRST,La première. Pensez à la poule.,The first one. Think of the hen.
+DLG_CAMILLE_DAILY_SCOOP_START_SECOND,"La seconde, on veut savoir la suite.","The second, I need to know what happens."
+DLG_CAMILLE_DAILY_SCOOP_START_INTERVIEW,Avez-vous interrogé la poule ?,Have you interviewed the hen?
+DLG_CAMILLE_DAILY_PHOTO_START,"Ne bougez plus ! … Ah, vous avez cligné. C'est la rubrique « Ceux qui font la Loirette ». La semaine dernière, c'était un tilleul.","Hold still! … Ah, you blinked. It's for our 'People who make Loirette' column. Last week it was a lime tree."
+DLG_CAMILLE_DAILY_PHOTO_START_AGAIN,"On la refait, avec toute la salle.","Let's take another, with the whole room."
+DLG_CAMILLE_DAILY_PHOTO_START_TREE,"Et il a cligné, le tilleul ?",Did the lime tree blink?
+DLG_MAIRE_VICTORY_START,"En tant que Maire, je vous remets la médaille du village. En tant que client, je vous signale qu'elle est en chocolat, le budget est ce qu'il est.","As Mayor, I hereby award you the village medal. As a customer, I should mention it's made of chocolate. The budget is what it is."
+DLG_MAIRE_VICTORY_START_WEAR,Je la porterai jusqu'à ce qu'elle fonde.,I'll wear it until it melts.
+DLG_MAIRE_VICTORY_START_SHARE,On la casse en morceaux pour tout le monde ?,Shall we break it up for everyone?
+DLG_MAIRE_VICTORY_SPEECH,"Voilà. Voilà exactement ce que je voulais dire dans mon discours, et qui m'aurait pris quarante minutes.","There. That is precisely what I meant to say in my speech, and it would have taken me forty minutes."
+DLG_MAIRE_VICTORY_SPEECH_MERCY,"La fanfare vous remercie, Monsieur le Maire.","The band thanks you, Mr Mayor."
+DLG_MAIRE_NOTEBOOK_START,"On me dit que vous avez retrouvé un certain carnet. Et que j'y figurerais. Deux fois. En tant que Maire, je conteste. En tant que client… combien ?","I'm told you've found a certain notebook. And that I may be in it. Twice. As Mayor, I dispute this. As a customer… how much?"
+DLG_MAIRE_NOTEBOOK_START_ERASE,"Je n'ai rien lu, Monsieur le Maire.","I didn't read a thing, Mr Mayor."
+DLG_MAIRE_NOTEBOOK_START_BILL,Dix-huit euros. Dont un apéritif « électoral ».,Eighteen euros. Including one 'campaign' aperitif.
+DLG_MAIRE_NOTEBOOK_START_FRAME,La page est déjà encadrée.,The page is already framed.
+DLG_MAIRE_NOTEBOOK_RELIEF,Voilà une administration du comptoir exemplaire. Je m'en souviendrai le jour où un certain permis arrivera sur mon bureau.,Now that is exemplary bar administration. I shall remember it the day a certain permit lands on my desk.
+DLG_MAIRE_NOTEBOOK_RELIEF_PERMIT,Je n'en doute pas.,I don't doubt it.
+DLG_MAIRE_NOTEBOOK_PAID,"Le voici, en pièces. Et pour l'apéritif de 2008 : j'ai perdu cette élection-là de onze voix. Marcel m'a consolé jusqu'à minuit. Il ne m'a compté qu'un verre.","Here it is, in coins. About that 2008 aperitif: I lost that election by eleven votes. Marcel kept me company until midnight. He only charged me for one glass."
+DLG_MAIRE_NOTEBOOK_PAID_ON_HOUSE,Le prochain est pour la maison.,The next one's on the house.
+DLG_MAIRE_NOTEBOOK_PAID_COUNT,Le compte est bon.,That settles it.
+DLG_MAIRE_INTRO_START,"En tant que Maire, et surtout en tant que client, je vous souhaite la bienvenue. J'avais préparé un discours. Il fait onze pages. Vous avez une minute ?","As Mayor, and above all as a customer, I bid you welcome. I've prepared a speech. It runs to eleven pages. Do you have a minute?"
+DLG_MAIRE_INTRO_START_LISTEN,Je coupe la machine. Je vous écoute.,I'll turn off the machine. I'm listening.
+DLG_MAIRE_INTRO_START_SUMMARY,La version comptoir : une phrase et un café.,Bar version: one sentence and a coffee.
+DLG_MAIRE_INTRO_START_CONCRETE,"Et BétonPlus, Monsieur le Maire ?","What about BétonPlus, Mr Mayor?"
+DLG_MAIRE_INTRO_SPEECH,"« … et c'est pourquoi, chers administrés, un village sans bar n'est qu'un rond-point avec des volets. » Merci. D'habitude, on me coupe page deux.","'… and that is why, dear constituents, a village without a bar is just a roundabout with shutters.' Thank you. People usually cut me off on page two."
+DLG_MAIRE_INTRO_SPEECH_CLAP,*applaudir*,*applaud*
+DLG_MAIRE_INTRO_SHORT,"« Tenez bon. » Tiens. C'est vrai que c'est mieux. Ne le dites pas à ma secrétaire, elle a tapé les onze pages.","'Hold on.' Well. That is better, actually. Don't tell my secretary, she typed all eleven pages."
+DLG_MAIRE_INTRO_SHORT_HOLD,On tiendra bon.,We'll hold on.
+DLG_MAIRE_INTRO_CONCRETE,"Un dossier est un dossier. Je le lis, je le relis, je le pose sous la pile. La pile est haute. Je dis cela en tant que client.","A file is a file. I read it, I reread it, I put it at the bottom of the pile. It's a tall pile. I say this as a customer."
+DLG_MAIRE_INTRO_CONCRETE_PILE,"Vive la pile, Monsieur le Maire.","Long live the pile, Mr Mayor."
+DLG_MAIRE_INTRO_CONCRETE_CLEAR,J'aimerais une réponse claire.,I'd like a straight answer.
+DLG_MAIRE_PERMIT_START,"Le permis de BétonPlus est remonté en haut de la pile. Quelqu'un a rangé mon bureau. Je dois rendre un avis, et j'ai horreur d'avoir un avis.","The BétonPlus permit has made it to the top of the pile. Someone tidied my desk. I must give an opinion, and I hate having opinions."
+DLG_MAIRE_PERMIT_START_PETITION,Voici soixante signatures. Dont trois lisibles.,Here are sixty signatures. Three of them legible.
+DLG_MAIRE_PERMIT_START_REREAD,"Un café, et on relit le dossier ensemble.","Have a coffee, let's reread it together."
+DLG_MAIRE_PERMIT_START_THREAT,Le village s'en souviendra aux élections.,The village will remember at the next election.
+DLG_MAIRE_PERMIT_PETITION,"Soixante ! Nous ne sommes que… enfin, avec les chats, ça se tient. Parfait : devant la volonté populaire, je m'incline. C'est très reposant.","Sixty! There are only… well, if you count the cats, it adds up. Perfect: I bow to the will of the people. It's very restful."
+DLG_MAIRE_PERMIT_PETITION_BOW,La démocratie vous va bien.,Democracy suits you.
+DLG_MAIRE_PERMIT_REREAD,Attendez. Page six : « démolition d'un local à usage inconnu ». Inconnu ! J'y ai fêté mes trois mandats ! Avis défavorable. Vous avez un stylo ?,Hold on. Page six: 'demolition of premises of unknown use'. Unknown! I celebrated all three of my terms here! Permission refused. Have you got a pen?
+DLG_MAIRE_PERMIT_REREAD_PEN,Prenez le rouge.,Take the red one.
+DLG_MAIRE_DAILY_RIBBON_START,"J'inaugure un banc à onze heures et sa plaque à midi. Entre les deux, je suis un homme libre.","I'm unveiling a bench at eleven and its plaque at noon. In between, I'm a free man."
+DLG_MAIRE_DAILY_RIBBON_START_ESPRESSO,Un petit noir de la République ?,"An espresso, for the Republic?"
+DLG_MAIRE_DAILY_RIBBON_START_OFFER,"Celui-ci, c'est la maison qui l'inaugure.",This one's unveiled by the house.
+DLG_MAIRE_DAILY_RIBBON_START_BENCH,Un banc de plus où parler de vous.,One more bench to gossip about you on.
+DLG_MAIRE_DAILY_CLOCK_START,"On me réclame encore de remettre le clocher à l'heure. Mais si je le fais, tout le village sera en avance. Vous imaginez le désordre ?","They want me to set the church clock right again. But if I do, the whole village will be early. Can you imagine the chaos?"
+DLG_MAIRE_DAILY_CLOCK_START_KEEP,"Gardez nos quatre minutes, Monsieur le Maire.","Let us keep our four minutes, Mr Mayor."
+DLG_MAIRE_DAILY_CLOCK_START_VOTE,Un référendum ?,A referendum?
+LETTER_1,"La clé, la dette et le café","The key, the debt and the coffee"
+LETTER_1_BODY,"Cher neveu, chère nièce, ou les deux,
+
+Le notaire a renversé son café sur le dossier, alors j'écris large. Si tu lis ceci, le comptoir est à toi. La dette aussi. Je t'ai laissé 450 euros dans la caisse : ne remercie pas, il devait y en avoir 500.
+
+Trois conseils. La machine se réveille d'un coup de paume, à gauche. Gérard se calme d'un café, à droite. Et prépare toujours un café de plus que le nombre de clients. Ne demande pas pourquoi, tu verras.
+
+On va te parler de mon apéritif. Tout le monde veut la recette. Réponds que c'est un secret de famille. C'est vrai, puisque tu ne la connais pas.
+
+J'ai confié d'autres lettres à René. Il fera semblant de les avoir perdues.
+
+Ton oncle Marcel
+
+P.-S. : si un monsieur très poli te propose d'acheter, offre-lui une chaise. Bancale.","Dear nephew, dear niece, or both of you,
+
+The notary spilled his coffee on the file, so I'm writing large. If you're reading this, the bar is yours. So is the debt. I left you 450 euros in the till: don't thank me, it was meant to be 500.
+
+Three pieces of advice. The machine wakes up with a slap, on the left. Gérard calms down with a coffee, on the right. And always make one more coffee than there are customers. Don't ask why, you'll see.
+
+People will ask about my aperitif. Everyone wants the recipe. Tell them it's a family secret. That's true, since you don't know it.
+
+I've left more letters with René. He'll pretend he's lost them.
+
+Your uncle Marcel
+
+P.S. If a very polite gentleman offers to buy, give him a chair. The wobbly one."
+LETTER_2,La photo sous le tiroir-caisse,The photograph under the till
+LETTER_2_BODY,"Tu as passé les premiers jours. Bravo. Moi, j'avais fermé le deuxième, à cause d'une histoire de piano.
+
+Sous le tiroir-caisse, il y a une photo. C'est l'inauguration, en 1984. À gauche, René, avec des cheveux. Au fond, Monique, qui corrige l'enseigne. Devant, un gamin avec une menthe à l'eau trop grande pour lui. Retiens bien ce gamin.
+
+Ce jour-là, j'ai compris une chose : les gens n'entraient pas pour boire. Ils entraient pour voir qui était entré.
+
+Pour la recette, je te donne le premier ingrédient : le jus de pomme des Vergers du Coteau. Le deuxième colle aux dents. René en a deviné deux en quarante ans, ne l'aide pas trop vite, ça l'occupe.
+
+Marcel","You've made it through the first few days. Well done. I'd closed by day two, over some business with a piano.
+
+Under the till there's a photograph. It's opening day, 1984. On the left, René, with hair. At the back, Monique, correcting the sign. At the front, a little boy with a mint cordial far too big for him. Remember that boy.
+
+I understood something that day: people weren't coming in for a drink. They were coming in to see who else had come in.
+
+As for the recipe, here's the first ingredient: apple juice from the Vergers du Coteau. The second one sticks to your teeth. René has guessed two of them in forty years. Don't help him too quickly, it keeps him busy.
+
+Marcel"
+LETTER_3,Le carnet que personne n'a retrouvé,The notebook nobody ever found
+LETTER_3_BODY,"On t'a dit que le carnet de crédit avait disparu. C'est faux. Je l'ai caché, et j'ai bien fait : la moitié du village est dedans, le Maire deux fois.
+
+Tu trouveras des cafés, des croissants, une roue de vélo et un hiver entier de chocolats chauds. N'essaie pas de te faire rembourser. Regarde plutôt les dates. Chaque ligne, c'est un mauvais jour de quelqu'un.
+
+Page douze, il y a ceci : « Le petit Vasseur : une menthe à l'eau. Son père a perdu l'atelier. Il paiera quand il sera grand. »
+
+Il est devenu grand. Il a surtout acheté le terrain d'à côté, puis celui d'après. Je crois qu'il ne veut pas de mon bar. Il veut effacer la page douze.
+
+Le deuxième ingrédient, c'est le caramel du Lavoir. Mou, fondu, pas brûlé. J'ai perdu trois casseroles à l'apprendre.
+
+Marcel","You've been told the credit notebook disappeared. Not so. I hid it, and rightly: half the village is in there, the Mayor twice.
+
+You'll find coffees, croissants, a bicycle wheel and a whole winter of hot chocolate. Don't try to collect. Look at the dates instead. Every line is somebody's bad day.
+
+On page twelve it says: 'Young Vasseur: one mint cordial. His father lost the workshop. He'll pay when he's grown up.'
+
+He did grow up. Mostly he bought the plot next door, then the one after that. I don't think he wants my bar. He wants to erase page twelve.
+
+The second ingredient is Lavoir caramel. Soft, melted, not burnt. It cost me three saucepans to learn that.
+
+Marcel"
+LETTER_4,Ma réponse à BétonPlus,My answer to BétonPlus
+LETTER_4_BODY,"Voici le double de la lettre que j'ai envoyée à M. Vasseur. J'ai gardé le brouillon, il est plus poli.
+
+« Cher Monsieur, cher petit,
+
+Votre offre est généreuse. Votre immeuble s'appelle ""Les Terrasses du Bar"", et j'ai cherché sur le plan : il n'y a ni terrasse, ni bar. Vous avez gardé le nom et jeté le reste.
+
+Vous avez racheté ma dette à la banque pour que je plie. C'est malin. Vous pouvez acheter les murs, petit. Pas les coudes qui sont posés dessus.
+
+Votre menthe à l'eau vous attend. Elle est toujours sur le carnet. »
+
+Il n'a jamais répondu. Maintenant tu sais : chaque euro que tu rembourses, tu le lui reprends. Tranche après tranche. Sans te fâcher.
+
+Pour la recette : le troisième ingrédient se vend au clocher, sans en venir.
+
+Marcel","Here is a copy of the letter I sent Mr Vasseur. I kept the draft, it's the more polite version.
+
+'Dear Sir, dear lad,
+
+Your offer is generous. Your building is called ""The Bar Terraces"", and I've looked at the plans: there is no terrace and no bar. You kept the name and threw away the rest.
+
+You bought my debt from the bank to make me fold. Clever. You can buy the walls, lad. Not the elbows leaning on them.
+
+Your mint cordial is waiting for you. It's still in the notebook.'
+
+He never replied. So now you know: every euro you pay back, you're taking back from him. One slice at a time. No hard feelings.
+
+As for the recipe: the third ingredient is named after the church tower, but doesn't come from it.
+
+Marcel"
+LETTER_5,Pourquoi je n'ai jamais vendu,Why I never sold
+LETTER_5_BODY,"Si René t'a donné celle-ci, c'est que la dette est soldée. Assieds-toi. Pas sur la chaise bancale.
+
+Avec cette lettre, il y a l'acte de propriété. Lis le dos. En 1986, la crue a tout emporté sauf le comptoir. J'allais partir. Le lendemain, ils étaient tous là, avec des briques, des seaux et une porte de grange. Au dos de l'acte, ils ont signé. Quarante-trois noms. Je n'ai jamais vendu parce que ce n'était pas à moi. Sur le papier, si. Mais seulement sur le papier.
+
+Moi, je gardais la place au chaud. Maintenant, c'est toi.
+
+La recette : pomme du Coteau, caramel du Lavoir, une pastille du Clocher. Voilà. Ça n'a rien d'extraordinaire. Le secret, c'est que je ne l'ai jamais bu seul.
+
+Et le café de plus ? Il est pour celui qui va pousser la porte. Il y a toujours quelqu'un qui va pousser la porte. Si c'est le petit Vasseur, sers-le comme les autres.
+
+Je suis fier de toi. J'aurais fait autrement. En moins bien.
+
+Marcel","If René gave you this one, the debt is paid. Sit down. Not on the wobbly chair.
+
+With this letter is the title deed. Read the back. In 1986 the flood took everything but the counter. I was going to leave. The next day they were all here, with bricks, buckets and a barn door. They signed the back of the deed. Forty-three names. I never sold because it wasn't mine. On paper, yes. But only on paper.
+
+I was just keeping the place warm. Now it's your turn.
+
+The recipe: Coteau apple, Lavoir caramel, one Clocher lozenge. That's it. Nothing extraordinary. The secret is that I never drank it alone.
+
+And the extra coffee? It's for whoever is about to push the door open. There's always someone about to push the door open. If it's young Vasseur, serve him like anybody else.
+
+I'm proud of you. I'd have done it differently. Not as well.
+
+Marcel"
+CHAPTER_1,L'Héritage de Marcel,Marcel's Inheritance
+CHAPTER_1_DESC,"Un comptoir, une dette et un village qui vous observe par-dessus son café. Première étape : tenir la journée.","A bar, a debt and a village watching you over its coffee. Step one: get through the day."
+CHAPTER_2,Le Cœur du Village,The Heart of the Village
+CHAPTER_2_DESC,"Le café coule, les langues se délient. Il est temps de devenir un lieu, et plus seulement un commerce.","The coffee is flowing and so is the gossip. Time to become a place, not just a business."
+CHAPTER_3,Le Dernier Comptoir Triomphe,The Last Counter Stands
+CHAPTER_3_DESC,"M. Vasseur attend que vous pliiez. Remboursez la dette de Marcel, tranche après tranche.","Mr Vasseur is waiting for you to fold. Pay off Marcel's debt, one slice at a time."
+QUEST_FIRST_SERVICE,Premier service,First Shift
+QUEST_FIRST_SERVICE_DESC,"Cinq clients, cinq commandes, et Gérard qui commente. Servez-les avant qu'ils ne finissent leurs phrases.","Five customers, five orders, and Gérard's running commentary. Serve them before they finish their sentences."
+QUEST_FIRST_SERVICE_OBJ_SERVE,Servir 5 clients,Serve 5 customers
+QUEST_RESTOCK_ORDER,La réserve sonne creux,The Stockroom Echoes
+QUEST_RESTOCK_ORDER_DESC,"Une étagère vide, c'est une question de client sans réponse. Commandez, puis regarnissez les rayons.","An empty shelf is a customer's question with no answer. Place an order, then restock the shelves."
+QUEST_RESTOCK_ORDER_OBJ_ORDER,Passer 1 commande à un fournisseur,Place 1 supplier order
+QUEST_RESTOCK_ORDER_OBJ_RESTOCK,Remettre 6 articles en rayon,Put 6 items on the shelves
+QUEST_CLEAN_COMPLIANCE,Propre et en règle,Clean and Above Board
+QUEST_CLEAN_COMPLIANCE_DESC,Le Maire a le sens du détail et un carnet neuf. Donnez-lui des sols propres et des cartes d'identité vérifiées.,The Mayor has an eye for detail and a brand-new notebook. Give him clean floors and properly checked IDs.
+QUEST_CLEAN_COMPLIANCE_OBJ_CLEAN,Nettoyer 3 taches,Clean 3 spots
+QUEST_CLEAN_COMPLIANCE_OBJ_AGE_CHECK,Réussir 2 contrôles d'âge,Get 2 age checks right
+QUEST_ESPRESSO_UPGRADE,Un café qui a du répondant,Coffee with Character
+QUEST_ESPRESSO_UPGRADE_DESC,"Marcel réparait à la paume. Vous, vous avez un budget. Faites tourner la caisse et offrez au bar sa première amélioration.",Marcel fixed things with the flat of his hand. You have a budget. Keep the till ringing and buy the bar its first upgrade.
+QUEST_ESPRESSO_UPGRADE_OBJ_EARN,Encaisser 300 € de recettes,Take €300 in sales
+QUEST_ESPRESSO_UPGRADE_OBJ_UPGRADE,Acheter 1 amélioration,Buy 1 upgrade
+QUEST_VILLAGE_BUZZ,Les nouvelles du village,The Talk of the Village
+QUEST_VILLAGE_BUZZ_DESC,"Ici, l'information circule plus vite que le car. Écoutez trois habitants et lisez la première lettre de Marcel.",News travels faster than the bus around here. Listen to three villagers and read Marcel's first letter.
+QUEST_VILLAGE_BUZZ_OBJ_TALK,Parler à 3 habitants différents,Talk to 3 different villagers
+QUEST_VILLAGE_BUZZ_OBJ_LETTER,Lire la première lettre de Marcel,Read Marcel's first letter
+QUEST_TERRACE_AND_STAFF,Une équipe et un nom,A Team and a Name
+QUEST_TERRACE_AND_STAFF_DESC,"Vous ne pouvez pas être à la caisse, à la machine et à la terrasse. Enfin si, mais ça se voit. Recrutez, et faites parler de vous.","You can't be at the till, the machine and the terrace all at once. Well, you can, but it shows. Hire someone, and get people talking."
+QUEST_TERRACE_AND_STAFF_OBJ_HIRE,Embaucher 1 personne,Hire 1 employee
+QUEST_TERRACE_AND_STAFF_OBJ_REPUTATION,Atteindre 50 de réputation,Reach 50 reputation
+QUEST_DEFEAT_VASSEUR,La dernière tranche,The Final Instalment
+QUEST_DEFEAT_VASSEUR_DESC,"M. Vasseur a racheté la dette de Marcel. Remboursez-la jusqu'au dernier euro, et servez-lui un café.","Mr Vasseur bought up Marcel's debt. Pay it back to the last euro, then serve him a coffee."
+QUEST_DEFEAT_VASSEUR_OBJ_FIRST_MILESTONE,Rembourser 750 €,Pay back €750
+QUEST_DEFEAT_VASSEUR_OBJ_HALFWAY,Rembourser 1 500 €,"Pay back €1,500"
+QUEST_DEFEAT_VASSEUR_OBJ_DEBT_FREE,Solder la dette de 3 000 €,"Clear the €3,000 debt"

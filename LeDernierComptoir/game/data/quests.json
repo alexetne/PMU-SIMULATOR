@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "quests": [
+    {
+      "id": "quest_first_service",
+      "name_key": "QUEST_FIRST_SERVICE",
+      "title_fr": "Premier service",
+      "description_fr": "Cinq clients, cinq commandes, et Gérard qui commente. Servez-les avant qu'ils ne finissent leurs phrases.",
+      "chapter_id": "chapter_1",
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "serve",
+          "type": "serve_customer",
+          "target_id": "",
+          "count": 5
+        }
+      ],
+      "rewards": {
+        "cash": 30.0,
+        "reputation": 1.0
+      }
+    },
+    {
+      "id": "quest_restock_order",
+      "name_key": "QUEST_RESTOCK_ORDER",
+      "title_fr": "La réserve sonne creux",
+      "description_fr": "Une étagère vide, c'est une question de client sans réponse. Commandez, puis regarnissez les rayons.",
+      "chapter_id": "chapter_1",
+      "prerequisites": [
+        "quest_first_service"
+      ],
+      "objectives": [
+        {
+          "id": "order",
+          "type": "supplier_order",
+          "target_id": "",
+          "count": 1
+        },
+        {
+          "id": "restock",
+          "type": "restock_shelf",
+          "target_id": "",
+          "count": 6
+        }
+      ],
+      "rewards": {
+        "cash": 40.0,
+        "reputation": 1.0
+      }
+    },
+    {
+      "id": "quest_clean_compliance",
+      "name_key": "QUEST_CLEAN_COMPLIANCE",
+      "title_fr": "Propre et en règle",
+      "description_fr": "Le Maire a le sens du détail et un carnet neuf. Donnez-lui des sols propres et des cartes d'identité vérifiées.",
+      "chapter_id": "chapter_1",
+      "prerequisites": [
+        "quest_first_service"
+      ],
+      "objectives": [
+        {
+          "id": "clean",
+          "type": "clean_spot",
+          "target_id": "",
+          "count": 3
+        },
+        {
+          "id": "age_check",
+          "type": "age_check_correct",
+          "target_id": "",
+          "count": 2
+        }
+      ],
+      "rewards": {
+        "cash": 35.0,
+        "reputation": 2.0
+      }
+    },
+    {
+      "id": "quest_espresso_upgrade",
+      "name_key": "QUEST_ESPRESSO_UPGRADE",
+      "title_fr": "Un café qui a du répondant",
+      "description_fr": "Marcel réparait à la paume. Vous, vous avez un budget. Faites tourner la caisse et offrez au bar sa première amélioration.",
+      "chapter_id": "chapter_2",
+      "prerequisites": [
+        "quest_restock_order"
+      ],
+      "objectives": [
+        {
+          "id": "earn",
+          "type": "earn_cash",
+          "target_id": "",
+          "count": 300
+        },
+        {
+          "id": "upgrade",
+          "type": "buy_upgrade",
+          "target_id": "",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "cash": 60.0,
+        "reputation": 1.5
+      }
+    },
+    {
+      "id": "quest_village_buzz",
+      "name_key": "QUEST_VILLAGE_BUZZ",
+      "title_fr": "Les nouvelles du village",
+      "description_fr": "Ici, l'information circule plus vite que le car. Écoutez trois habitants et lisez la première lettre de Marcel.",
+      "chapter_id": "chapter_2",
+      "prerequisites": [
+        "quest_first_service"
+      ],
+      "objectives": [
+        {
+          "id": "talk",
+          "type": "talk_villager",
+          "target_id": "",
+          "count": 3
+        },
+        {
+          "id": "letter",
+          "type": "read_letter",
+          "target_id": "letter_1",
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "cash": 25.0,
+        "reputation": 2.0
+      }
+    },
+    {
+      "id": "quest_terrace_and_staff",
+      "name_key": "QUEST_TERRACE_AND_STAFF",
+      "title_fr": "Une équipe et un nom",
+      "description_fr": "Vous ne pouvez pas être à la caisse, à la machine et à la terrasse. Enfin si, mais ça se voit. Recrutez, et faites parler de vous.",
+      "chapter_id": "chapter_2",
+      "prerequisites": [
+        "quest_espresso_upgrade",
+        "quest_village_buzz"
+      ],
+      "objectives": [
+        {
+          "id": "hire",
+          "type": "hire_employee",
+          "target_id": "",
+          "count": 1
+        },
+        {
+          "id": "reputation",
+          "type": "reputation_reach",
+          "target_id": "",
+          "count": 50
+        }
+      ],
+      "rewards": {
+        "cash": 120.0,
+        "reputation": 3.0
+      }
+    },
+    {
+      "id": "quest_defeat_vasseur",
+      "name_key": "QUEST_DEFEAT_VASSEUR",
+      "title_fr": "La dernière tranche",
+      "description_fr": "M. Vasseur a racheté la dette de Marcel. Remboursez-la jusqu'au dernier euro, et servez-lui un café.",
+      "chapter_id": "chapter_3",
+      "prerequisites": [
+        "quest_espresso_upgrade"
+      ],
+      "objectives": [
+        {
+          "id": "first_milestone",
+          "type": "debt_paid",
+          "target_id": "",
+          "count": 750
+        },
+        {
+          "id": "halfway",
+          "type": "debt_paid",
+          "target_id": "",
+          "count": 1500
+        },
+        {
+          "id": "debt_free",
+          "type": "debt_paid",
+          "target_id": "",
+          "count": 3000
+        }
+      ],
+      "rewards": {
+        "cash": 300.0,
+        "reputation": 8.0
+      }
+    }
+  ]
+}
