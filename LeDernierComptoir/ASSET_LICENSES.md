@@ -50,3 +50,29 @@ Le script `tools/generate_3d_assets.py` produit les maillages, matériaux, motif
 | `facade_stucco.png` | Crépi extérieur, motif raccordable |
 | `oak_floor.png` | Lames de chêne, motif raccordable |
 | `terracotta.png` | Carreaux de terre cuite, motif raccordable |
+
+## Audio dans `game/assets/audio/`
+
+Les 17 sons sont des créations originales du studio, soumises aux mêmes conditions de licence propriétaire que les modèles et les textures. Le script `tools/generate_audio_assets.py` synthétise chaque son en Python à partir d’oscillateurs, de bruit filtré et d’enveloppes. Les motifs de course et de récompense sont des compositions originales. Aucun échantillon tiers, enregistrement externe ou extrait de musique préexistante protégée n’est utilisé.
+
+Les fichiers WAV sont en PCM mono 16 bits à 44,1 kHz. Les trois ambiances comportent un fondu enchaîné d’une seconde au raccord. Les fichiers `.import` règlent la lecture en boucle dans Godot.
+
+| Fichier | Désignation |
+|---|---|
+| `coffee_brew.wav` | Pompe et vapeur de la machine à expresso |
+| `cup_clink.wav` | Tintement d’une tasse en céramique |
+| `cash_register.wav` | Tiroir et sonnette de la caisse mécanique |
+| `door_bell.wav` | Carillon en laiton de la porte du café |
+| `footstep_wood.wav` | Pas sur le parquet en chêne |
+| `pickup_item.wav` | Prise en main d’un objet |
+| `place_furniture.wav` | Choc d’un meuble posé sur le sol |
+| `clean_scrub.wav` | Frottement d’une brosse |
+| `machine_breakdown.wav` | Ratés et arrêt d’une machine |
+| `repair_wrench.wav` | Clics d’une clé à cliquet |
+| `race_fanfare.wav` | Courte fanfare des courses fictives du village |
+| `ui_click.wav` | Clic de l’interface |
+| `quest_complete.wav` | Accord de fin de mission |
+| `day_end_bell.wav` | Cloche de fermeture |
+| `crowd_murmur_loop.wav` | Brouhaha du café en boucle |
+| `rain_ambience_loop.wav` | Pluie sur le village en boucle |
+| `village_street_loop.wav` | Brise et grondement lointain de la rue en boucle |
